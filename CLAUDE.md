@@ -24,6 +24,7 @@ file fully before responding to anything course-related.
 - **Deep dives:** other files in `reference/`.
 - **Reference app:** `modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
 - **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is the Ledger spec and scaffold (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`).
+- **Cohort 3 labs:** `FDE-03-labs/` — class practice, nothing graded. Module 3: the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`.
 - **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the VOXA spec, and the Module 6 infra lab).
 - **Progress:** `progress/learner-progress.md` — read it at the start of a session, update
   it at the end.
