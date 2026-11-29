@@ -251,6 +251,7 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 - [`modules/Module_2_Skills_Subagents_Product_Architecture/`](modules/Module_2_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
 - [ReAct agent + agentic RAG](modules/Module_4_Multi_Agent_Systems_Orchestration/Rag_react/) · [how skills work under the hood](modules/Module_4_Multi_Agent_Systems_Orchestration/how_skills_work_under_the_hood.ipynb) · [agent + subagent orchestrator starter](modules/Module_4_Multi_Agent_Systems_Orchestration/agent_subagent_orchestrator_starter.ipynb)
 - [`MCP/`](MCP/): basic and SQLite MCP agent implementations
+- [`FDE-03-labs/`](FDE-03-labs/): the ReAct vs Router lab, in plain Python and in ADK (Colab notebooks, or `.py` files for VS Code)
 
 **📦 Featured project: [Sprint Zero](#full-stack-projects).** A multi-agent system that turns a product URL and three answers into six spec docs and a working full-stack app: the orchestrator + subagents pattern, end to end.
 

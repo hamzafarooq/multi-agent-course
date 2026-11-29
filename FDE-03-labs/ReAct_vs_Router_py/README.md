@@ -1,6 +1,6 @@
 # ReAct vs Router, in VS Code
 
-This folder has the same code as the two Module 3 Colab notebooks, as Python files you can run on your own machine after cloning this repo. They are class material and practice, not an assignment.
+This folder has the same code as the two Module 3 Colab notebooks, as Python files you can run on your own machine after cloning this repo. They are a lab: class material and practice, not an assignment.
 
 | Folder | Same as | What it does |
 |---|---|---|
@@ -13,7 +13,7 @@ Each file is split into cells by `# %%` lines. In VS Code, click **Run Cell** ab
 
 You need Python 3.12 (3.11 works too) and two keys: an OpenAI key ([platform.openai.com](https://platform.openai.com)) and a SerpApi key ([serpapi.com](https://serpapi.com), free tier) for web search.
 
-1. Clone the repo. In VS Code, open the Command Palette and run **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-03-assignments/ReAct_vs_Router_py`.
+1. Clone the repo. In VS Code, open the Command Palette and run **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-03-labs/ReAct_vs_Router_py`.
 2. Copy `.env.example` to `.env` in this folder and paste your two keys into it. `.env` is git-ignored, so your keys stay on your machine.
 3. Install the Python and Jupyter extensions in VS Code if you don't have them. **Run Cell** needs both.
 
