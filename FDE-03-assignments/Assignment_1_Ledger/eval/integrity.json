@@ -43,7 +43,7 @@
   "viewer/styles.css": "618657d47374b7b8bcc330dd378e91f16c06c806aa6941a1e693d8114decc952",
   "viewer/vendor/marked.min.js": "15fabce5b65898b32b03f5ed25e9f891a729ad4c0d6d877110a7744aa847a894",
   "expectations.json": "9b73b5458cef193d24e8ad4dde055803a6cadbb2bc37b1e3fa9e3ddd99b6b18e",
-  "vercel.json": "16ae285c932bb719c93b12fae4fbf0e9cea08805f5034ca4a06b109a6692f791",
+  "vercel.json": "f2895fba2f2455fbc4aaef5a61700ebfc10504b457774a03be7ddf6ec21163db",
   ".claude/skills/extract-rules/verify_quotes.py": "0eca4d08061cf9be23bc87b19bf19e7e89a50dc76abe74afb1fe5a0204869c9b",
   ".claude/skills/risk-assessment/build_register.py": "c1652eb6a1c3aa7caf6305f18bd81b0c06b5860fd834ff4e8975d3435bdd2927",
   ".claude/skills/audit-program/build_pack.py": "0e843939614d12223d1368ec4c6f87f280308f8a2b868555764561a023092413",
