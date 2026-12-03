@@ -6,6 +6,7 @@
   "framework": null,
   "cleanUrls": true,
   "headers": [
-    { "source": "/(evals/report.json|data/(.*))", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] }
+    { "source": "/evals/report.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] },
+    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] }
   ]
 }
