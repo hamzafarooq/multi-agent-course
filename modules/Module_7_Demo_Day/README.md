@@ -29,4 +29,4 @@ A thing that ran is not a thing that worked. Demo Day grades on whether the syst
 right thing for the right reasons, measurably, and whether you can name the worst bug you shipped
 into and what caught it.
 
-[The four projects →](../../README.md#the-four-projects) · [How to submit →](../../SUBMISSION.md)
+[The assignments →](../../README.md#the-assignments) · [How to submit →](../../SUBMISSION.md)
