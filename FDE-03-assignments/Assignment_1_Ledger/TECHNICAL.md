@@ -1,4 +1,4 @@
-# TECHNICAL.md: building Ledger
+# TECHNICAL.md: building the procurement audit planner
 
 The build guide: setup, then one part per lesson, each with what to build, a prompt to start
 from, how to prove it, and what goes wrong. Requirements are in [`SPEC.md`](SPEC.md) (cited as
@@ -221,7 +221,7 @@ its usage limits, so start the team run when you have an hour.
 |---|---|---|
 | The viewer (`/`, `/evals`, `/data`): this URL is the submission | **Vercel** | Yes |
 | The harness itself | your machine, in Claude Code | Yes: it is not deployed; its outputs are |
-| Anything holding keys | none: Ledger has no keys | n/a |
+| Anything holding keys | none: the planner has no keys | n/a |
 | Database | none: the state is the files in `outputs/` | n/a |
 
 1. Commit everything the build reads: `outputs/`, `eval/skill/runs/`, `runs/`,

@@ -44,6 +44,6 @@ the trade-offs in this module.
 
 **This is the last build module.** Next is Module 06 — Leading AI Systems Across Teams —
 which shifts from *building* systems to *leading* them: strategy, adoption, governance, and
-measuring impact. After that comes Demo Day, where your EPYHIA capstone gets shown, evaluated,
+measuring impact. After that comes Demo Day, where your final project gets shown, evaluated,
 and critiqued. If you want a synthesis session first, ask to review across Modules 01–05 or to be
 quizzed on the ones you marked as weak spots in `learner-progress.md`.

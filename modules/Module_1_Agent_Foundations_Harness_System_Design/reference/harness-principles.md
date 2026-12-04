@@ -1,7 +1,7 @@
 # Harness design principles
 
 *Nine rules that survive a change of language, framework and model. Each one is followed by
-the line in LUMINA that implements it — read the rule, then go look at the code.*
+the line in the previous cohort's search-engine assignment that implements it — read the rule, then go look at the code.*
 
 The assignments hand you a lot of scaffolding, and scaffolding has a failure mode: you can
 build the whole system by following instructions and never learn why any instruction exists.
@@ -24,7 +24,7 @@ batch processing wearing a streaming costume: same total latency, same code shap
 the benefit. If your framework buffers by default (most do, for throughput), you must
 explicitly defeat it at every layer — the model client, your handler, the proxy, the CDN.
 
-> **LUMINA:** `sources` is emitted before the first `token` event, on purpose. A citation
+> **In the worked example:** `sources` is emitted before the first `token` event, on purpose. A citation
 > list that arrives with the answer is decoration; one that arrives before it is evidence the
 > system found something.
 
@@ -41,7 +41,7 @@ cannot reason about an agent from its final message — the message is the one p
 fine when everything upstream went wrong. Agents fail in the middle: a tool returned empty
 and the model improvised around it, a retry silently doubled cost, a step ran twice.
 
-> **LUMINA:** one run log per answer, and `quality/check.mjs` reads those logs rather than
+> **In the worked example:** one run log per answer, and `quality/check.mjs` reads those logs rather than
 > the responses. The gates grade your trace, not your prose.
 
 ## 3. Declare the budget before you run
@@ -54,7 +54,7 @@ This is why `sla.json` and `expectations.json` ship pre-filled. In a customer en
 will be asked "how fast will it be?" before you have built anything. The habit of committing
 to a number and then meeting it — or explaining the gap honestly — is the job.
 
-> **LUMINA:** `benchmark/sla.json`, declared up front. `bench.mjs` exits non-zero when you
+> **In the worked example:** `benchmark/sla.json`, declared up front. `bench.mjs` exits non-zero when you
 > miss. Correct-but-slow fails; correct-but-expensive fails.
 
 ## 4. A tool is a contract, not a function
@@ -68,7 +68,7 @@ Validate arguments coming in. Return typed errors, not prose. A tool that return
 `"Sorry, something went wrong"` teaches the model to hallucinate a recovery; one that returns
 `{error: "rate_limited", retry_after: 30}` lets it do the right thing.
 
-> **LUMINA:** the zod schemas in `packages/contract/`. They are not documentation of the
+> **In the worked example:** the zod schemas in `packages/contract/`. They are not documentation of the
 > API — they are the API, and both the UI and the grader are written against them.
 
 ## 5. Separate the hot path from the heavy path
@@ -80,7 +80,7 @@ The seam is a queue. Accept the work, return an id immediately, let workers drai
 own pace. This is the single most common architectural mistake in AI products, because the
 naive version works perfectly until the first real workload.
 
-> **LUMINA:** upload returns `202` and a jobs collection carries the work.
+> **In the worked example:** upload returns `202` and a jobs collection carries the work.
 > **ARGUS:** the whole assignment, with an SLA on search latency *during* a large ingest.
 
 ## 6. Commit state after the write that makes it true

@@ -26,7 +26,7 @@ stakeholders that any of it moved the business.
 - **Backward:** every architecture trade-off you made in Modules 1–5 (cascade vs. speech-to-speech,
   RAG vs. knowledge graph, one agent vs. many) is a *decision someone has to own and defend*. This
   module is where you learn to make and communicate those decisions for a team, not just a repo.
-- **Forward:** Demo Day (Week 7) asks you to *evaluate* and *defend* EPYHIA, not just show it. The
+- **Forward:** Demo Day (Week 7) asks you to *evaluate* and *defend* your final project, not just show it. The
   measurement and communication skills here are what turn a demo into a decision.
 
 ## What's in this module

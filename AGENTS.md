@@ -34,13 +34,14 @@ instead of `CLAUDE.md` inherit the same behavior.
 
 - `modules/`: module material. Folder names still carry the 2026-03 titles; the 2026-04 syllabus
   (six modules + a Voice AI Agents workshop) maps onto them as listed in `CLAUDE.md` § Course
-  modules. `Module_1_…` holds Alex, the Perplexity-style reference app, and the LUMINA spec as a
-  worked example.
-- Projects for 2026-04: Ledger (Modules 1–2; spec in `FDE-03-assignments/Assignment_1_Ledger/`), Herald (3–4),
-  Chorus (5) and a Capstone (6), with specs landing as the course reaches them, plus VOXA for the voice workshop. The course closes with
-  Demo Day, where the Capstone is demoed (`modules/Module_7_Demo_Day/`).
+  modules. `Module_1_…` holds Alex, the Perplexity-style reference app, and the previous cohort's
+  search-engine spec as a worked example.
+- Assignments for 2026-04, by number, never by a project name: 1 (Module 1), 2A or 2B (Modules 1–2),
+  3 (Modules 4–5, Part A and Part B) in `FDE-03-assignments/`, then the final project (Module 6), plus a
+  voice agent for the voice workshop. The course closes with Demo Day, where the final project is demoed
+  (`modules/Module_7_Demo_Day/`). Every hand-in is a video of what works plus its eval outcome, never code.
 - `Starter_Projects/`: nine small, ungraded apps to practice on.
-- `fde-past-assignments/`: earlier cohorts' graded projects; A2 is still the VOXA spec and
+- `fde-past-assignments/`: earlier cohorts' graded projects; A2 is still the voice agent spec and
   `Bonus_AI_Infra_K8s/` backs Module 6. Each has its own `AGENTS.md` with build non-negotiables.
 - `fde-companion-kit/`: hands-on files for the companion site, https://companion.traversaal.ai; `/companion` and `/companion-explain` in `.claude/skills/` run them.
 - `.claude/skills/`: the tutor skills (`teach-module`, `quiz-me`, `explain-eli5`,

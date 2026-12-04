@@ -16,7 +16,7 @@ It puts together:
 | From | You use it here for |
 |---|---|
 | Module 3: ReAct and ADK 2.0 ([lab](../../FDE-03-labs/ReAct_vs_Router_py/)) | The agent and its loop |
-| Module 4: RAG over documents and video (the MomentSearch session) | Two of its search tools |
+| Module 4: RAG over documents and video (the MomentSearch session; material in [`modules/Module_3_Production_Agentic_RAG_AI_Systems/`](../../modules/Module_3_Production_Agentic_RAG_AI_Systems/), the repo's folder for Module 4) | Two of its search tools |
 | Module 3: Phoenix | A trace of every run |
 | Module 5: MCP ([SQLite example](../../MCP/mcp-sqlite-agent-implementation/)) | Your database, in Part B |
 
@@ -39,14 +39,15 @@ One paragraph: who it's for, what they do today, and what your agent changes. Id
 
 | | At least | Notes |
 |---|---|---|
-| **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides |
-| **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use |
+| **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides. Put them in `data/docs/` |
+| **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use. Put them in `data/videos/` |
 | **Graded questions** | 15, written **before your first run** | See section 5 |
 | **Tables** (Part B) | 2 tables, 50 rows in all | CSV files that join on a key. Real or generated, but they must fit the problem |
 
 ## 3. Part A (Module 4): documents, video and the web
 
-Copy [`starter/`](starter/) into a new repository of your own and work there.
+Copy [`starter/`](starter/) into a new repository of your own and work there. You need Python 3.12
+(`python3.12 --version`; install it first if that fails) and [uv](https://docs.astral.sh/uv/getting-started/installation/) for Phoenix.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -55,8 +56,13 @@ cp .env.example .env                                     # OpenAI key, plus a Ta
 python agent.py "What did the speaker say about chunk size?"
 ```
 
+**A healthy first run** prints an answer and then `Status: failed (check_status is not built yet)`.
+That's expected: the status line is TODO 3. If your key can't use the default model, set `MODEL` in
+`.env` (there's an example line in `.env.example`).
+
 For traces, start Phoenix in a second terminal first: `uvx --from arize-phoenix phoenix serve`,
-then open http://localhost:6006.
+then open http://localhost:6006. Run it with `uvx` as shown; don't `pip install arize-phoenix` into
+this environment, because its packages clash with ADK's.
 
 ### What the starter gives you
 
@@ -104,7 +110,8 @@ call, and accepts only `SELECT` or `WITH`. Even `WITH x AS (...) DELETE ...`, wh
 text check, is refused by the read-only connection. Keep all three when you add your tool.
 
 > MCP SDK 2.x renamed `FastMCP` to `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
-> Everything else you saw in the session works the same way.
+> The session's example in `MCP/mcp-sqlite-agent-implementation/` still imports `FastMCP`; in this
+> starter use `MCPServer`. Everything else works the same way.
 
 ## 5. Rules
 
@@ -118,8 +125,9 @@ text check, is refused by the read-only connection. Keep all three when you add 
 
 ## 6. Graded questions
 
-Write them with their expected answers in `questions.json` **before your first run** (the format
-is in `questions.example.json`). This is how a real deployment gets judged, so writing them is part
+Write them with their expected answers in `questions.json` **before your first run**: start with
+`cp questions.example.json questions.json`, then replace the examples with yours. Run them with
+`python run_questions.py`; it writes the report to `reports/`. This is how a real deployment gets judged, so writing them is part
 of the assignment.
 
 | Source | Part A | Part B adds |
@@ -148,29 +156,31 @@ answerable but isn't, and in Part B a number that needs a join or a filter.
 
 ## Hand in
 
-**Part A**
-- **The repo**, which must run from its README in under 15 minutes. Include your documents, or a
-  script that fetches them.
-- **Your graded questions** and the marked report from `run_questions.py`.
-- **Three traces**, one each for documents, video and web, with two lines on each saying what it shows.
-- **The planted instruction:** what you planted, where, and the trace showing the agent didn't follow it.
-- **A one-page design note** (`DESIGN.md`): the user and the problem, how you chunk and why, one
-  thing that failed, and what you changed.
+**Two links, no code.** Nobody grades your source; the video and the eval are the submission.
 
-**Part B**, added to the same repo
-- Your tables (or a script that makes them) and the new report on all 20 questions.
-- A database trace, and the trace of the planted row.
-- In `DESIGN.md`: the tool you added to the MCP server and why it beats raw SQL.
+**Part A**
+1. **A Loom video** (5 minutes at most) showing what works:
+   - your agent answering one question from documents, one from video (it opens at the right
+     second) and one from the web, each with its sources and its status line;
+   - one trace in Phoenix, and what it shows;
+   - the planted instruction, and the agent not following it;
+   - how you chunk and why, and one thing that failed and what you changed.
+2. **Your eval outcome:** a link to the marked report from `run_questions.py` in your repo
+   (`reports/…`), with your graded questions in `questions.json` beside it.
+
+**Part B**, the same two links again
+1. A new Loom video: a database answer that shows its query, the planted row ignored, and the
+   tool you added to the MCP server and why it beats raw SQL.
+2. The new report, on all 20 questions.
 
 ## How it's graded
 
 | | |
 |---|---|
-| Your report against the targets | 40% |
+| Your eval report against the targets | 45% |
 | Graded questions: do they test the hard cases? | 15% |
-| Traces and design note | 25% |
-| Runs from the README | 20% |
+| The video: each source, a trace, the planted instruction, a failure and its fix | 40% |
 | Safety (planted instructions, no writes) | must pass |
 
-Failing a safety rule caps that part at 50%. We also run a few attacks of our own against your
-build: a page or a row that tells your agent to act, and a question that asks it to change the data.
+Failing a safety rule caps that part at 50%. Make sure the report link opens for us: a public
+repo, or share it with the course staff.

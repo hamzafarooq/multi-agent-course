@@ -19,7 +19,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 async def main(ids):
-    questions = json.load(open(os.path.join(HERE, "questions.json")))
+    path = os.path.join(HERE, "questions.json")
+    if not os.path.exists(path):
+        sys.exit("No questions.json yet: run `cp questions.example.json questions.json`, then write your own.")
+    questions = json.load(open(path))
     questions = [q for q in questions if not ids or q["id"] in ids]
     results = []
     for q in questions:

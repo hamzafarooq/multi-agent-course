@@ -5,23 +5,24 @@ scaffold: the data, the contract, the guardrails, the grader and a viewer are pr
 build the part the assignment teaches, then prove it with an evaluation from a real run.
 
 New to how these are structured? Read [`START_HERE.md`](../START_HERE.md) once. How to hand
-in: [`SUBMISSION.md`](../SUBMISSION.md). Every project except Sprint Zero is submitted as
-**one Vercel URL** that carries all three deliverables: the deployed product (`/`), the
-evaluation report your run produced (`/evals`), and a short demo video embedded on that page.
+in: [`SUBMISSION.md`](../SUBMISSION.md). You always hand in a video of what works and its eval
+outcome, never code. Assignment 2A does it with **one Vercel URL** (the product at `/`, the eval
+and an embedded demo video at `/evals`); Assignment 3 with **a Loom video and a link to the eval
+report in your repo**; 2B with a demo video and its six spec docs.
 
 | # | Assignment | Modules | You build | Core skills |
 |---|---|---|---|---|
-| 2A | [**Ledger**: procurement audit planner](Assignment_1_Ledger/) | 1–2 | The harness: three skills, three sub-agents, a three-member agent team, one QA check, and your decisions at two human gates | Skills, sub-agents, human-in-the-loop gates, agent teams, least-privilege tools, deterministic guardrails, evals |
-| 2B | [**Sprint Zero**: a sub-agent product team](Assignment_1_Sprint_Zero/) | 1–2 | A working app from a reference product of your choice: your scope, your review of the six generated specs, and a core loop that passes QA | Scoping, spec-driven builds, sub-agent orchestration, API contracts, browser QA |
+| 2A | [**Procurement audit planner**](Assignment_1_Ledger/) | 1–2 | The harness: three skills, three sub-agents, a three-member agent team, one QA check, and your decisions at two human gates | Skills, sub-agents, human-in-the-loop gates, agent teams, least-privilege tools, deterministic guardrails, evals |
+| 2B | [**A sub-agent product team**](Assignment_1_Sprint_Zero/) (the Sprint Zero kit) | 1–2 | A working app from a reference product of your choice: your scope, your review of the six generated specs, and a core loop that passes QA | Scoping, spec-driven builds, sub-agent orchestration, API contracts, browser QA |
 | 3 | [**An agent that can find things**](Assignment_3_Agentic_RAG/) | 4–5 | One ADK 2.0 agent over your documents, your videos and the web (Tavily or SerpApi), Part A in Module 4; your SQL database through an MCP server, Part B in Module 5. Part 1 of the final project | Agentic RAG, video RAG, MCP, read-only tools, source-checked status, Phoenix traces |
 
-**Sprint Zero is the exception.** It is open ended: you pick the product, and there is no
-rubric, grader or eval skill. You submit a demo video and the six spec docs, with no Vercel
-URL and no `/evals` page. The two sections below describe Ledger and the projects that
-follow it.
+**2B is open ended:** you pick the product, and there is no rubric, grader or eval skill. You
+submit a demo video and the six spec docs. The two sections below describe 2A and the
+assignments that follow it.
 
-Assignment 3 is handed in as a repo, not a Vercel URL: see its README. Part 2 of the final project
-(Module 5) and the Capstone (Module 6) land here as the course reaches them.
+Assignment 3 is Part 1 of the final project, with its own Part A (Module 4) and Part B
+(Module 5). The rest of the final project (Module 6, demoed on Demo Day) lands here as the course
+reaches it.
 
 ## How every assignment is graded
 
