@@ -1,0 +1,7 @@
+# Repos a README in this course may tell students to clone. A new one is a deliberate
+# decision: add it here in the same PR, and say why in the PR description.
+# A kit copied into this repo is never cloned from its original repo: students use our copy.
+https://github.com/hamzafarooq/multi-agent-course
+https://github.com/hamzafarooq/claude-code-starter
+https://github.com/aishwaryaashok14/maven-workshop-research-agent
+https://github.com/traversaal-ai/momentsearch

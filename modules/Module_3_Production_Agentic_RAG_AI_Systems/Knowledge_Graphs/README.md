@@ -68,8 +68,8 @@ Three distinct query methods:
 
 ```bash
 # Clone and navigate
-git clone https://github.com/yourusername/multi-agent-course.git
-cd multi-agent-course/Module_4_Knowledge_Graphs
+git clone https://github.com/hamzafarooq/multi-agent-course.git
+cd multi-agent-course/modules/Module_3_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs
 
 # Create virtual environment (recommended)
 python -m venv venv
