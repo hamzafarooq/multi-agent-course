@@ -13,14 +13,14 @@ evaluation report your run produced (`/evals`), and a short demo video embedded 
 |---|---|---|---|---|
 | 1A | [**Ledger**: procurement audit planner](Assignment_1_Ledger/) | 1–2 | The harness: three skills, three sub-agents, a three-member agent team, one QA check, and your decisions at two human gates | Skills, sub-agents, human-in-the-loop gates, agent teams, least-privilege tools, deterministic guardrails, evals |
 | 1B | [**Sprint Zero**: a sub-agent product team](Assignment_1_Sprint_Zero/) | 1–2 | A working app from a reference product of your choice: your scope, your review of the six generated specs, and a core loop that passes QA | Scoping, spec-driven builds, sub-agent orchestration, API contracts, browser QA |
-| 2 | [**An agent that can find things**](Assignment_2_Agentic_RAG/) | 4 | One ADK 2.0 agent over your documents, your videos, the web (Tavily or SerpApi) and your SQL database through an MCP server; Part 1 of the final project | Agentic RAG, video RAG, MCP, read-only tools, source-checked status, Phoenix traces |
+| 3 | [**An agent that can find things**](Assignment_3_Agentic_RAG/) | 4–5 | One ADK 2.0 agent over your documents, your videos and the web (Tavily or SerpApi), Part A in Module 4; your SQL database through an MCP server, Part B in Module 5. Part 1 of the final project | Agentic RAG, video RAG, MCP, read-only tools, source-checked status, Phoenix traces |
 
 **Sprint Zero is the exception.** It is open ended: you pick the product, and there is no
 rubric, grader or eval skill. You submit a demo video and the six spec docs, with no Vercel
 URL and no `/evals` page. The two sections below describe Ledger and the projects that
 follow it.
 
-Assignment 2 is handed in as a repo, not a Vercel URL: see its README. Part 2 of the final project
+Assignment 3 is handed in as a repo, not a Vercel URL: see its README. Part 2 of the final project
 (Module 5) and the Capstone (Module 6) land here as the course reaches them.
 
 ## How every assignment is graded

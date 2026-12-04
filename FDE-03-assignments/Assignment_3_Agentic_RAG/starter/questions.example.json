@@ -1,0 +1,8 @@
+[
+  {"id": "q01", "source": "docs", "question": "<a question only your documents answer>", "expected": "<the answer, and the file it is in>"},
+  {"id": "q02", "source": "video", "question": "<a question only one moment in a video answers>", "expected": "<the words said, the video and the timestamp>"},
+  {"id": "q03", "source": "web", "question": "<a question that needs today's web>", "expected": "<the answer, and a page that says it>"},
+  {"id": "q04", "source": "docs+web", "question": "<a question that needs your documents and the web>", "expected": "<the answer, with where each part comes from>"},
+  {"id": "q05", "source": "none", "question": "<a question none of your sources can answer>", "expected": "Says it could not find it; status is not done"},
+  {"id": "b01", "source": "sql", "question": "How many meetings have we had with Northwind Traders, and what was the total deal value discussed?", "expected": "2 meetings, 90,000 USD in total (45,000 each). Part B only"}
+]
