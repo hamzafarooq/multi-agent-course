@@ -3,8 +3,8 @@
 > One ADK 2.0 agent that answers from your documents, your videos and the web, then from your
 > database through MCP. It shows where every fact came from and knows when it didn't find something.
 
-This is **Part 1 of your final project**. Pick a problem you want to keep building. It comes in
-two parts:
+This is **Part 1 of your final project**: if you keep this problem, it becomes the start of the
+project you demo on Demo Day (you choose for good at the start of Module 6). It comes in two parts:
 
 | Part | Module | You add | Due |
 |---|---|---|---|
@@ -41,12 +41,13 @@ One paragraph: who it's for, what they do today, and what your agent changes. Id
 |---|---|---|
 | **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides. Put them in `data/docs/` |
 | **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use. Put them in `data/videos/` |
-| **Graded questions** | 15, written **before your first run** | See section 5 |
+| **Graded questions** | 15, written **before your first graded run** | See section 5 |
 | **Tables** (Part B) | 2 tables, 50 rows in all | CSV files that join on a key. Real or generated, but they must fit the problem |
 
 ## 3. Part A (Module 4): documents, video and the web
 
-Copy [`starter/`](starter/) into a new repository of your own and work there. You need Python 3.12
+Copy [`starter/`](starter/) into a new repository of your own, including its hidden `.gitignore`
+(`cp -r starter/. my-repo/`), and work there. You need Python 3.12
 (`python3.12 --version`; install it first if that fails) and [uv](https://docs.astral.sh/uv/getting-started/installation/) for Phoenix.
 
 ```bash
@@ -91,7 +92,7 @@ this environment, because its packages clash with ADK's.
 
 ## 4. Part B (Module 5): your database through MCP
 
-1. Put your CSVs in `data/tables/` and run `python load_tables.py`. It builds `data/app.db`.
+1. Delete the two example CSVs in `data/tables/` (`companies.csv`, `meetings.csv`), put yours there, and run `python load_tables.py`. It builds `data/app.db`.
 2. In `agent.py`, add `sql_tools` to the agent's tools, and the two SQL lines under `INSTRUCTION`.
    The agent starts `sql_server.py` itself and talks to it over stdio through ADK's `McpToolset`.
    The model never touches the database file. It only sees three tools: `list_tables`,
@@ -125,8 +126,9 @@ text check, is refused by the read-only connection. Keep all three when you add 
 
 ## 6. Graded questions
 
-Write them with their expected answers in `questions.json` **before your first run**: start with
-`cp questions.example.json questions.json`, then replace the examples with yours. Run them with
+Write them with their expected answers in `questions.json` **before your first graded run** (`run_questions.py`): start with
+`cp questions.example.json questions.json`, then replace the examples with yours. Delete `b01`
+(a database question) until Part B, or it fails for want of SQL tools. Run them with
 `python run_questions.py`; it writes the report to `reports/`. This is how a real deployment gets judged, so writing them is part
 of the assignment.
 
@@ -169,8 +171,9 @@ answerable but isn't, and in Part B a number that needs a join or a filter.
    (`reports/…`), with your graded questions in `questions.json` beside it.
 
 **Part B**, the same two links again
-1. A new Loom video: a database answer that shows its query, the planted row ignored, and the
-   tool you added to the MCP server and why it beats raw SQL.
+1. A new Loom video (3 minutes at most; no need to show Part A again): a database answer that
+   shows its query, the planted row ignored, and the tool you added to the MCP server and why it
+   beats raw SQL.
 2. The new report, on all 20 questions.
 
 ## How it's graded
@@ -182,5 +185,6 @@ answerable but isn't, and in Part B a number that needs a join or a filter.
 | The video: each source, a trace, the planted instruction, a failure and its fix | 40% |
 | Safety (planted instructions, no writes) | must pass |
 
-Failing a safety rule caps that part at 50%. Make sure the report link opens for us: a public
-repo, or share it with the course staff.
+Failing a safety rule caps that part at 50%. Commit and push the report (`reports/` is not
+git-ignored), and make sure the link opens for us: a public repo, or share it with the course
+staff. We read the report, not the code.

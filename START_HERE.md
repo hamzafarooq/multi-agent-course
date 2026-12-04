@@ -5,8 +5,10 @@ final project and the voice workshop alike, and it answers the three questions e
 in week one: *which of these files do I actually read, what am I supposed to decide for myself,
 and how do I start the build with Claude Code?*
 
-Every project in this course ships the same set of files. They look redundant. They aren't —
-each one exists because a different reader needs it, and two of those readers are not you.
+Assignment 2A ships the full set of files below. They look redundant. They aren't — each one
+exists because a different reader needs it, and two of those readers are not you.
+**Assignment 3 is lighter:** a README and a starter, and you hand in a Loom video and your eval
+report (see its README).
 
 ---
 
@@ -101,9 +103,10 @@ this course actually lives.
 
 ## What "done" means
 
-Done is not "it runs." Done is: the gates pass against your **deployed** app, the numbers on
-your `/evals` page came from a real run, and you can explain every decision on the page without
-looking anything up.
+Done is not "it runs." Done is: your eval came from a real run, the video shows the thing
+working, and you can explain every decision without looking anything up. For 2A that means the
+gates pass against your **deployed** app and the numbers sit on your `/evals` page; for
+Assignment 3, your `run_questions.py` report meets the targets in its README.
 
 See [`SUBMISSION.md`](SUBMISSION.md) for what you hand in.
 

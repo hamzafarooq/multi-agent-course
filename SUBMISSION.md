@@ -10,7 +10,8 @@ New to how these assignments are structured? Start with
 
 | Assignment | You submit |
 |---|---|
-| **Assignment 3** and later | **A Loom video** showing what works, and **a link to your eval report**, a file in your repo. Each assignment's README says what the video must show |
+| **Assignment 3** | **A Loom video** showing what works, and **a link to your eval report**, a file in your repo. Its README says what the video must show |
+| **Final project** | Demoed live on Demo Day; its hand-in comes with its brief |
 | **Assignment 2A** (procurement audit planner) | **A Vercel link** whose `/evals` page carries the eval and the video, as below |
 | **Assignment 2B** (the sub-agent product team) | A demo video and the six spec docs, as its README says |
 
@@ -93,15 +94,17 @@ bypassed by calling the service directly is not a cap. That is a red line, not a
 Reviews cite **rule IDs, then evidence**, per the [quality bar](README.md#the-quality-bar-how-work-is-judged-and-how-to-give-feedback):
 "`A1`: the fetch on step 3 failed and returned an empty string the model read as a normal result."
 Expect that shape, and use it when you review a classmate. Feedback lands as comments on your
-submission within the following week, and the rubric rows marked Fail or Partial tell you what to
-fix first.
+submission within the following week. For 2A, the rubric rows marked Fail or Partial tell you what
+to fix first; for Assignment 3, the targets in its README you missed.
 
 ## Resubmission and lateness
 
-- You may redeploy and re-run your eval as many times as you like before the deadline. The
-  grader takes what the URL shows at grading time.
-- One resubmission is allowed after feedback, for the rows marked Fail or Partial, within one week. Redeploy, re-run the eval, and repost the same URL.
-- Late without notice: the project is graded on the rubric's automated rows only. Talk to the
+- Before the deadline, change your work as often as you like. For 2A the grader takes what the
+  URL shows at grading time; for Assignment 3, the video and report you last posted.
+- One resubmission is allowed after feedback, within one week. 2A: redeploy, re-run the eval,
+  repost the same URL. Assignment 3: post a new Loom link and a new report link.
+- Late without notice: graded on the eval alone (2A: the rubric's automated rows; Assignment 3:
+  the report). Talk to the
   instructor before the deadline if you need more time; life happens, silence doesn't.
 
 ## Per-assignment specifics

@@ -12,6 +12,7 @@ report in your repo**; 2B with a demo video and its six spec docs.
 
 | # | Assignment | Modules | You build | Core skills |
 |---|---|---|---|---|
+| 1 | **Leading without authority** | 1 | A short write-up, announced in class (no folder here) | Communication, influence |
 | 2A | [**Procurement audit planner**](Assignment_1_Ledger/) | 1–2 | The harness: three skills, three sub-agents, a three-member agent team, one QA check, and your decisions at two human gates | Skills, sub-agents, human-in-the-loop gates, agent teams, least-privilege tools, deterministic guardrails, evals |
 | 2B | [**A sub-agent product team**](Assignment_1_Sprint_Zero/) (the Sprint Zero kit) | 1–2 | A working app from a reference product of your choice: your scope, your review of the six generated specs, and a core loop that passes QA | Scoping, spec-driven builds, sub-agent orchestration, API contracts, browser QA |
 | 3 | [**An agent that can find things**](Assignment_3_Agentic_RAG/) | 4–5 | One ADK 2.0 agent over your documents, your videos and the web (Tavily or SerpApi), Part A in Module 4; your SQL database through an MCP server, Part B in Module 5. Part 1 of the final project | Agentic RAG, video RAG, MCP, read-only tools, source-checked status, Phoenix traces |
@@ -24,7 +25,13 @@ Assignment 3 is Part 1 of the final project, with its own Part A (Module 4) and 
 (Module 5). The rest of the final project (Module 6, demoed on Demo Day) lands here as the course
 reaches it.
 
-## How every assignment is graded
+## How Assignment 2A is graded
+
+Assignment 3 is graded as its README says: your eval report against the targets (45%), your
+graded questions (15%), the video (40%), and safety as a must-pass.
+
+For 2A:
+
 
 - **A measurable rubric** (`eval/rubric.json`): about eighty points scored by arithmetic over
   your run, twenty by a person (your design and the interview on it, the trajectories you read,
@@ -37,7 +44,7 @@ reaches it.
 - **Feedback cites rule IDs, then evidence.** See the quality bar in the course
   [README](../README.md#the-quality-bar-how-work-is-judged-and-how-to-give-feedback).
 
-## How to work through one
+## How to work through 2A
 
 1. Read the assignment's `README.md`, then its `PRD.md`.
 2. Copy `DESIGN.template.md` to `DESIGN.md` and answer it before you build.

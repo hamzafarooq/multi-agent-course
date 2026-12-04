@@ -45,5 +45,7 @@ async def main(ids):
 
 
 if __name__ == "__main__":
+    if not os.environ.get("OPENAI_API_KEY"):
+        sys.exit("Set OPENAI_API_KEY in .env (copy .env.example to .env first).")
     tracing()
     asyncio.run(main(sys.argv[1:]))
