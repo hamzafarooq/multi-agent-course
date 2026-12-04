@@ -67,9 +67,10 @@ this map — not the folder number — to find the material:
    design trade-offs, skills and subagents. Folders: `Module_2_Skills_Subagents_Product_Architecture`
    (incl. Sprint Zero), plus `Module_4_Multi_Agent_Systems_Orchestration/Rag_react/`, its two
    notebooks, and the root `MCP/` folder. Project kickoff: Herald.
-4. **Multimodal Agentic RAG** — agentic RAG across documents and video, golden datasets. Memory is
+4. **RAG and LLM Deployment Deep Dive** — 4.1 the GPU session, 4.2 multimodal agentic RAG across
+   documents and video, golden datasets. Memory is
    taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
-   Evaluation_and_Guardrails). Special topic: **the GPU session** (fitting, speed, serving and
+   Evaluation_and_Guardrails). Topic 4.1 is **the GPU session** (fitting, speed, serving and
    quantizing a model), notebooks in `FDE-04-labs/`. Assignment 3, Part A. Project: Herald (continues).
 
    > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
