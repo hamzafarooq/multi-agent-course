@@ -1,0 +1,7 @@
+google-adk[mcp]==2.14.0
+litellm>=1.84,<1.106.3
+mcp>=2.2,<3
+requests
+python-dotenv
+arize-phoenix-otel
+openinference-instrumentation-google-adk
