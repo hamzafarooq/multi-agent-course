@@ -1,6 +1,19 @@
 # FDE Cohort 3 (2026-04): Module 4 labs
 
-Module 4 is RAG and LLM deployment. These four notebooks go with the GPU session (Tech Friday): how an LLM runs, how it fits on a GPU, the speed metrics, serving with vLLM, and quantization. Labs are practice: nothing to hand in and nothing graded. We may not get through all of them in the session, so finish the rest at home.
+Module 4 is RAG and LLM deployment. These notebooks go with the GPU session (Tech Friday): how an LLM runs, how it fits on a GPU, the speed metrics, serving with vLLM, and quantization. Labs are practice: nothing to hand in and nothing graded. We may not get through all of them in the session, so finish the rest at home.
+
+## In class with Ali
+
+Ali runs these two live in the session.
+
+| Notebook | What you do |
+|---|---|
+| [Text streaming and inference metrics](class_1_textstreamer_inference_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/FDE-04-labs/class_1_textstreamer_inference_metrics.ipynb) | Stream a reply from Llama 3.1 8B and measure TTFT, inter-token latency, end-to-end time and throughput, first at full precision, then quantized |
+| [bitsandbytes 4-bit](class_2_bitsandbytes_4bit.ipynb) · [Open in Colab](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/FDE-04-labs/class_2_bitsandbytes_4bit.ipynb) | Load models in 4-bit with bitsandbytes and run them |
+
+The full-precision part of the first notebook needs a big GPU (Ali uses an A40 with 48 GB on Runpod; an A100 works too). The quantized parts run on Colab's free T4. If bitsandbytes fails to load on Colab, `pip install "bitsandbytes==0.43.3"` and restart. [`requirements-class.txt`](requirements-class.txt) lists the versions Ali ran them with.
+
+## Take-home notebooks
 
 **On Colab:** pick a GPU runtime (Runtime → Change runtime type → T4 GPU). The saved outputs were run on an L4, so your timings on a T4 will differ.
 
