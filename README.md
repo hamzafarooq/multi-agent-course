@@ -50,7 +50,7 @@ Modern AI builders need more than model skills.
 - Master the **agent loop** and understand what a **harness** does, then build your own.
 - Apply **system and product design** across frontend, backend, APIs, data, and deployment.
 - Build **ReAct agents** and connect them to the world with **MCP** and **ADK**.
-- Give agents **memory**, and engineer **multimodal agentic RAG** across text and video, measured against **golden datasets**.
+- Engineer **multimodal agentic RAG** across documents and video, measured against **golden datasets**, and size and serve your own model on a GPU.
 - Design **multi-agent systems** with **A2A** and orchestration that stay reliable under real load.
 - **Deploy and scale** agentic systems and keep them observable under real traffic.
 - Build a **real-time voice agent** in the specialization workshop.
@@ -73,7 +73,7 @@ Modern AI builders need more than model skills.
 1. [Module 1: Welcome to the World of FDEs](#module-1-welcome-to-the-world-of-fdes)
 2. [Module 2: Agent Loop, Harness & System Design](#module-2-agent-loop-harness--system-design)
 3. [Module 3: Building Your Own Harness, ReAct Agents, MCP & ADK](#module-3-building-your-own-harness-react-agents-mcp--adk)
-4. [Module 4: Memory & Multimodal Agentic RAG](#module-4-memory--multimodal-agentic-rag)
+4. [Module 4: Multimodal Agentic RAG](#module-4-multimodal-agentic-rag)
 5. [Module 5: Multi-agent Systems with MCP, A2A, and Orchestration](#module-5-multi-agent-systems-with-mcp-a2a-and-orchestration)
 6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling)
 7. [Specialization workshop: Voice AI Agents](#specialization-workshop-voice-ai-agents)
@@ -88,7 +88,7 @@ Modern AI builders need more than model skills.
 | 1️⃣ | **Welcome to the World of FDEs** | What FDEs do, leading without authority, communication, landing the role | 📒 **Ledger** kicks off |
 | 2️⃣ | **Agent Loop, Harness & System Design** | How agents reason and act, what a harness does, and evals and observability from day one | 📒 **Ledger**: skills, sub-agents, human gate |
 | 3️⃣ | **Building Your Own Harness, ReAct Agents, MCP & ADK** | From Claude Code to your own harness, and the system design trade-offs | 📣 **Herald** kicks off |
-| 4️⃣ | **Memory & Multimodal Agentic RAG** | Memory, and retrieval that reasons across text and video, measured against golden datasets | 📣 **Herald**: RAG, video RAG, golden datasets |
+| 4️⃣ | **Multimodal Agentic RAG** | Retrieval that reasons across documents and video, measured against golden datasets; special topic: the GPU session | 📣 **Herald**: RAG, video RAG, golden datasets |
 | 5️⃣ | **Multi-agent Systems with MCP, A2A, and Orchestration** | Coordinate agents, tools, and outside systems so multi-step workflows stay reliable | 🎼 **Chorus**: builds on Herald |
 | 6️⃣ | **Deployment & Scaling** | Take agentic systems to production, scale them, keep them observable | 🏆 **Capstone** kicks off: a problem of your choosing |
 | 🎙️ | **Voice AI Agents** (specialization workshop, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **VOXA** |
@@ -228,7 +228,7 @@ How agents reason and act, what a harness does, AI system design, and evals and 
 
 **Key topics:** the agent loop · ReAct (Reasoning + Acting) · agent vs. workflow vs. chatbot · the harness (tools, context, permissions, memory) · components & responsibilities · scale up vs. scale out · evals and observability from day one
 
-📖 **Companion:** [Module 1](https://companion.traversaal.ai/m1/)
+📖 **Companion:** [Module 2](https://companion.traversaal.ai/m1/)
 
 **Material in this repo:** [`modules/Module_1_Agent_Foundations_Harness_System_Design/`](modules/Module_1_Agent_Foundations_Harness_System_Design/README.md) · [harness principles](modules/Module_1_Agent_Foundations_Harness_System_Design/reference/harness-principles.md)
 
@@ -245,7 +245,7 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 
 **Key topics:** design trade-offs · ReAct agents · skills & sub-agents · isolated context windows · the orchestrator pattern · defining subagents in `.claude/agents/` · MCP (tools) · ADK (Google's agent framework)
 
-📖 **Companion:** [Module 2](https://companion.traversaal.ai/m2/)
+📖 **Companion:** [Module 3](https://companion.traversaal.ai/m2/)
 
 **Material in this repo:**
 - [`modules/Module_2_Skills_Subagents_Product_Architecture/`](modules/Module_2_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
@@ -259,13 +259,15 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 
 ---
 
-### Module 4: Memory & Multimodal Agentic RAG
+### Module 4: Multimodal Agentic RAG
 
-Give agents memory, and retrieval that reasons across text and video, measured against golden datasets. Treat retrieval as a tool the agent *decides* to use, add a semantic cache for real latency/cost wins, contrast vector RAG with Knowledge Graphs, and push retrieval down to the exact *moment* in a video.
+Give agents retrieval that reasons across documents and video, measured against golden datasets. Treat retrieval as a tool the agent *decides* to use, add a semantic cache for real latency/cost wins, contrast vector RAG with Knowledge Graphs, and push retrieval down to the exact *moment* in a video.
 
-**Key topics:** memory · naive vs. agentic RAG · query routing & multi-hop retrieval · hybrid retrieval & RRF fusion · cross-encoder re-ranking · semantic caching · Knowledge Graphs · video RAG · golden datasets and the eval pyramid · guardrails (Llama Guard)
+**Key topics:** naive vs. agentic RAG · query routing & multi-hop retrieval · hybrid retrieval & RRF fusion · cross-encoder re-ranking · semantic caching · Knowledge Graphs · video RAG · golden datasets and the eval pyramid · guardrails (Llama Guard)
 
-📖 **Companion:** [Module 3](https://companion.traversaal.ai/m3/) (coming soon)
+📖 **Companion:** [Module 4](https://companion.traversaal.ai/m3/): 4.1 [Agentic RAG over documents and video](https://companion.traversaal.ai/m3/rag/), and the special topic [The GPU session](https://companion.traversaal.ai/m3/gpu-session/)
+
+📝 **Assignment:** [Assignment 3, Part A](FDE-03-assignments/Assignment_3_Agentic_RAG/): one ADK agent over your documents, your videos and the web.
 
 **Material in this repo:** [`modules/Module_3_Production_Agentic_RAG_AI_Systems/`](modules/Module_3_Production_Agentic_RAG_AI_Systems/README.md). [Module at a glance](modules/Module_3_Production_Agentic_RAG_AI_Systems/README.md#module-3-at-a-glance): a one-screen map of its five folders.
 
@@ -303,7 +305,7 @@ Coordinate agents, tools, and outside systems so multi-step workflows stay relia
 
 **Key topics:** one agent vs. many · topologies (orchestrator-worker, hierarchical, swarm, handoff) · **MCP** (tools), **A2A** (agent-to-agent), **ADK** (Google's framework) · shared state, memory & message passing · tracing and debugging multi-agent runs
 
-📖 **Companion:** [Module 4](https://companion.traversaal.ai/m4/) (coming soon)
+📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/) (coming soon)
 
 **Material in this repo:** [`modules/Module_4_Multi_Agent_Systems_Orchestration/`](modules/Module_4_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system.
 
@@ -327,7 +329,7 @@ Take agentic systems to production: deploy them, scale them, and keep them obser
 
 **Key topics:** deployment · scaling · production · observability under real traffic
 
-📖 **Companion:** [Module 5](https://companion.traversaal.ai/m5/)
+📖 **Companion:** [Module 6](https://companion.traversaal.ai/m5/)
 
 **Material in this repo:**
 - [AI Infra on Kubernetes](fde-past-assignments/Bonus_AI_Infra_K8s/README.md): self-hosted model serving (vLLM on GKE) with manifests, a demo, and evals

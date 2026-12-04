@@ -67,9 +67,13 @@ this map — not the folder number — to find the material:
    design trade-offs, skills and subagents. Folders: `Module_2_Skills_Subagents_Product_Architecture`
    (incl. Sprint Zero), plus `Module_4_Multi_Agent_Systems_Orchestration/Rag_react/`, its two
    notebooks, and the root `MCP/` folder. Project kickoff: Herald.
-4. **Memory & Multimodal Agentic RAG** — memory, agentic RAG across text and video, golden datasets.
-   Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and Evaluation_and_Guardrails).
-   Project: Herald (continues).
+4. **Multimodal Agentic RAG** — agentic RAG across documents and video, golden datasets. Memory is
+   taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
+   Evaluation_and_Guardrails). Special topic: **the GPU session** (fitting, speed, serving and
+   quantizing a model), notebooks in `FDE-04-labs/`. Assignment 3, Part A. Project: Herald (continues).
+
+   > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
+   > Always name the module by its syllabus number.
 5. **Multi-agent Systems with MCP, A2A, and Orchestration** — coordination, A2A, shared state,
    observability. Folder: `Module_4_Multi_Agent_Systems_Orchestration`. Project: Chorus.
 6. **Deployment & Scaling** — deploy, scale, stay observable under real traffic. No module folder:
