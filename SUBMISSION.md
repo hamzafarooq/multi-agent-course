@@ -67,7 +67,7 @@ Post your links where your instructor tells you (the Maven assignment, or the co
 **Assignment 2A:** your app must be **up when it is graded**. Graders run the eval against your URL during the
 grading window, so a sleeping or broken deploy scores what it shows.
 
-**Where each piece lives.** Only the first row is fixed:
+**Where each piece lives (Assignment 2A).** Only the first row is fixed:
 
 | Piece | Host | Fixed? |
 |---|---|---|

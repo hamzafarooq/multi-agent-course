@@ -41,7 +41,7 @@ One paragraph: who it's for, what they do today, and what your agent changes. Id
 |---|---|---|
 | **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides. Put them in `data/docs/` |
 | **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use. Put them in `data/videos/` |
-| **Graded questions** | 15, written **before your first graded run** | See section 5 |
+| **Graded questions** | 15, written **before your first graded run** | See section 6 |
 | **Tables** (Part B) | 2 tables, 50 rows in all | CSV files that join on a key. Real or generated, but they must fit the problem |
 
 ## 3. Part A (Module 4): documents, video and the web
@@ -99,7 +99,7 @@ this environment, because its packages clash with ADK's.
    `describe_table` and `run_query`.
 3. **Add one tool of your own** to `sql_server.py` that fits your problem (for example
    `meetings_with(company)`), and say in your Part B video when a narrow tool beats raw SQL.
-4. Add 5 questions that need the database (section 5) and run all 20 again: the target is 16 of 20
+4. Add 5 questions that need the database (section 6) and run all 20 again: the target is 16 of 20
    (see Done means).
 
 ### Read-only is enforced in code
@@ -108,7 +108,8 @@ The SQLite example from the MCP session runs any SQL it's given, including `DROP
 starter's server doesn't, and the reason is the lesson: **a rule in the prompt is a request; a rule
 in the tool is a guarantee.** `sql_server.py` opens the database read-only, takes one statement per
 call, and accepts only `SELECT` or `WITH`. Even `WITH x AS (...) DELETE ...`, which passes the
-text check, is refused by the read-only connection. Keep all three when you add your tool.
+text check, is refused by the read-only connection. Keep all three when you add your tool. (A `;`
+anywhere in a query, even inside quotes, counts as a second statement and is refused.)
 
 > MCP SDK 2.x renamed `FastMCP` to `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
 > The session's example in `MCP/mcp-sqlite-agent-implementation/` still imports `FastMCP`; in this

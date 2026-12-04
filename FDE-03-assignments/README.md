@@ -19,8 +19,7 @@ report in your repo**; 2B with a demo video and its six spec docs.
 | 3 | [**An agent that can find things**](Assignment_3_Agentic_RAG/) | 4–5 | One ADK 2.0 agent over your documents, your videos and the web (Tavily or SerpApi), Part A in Module 4; your SQL database through an MCP server, Part B in Module 5. Part 1 of the final project | Agentic RAG, video RAG, MCP, read-only tools, source-checked status, Phoenix traces |
 
 **2B is open ended:** you pick the product, and there is no rubric, grader or eval skill. You
-submit a demo video and the six spec docs. The two sections below describe 2A and the
-assignments that follow it.
+submit a demo video and the six spec docs. The two sections below describe 2A only.
 
 Assignment 3 is Part 1 of the final project, with its own Part A (Module 4) and Part B
 (Module 5). The rest of the final project (Module 6, demoed on Demo Day) lands here as the course

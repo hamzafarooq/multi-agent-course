@@ -14,6 +14,9 @@ report (see its README).
 
 ## The files, and who reads them
 
+*This section and the next two are for Assignment 2A. Assignment 3 has no PRD, SPEC or
+DESIGN.md: read its README, then skip to [Driving a coding agent through the build](#driving-a-coding-agent-through-the-build).*
+
 | File | Who reads it | What it is |
 |---|---|---|
 | `README.md` | **You**, first | The map. What you're building, in what order, and how you prove it. Start here, always. |
@@ -27,7 +30,7 @@ You *can* read `SPEC.md` and `AGENTS.md` — nothing is hidden. But they are wri
 unambiguous rather than readable. If you're trying to understand the assignment, the README
 and the PRD are the ones written for a human.
 
-## The one rule that resolves every conflict
+## The one rule that resolves every conflict (2A)
 
 **`SPEC.md` is the contract. `DESIGN.md` is your reasoning about how you'll satisfy it.**
 
@@ -39,7 +42,7 @@ up to do it.*
 So: your `DESIGN.md` does **not** need to be complete enough for an agent to build from. That's
 the SPEC's job. Yours is the thinking — the parts a spec can't fix for you.
 
-## What's actually yours to decide
+## What's actually yours to decide (2A)
 
 The scaffolding is deliberately heavy. Contracts, gates and budgets are fixed so that everyone
 is graded on the same thing. What's left open is the part that transfers:
@@ -122,6 +125,6 @@ common, and it's usually one of three things:
 |---|---|---|
 | "I don't know this stack" | A tooling gap, not a design gap | Run the app first, break it, read the provided code for the *one* path that already works end to end. Mirror it. |
 | "I don't know what my design should say" | You're trying to write the SPEC again | Re-read the section above. Design = components, responsibilities, communication, state, trade-offs. |
-| "I don't know how to start with the agent" | No entry command | Use the prompt in step 2 above, verbatim. |
+| "I don't know how to start with the agent" | No entry command | 2A: use the prompt in step 2 above, verbatim. Assignment 3: ask Claude Code to read the Assignment 3 README and the starter's `agent.py`, then summarise the three TODOs. |
 
 Still stuck after an hour: ask in the cohort channel with what you tried. That's what it's for.
