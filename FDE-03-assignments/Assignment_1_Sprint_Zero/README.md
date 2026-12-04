@@ -1,4 +1,4 @@
-# Assignment 1: SPRINT ZERO
+# Assignment 2: SPRINT ZERO
 
 > Point a sub-agent product team at a product you want to build or reverse engineer. You
 > choose the reference and the scope; the agents write the specs, build the app in parallel
