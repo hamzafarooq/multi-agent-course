@@ -4,7 +4,7 @@ Module 4 is RAG and LLM deployment. These notebooks go with the GPU session (Tec
 
 ## In class with Ali
 
-Ali runs these two live in the session.
+Ali runs these two live in the session, then the advanced quantization notebook, [04 · Quantization from scratch](04_quantization_from_scratch.ipynb), below.
 
 | Notebook | What you do |
 |---|---|
