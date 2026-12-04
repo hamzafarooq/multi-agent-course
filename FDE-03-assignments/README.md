@@ -1,8 +1,9 @@
 # FDE Cohort 3 (2026-04): assignments
 
-Graded projects for cohort 3 of the Forward Deployed Engineering Bootcamp. Each one is a
-scaffold: the data, the contract, the guardrails, the grader and a viewer are provided; you
-build the part the assignment teaches, then prove it with an evaluation from a real run.
+Graded assignments for cohort 3 of the Forward Deployed Engineering Bootcamp. Each one is a
+scaffold: you build the part the assignment teaches, then prove it with an evaluation from a real
+run. 2A provides the data, the contract, the guardrails, a grader and a viewer; Assignment 3 a
+README and a starter.
 
 New to how these are structured? Read [`START_HERE.md`](../START_HERE.md) once. How to hand
 in: [`SUBMISSION.md`](../SUBMISSION.md). You always hand in a video of what works and its eval
@@ -25,12 +26,10 @@ Assignment 3 is Part 1 of the final project, with its own Part A (Module 4) and 
 (Module 5). The rest of the final project (Module 6, demoed on Demo Day) lands here as the course
 reaches it.
 
-## How Assignment 2A is graded
-
 Assignment 3 is graded as its README says: your eval report against the targets (45%), your
 graded questions (15%), the video (40%), and safety as a must-pass.
 
-For 2A:
+## How Assignment 2A is graded
 
 
 - **A measurable rubric** (`eval/rubric.json`): about eighty points scored by arithmetic over

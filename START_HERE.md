@@ -60,13 +60,14 @@ This course assumes you build with Claude Code. If you haven't used it to write 
 before, do one of the [`Starter_Projects/`](Starter_Projects/README.md) first — a couple of
 hours there will save you a day here.
 
-The loop that works:
+The loop that works. Steps 2, 3 and 5 name 2A's files; **on Assignment 3** the loop is: finish one
+TODO, run `python agent.py "…"`, then `python run_questions.py`, and read what came back.
 
 **1. Read it yourself before the agent does.** Skim the README and the PRD with your own eyes.
 You cannot supervise a build you don't understand, and every one of these assignments is a
 reading assignment first.
 
-**2. Point the agent at its files, not yours.**
+**2. Point the agent at its files, not yours** (2A).
 
 ```
 Read AGENTS.md and SPEC.md. Then read the contract in packages/contract/ (or src/).
@@ -75,7 +76,7 @@ Summarise what I'm building in ten lines, and list anything the spec leaves unde
 
 That last clause is the useful one. What comes back is your design surface.
 
-**3. Write DESIGN.md by argument, not dictation.** Use the agent as a sparring partner — the
+**3. Write DESIGN.md by argument, not dictation** (2A). Use the agent as a sparring partner — the
 `grill-me` skill exists for exactly this. Make it interrogate your choices before you commit to
 them. Write the answers in your own words; a design doc that reads like generated text is
 graded as one.
@@ -84,7 +85,7 @@ graded as one.
 one pipeline stage — then run it. The README's build order is sequenced so each step is
 provable on its own.
 
-**5. Run the gates constantly, not at the end.**
+**5. Run the gates constantly, not at the end** (2A; on Assignment 3, `run_questions.py`).
 
 ```bash
 node eval/eval.mjs       # or the assignment's equivalent

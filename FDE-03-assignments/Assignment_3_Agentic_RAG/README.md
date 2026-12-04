@@ -78,7 +78,7 @@ this environment, because its packages clash with ADK's.
 
 1. **Document search** (`search_docs`, TODO 1). Chunk your documents, embed the chunks, store them
    in a vector store (Qdrant, Chroma or pgvector), and return the top passages, each with the file
-   and section it came from. Your design note says how you chunk and why.
+   and section it came from. Your video says how you chunk and why.
 2. **Video search** (`search_videos`, TODO 2). Index the transcripts with their timestamps. A hit
    returns the video, the start time, a link that opens at that second, and the exact words said.
    A video answer quotes one sentence word for word and links to that moment.
@@ -98,9 +98,9 @@ this environment, because its packages clash with ADK's.
    The model never touches the database file. It only sees three tools: `list_tables`,
    `describe_table` and `run_query`.
 3. **Add one tool of your own** to `sql_server.py` that fits your problem (for example
-   `meetings_with(company)`), and say in your design note when a narrow tool beats raw SQL.
-4. Add 5 questions that need the database (section 5) and run them all again: Part A's 15 must
-   still pass.
+   `meetings_with(company)`), and say in your Part B video when a narrow tool beats raw SQL.
+4. Add 5 questions that need the database (section 5) and run all 20 again: the target is 16 of 20
+   (see Done means).
 
 ### Read-only is enforced in code
 
