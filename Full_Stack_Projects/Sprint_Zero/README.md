@@ -205,7 +205,7 @@ Data and auth come from the **data layer**: `local` (SQLite + a self-issued JWT 
 
 ## 🚀 Quick start
 
-> **TL;DR (default, zero-setup):** `git clone https://github.com/yousuf-labs/sprint-zero && cd sprint-zero && claude` → then `/sprint-zero https://twenty.com`. No account, no keys.
+> **TL;DR (default, zero-setup):** copy this folder into a new repository of your own, open it, run `claude` → then `/sprint-zero https://twenty.com`. No account, no keys.
 
 ### 1. Prerequisites
 
@@ -214,12 +214,9 @@ Data and auth come from the **data layer**: `local` (SQLite + a self-issued JWT 
 - Playwright MCP registered in Claude Code (so QA can drive the browser for web apps). If `claude mcp list` does not show `playwright`, install it and register it under that name.
 - **Nothing else for the default `local` data layer** — no account, no keys. A free [Supabase](https://supabase.com) account is needed only if you choose the `supabase` data layer (see below).
 
-### 2. Clone
+### 2. Copy the kit
 
-```bash
-git clone https://github.com/yousuf-labs/sprint-zero
-cd sprint-zero
-```
+Copy `Full_Stack_Projects/Sprint_Zero/` from the course repo into a new repository of your own and open that folder. Use this copy, not the original `yousuf-labs/sprint-zero` repo: that one is an older version and needs Supabase.
 
 That's the whole setup for the default (`local`) data layer — no `.env` to fill in.
 

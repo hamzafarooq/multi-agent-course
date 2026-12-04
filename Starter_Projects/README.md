@@ -24,7 +24,7 @@ and run it. None of them ship secrets.
 [word-humanizer](https://github.com/hamzafarooq/word-humanizer/) ·
 [seo-writer](https://github.com/hamzafarooq/seo-writer) ·
 [linkedin-growth](https://github.com/hamzafarooq/linkedin-growth) ·
-[sprint-zero](https://github.com/yousuf-labs/sprint-zero) (also in [`Full_Stack_Projects/Sprint_Zero`](../Full_Stack_Projects/Sprint_Zero)).
+[Sprint Zero](../Full_Stack_Projects/Sprint_Zero) (use the course copy; the original at yousuf-labs/sprint-zero is an older version).
 
 For the course's own reference app, **Alex**, the world's simplest agent - a harness you can take apart,
 see [`modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/`](../modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/).

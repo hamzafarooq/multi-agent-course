@@ -1,0 +1,22 @@
+name: release checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: integrity.json matches its files; clone links stay in the course
+        run: python .github/scripts/release_checks.py
+      - name: every vercel.json source pattern is one Vercel accepts
+        run: |
+          npm i --no-save --prefix .github/scripts path-to-regexp@6.3.0
+          node .github/scripts/check_vercel.mjs
