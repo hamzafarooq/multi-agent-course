@@ -1,4 +1,4 @@
-# LEDGER: a procurement audit planner, built as a harness
+# Assignment 2A: a procurement audit planner, built as a harness
 
 *Assignment 1 · Forward Deployed Engineering Bootcamp, cohort 3 (2026-04) · Modules 1–2*
 
@@ -11,7 +11,7 @@ reading a long rulebook, skimming years of committee papers, and pulling a small
 of payments without first looking at the whole population. It is slow, it varies by auditor, and
 a random sample almost certainly misses the handful of payments that matter.
 
-Ledger plans that audit from the council's public data. It reads the purchasing rulebook into
+The planner plans that audit from the council's public data. It reads the purchasing rulebook into
 testable rules, analyses every payment against them, folds in past audit history, rates the risks
 for the auditor to approve, and turns the approved risks into an audit planning pack: what to
 test, which payments to pull, what to ask the council for. A team of agents then challenges and

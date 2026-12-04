@@ -1,4 +1,4 @@
-# DESIGN.md: Ledger
+# DESIGN.md: Assignment 2A, the procurement audit planner
 
 > Copy this to `DESIGN.md` and answer the five questions **before you write a skill or an
 > agent**, then revise it as the build teaches you. `eval/build_report.py` reads it by

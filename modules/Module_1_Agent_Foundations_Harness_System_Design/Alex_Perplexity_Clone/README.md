@@ -4,7 +4,7 @@
 > at a time and watch a language model become an agent.
 
 > **Module 1 reference app.** This is the finished Perplexity-style clone the
-> [LUMINA PRD](../Assignment_1_Lumina/PRD.md) asks you to build your own version
+> [previous cohort's search-engine PRD](../Assignment_1_Lumina/PRD.md) asks you to build your own version
 > of. Clone it, run it locally, read the trace panel, then change it. Hosted copy:
 > **https://lumina-perplexity-clone.vercel.app** (password-gated; the password is
 > shared in the live session because live API keys sit behind it).

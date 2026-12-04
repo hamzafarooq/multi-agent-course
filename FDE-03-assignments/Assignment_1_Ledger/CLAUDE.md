@@ -1,4 +1,4 @@
-# CLAUDE.md: Ledger, a procurement audit planning system
+# CLAUDE.md: Assignment 2A, a procurement audit planning system
 
 @AGENTS.md
 

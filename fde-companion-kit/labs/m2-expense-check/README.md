@@ -7,7 +7,7 @@ policy. In class you build the harness for it in three moves, ten minutes each:
 2. a **subagent** that checks all 40 claims against those rules, with Python it writes and runs,
 3. an **eval** that tells you whether the skill is right, not just whether it ran.
 
-It is the same shape as your assignment, Ledger, at a size you can finish in class. The
+It is the same shape as your Assignment 2A, at a size you can finish in class. The
 company and everyone in the data are made up.
 
 ## Start

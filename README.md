@@ -1,25 +1,25 @@
 <div align="center">
 
 # 🤖 Forward Deployed Engineering Bootcamp
-### Build production AI systems, from first agent to deployed capstone
+### Build production AI systems, from first agent to deployed final project
 
-**Six weeks to become a forward deployed engineer: learn how harnesses work, build a search and RAG agent, grow it into a multi-agent system with evals throughout, then ship a capstone on a real problem of your choosing.**
+**Six weeks to become a forward deployed engineer: learn how harnesses work, build a search and RAG agent, grow it into a multi-agent system with evals throughout, then ship a final project on a real problem of your choosing.**
 
 [![FDE Bootcamp](https://img.shields.io/badge/Maven-Forward%20Deployed%20Engineering%20Bootcamp%20★%204.9-FF6F61?style=for-the-badge)](https://maven.com/boring-bot/ai-system-design)
 &nbsp;
 ![Shape](https://img.shields.io/badge/6%20Weeks-7%20live%20sessions-2EA043?style=for-the-badge)
 &nbsp;
-![Projects](https://img.shields.io/badge/4%20projects-%2B%201%20specialization-6E40C9?style=for-the-badge)
+![Assignments](https://img.shields.io/badge/3%20assignments%20%2B%20final%20project-%2B%201%20specialization-6E40C9?style=for-the-badge)
 &nbsp;
 [![FDE Companion](https://img.shields.io/badge/FDE-Companion-0F766E?style=for-the-badge)](https://companion.traversaal.ai)
 &nbsp;
 [![Built with Claude](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 
-[**FDE Bootcamp on Maven**](https://maven.com/boring-bot/ai-system-design) · [**Companion**](https://companion.traversaal.ai) · [**Curriculum**](#course-curriculum) · [**The four projects**](#the-four-projects) · [**What you'll build**](#what-youll-build) · [**Learn with Claude**](#learn-with-claude-ai-tutor)
+[**FDE Bootcamp on Maven**](https://maven.com/boring-bot/ai-system-design) · [**Companion**](https://companion.traversaal.ai) · [**Curriculum**](#course-curriculum) · [**The assignments**](#the-assignments) · [**What you'll build**](#what-youll-build) · [**Learn with Claude**](#learn-with-claude-ai-tutor)
 
-<img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules, the Voice AI Agents workshop, Demo Day, and four projects" src="assets/course-outline-2026-04.png" />
+<img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules, the Voice AI Agents workshop, Demo Day, three assignments and the final project" src="assets/course-outline-2026-04.png" />
 
-**Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 4 projects · 1 specialization · closing with Demo Day**
+**Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 3 assignments + a final project · 1 specialization · closing with Demo Day**
 
 </div>
 
@@ -27,7 +27,7 @@
 
 Welcome to the official course repository for the **Forward Deployed Engineering Bootcamp** ([★ 4.9 from 87 ratings on Maven](https://maven.com/boring-bot/ai-system-design)): all the code, notebooks, exercises, and project specs used throughout the course.
 
-Six modules teach the concepts; four projects make you ship them. A dedicated **Voice AI Agents** workshop adds a specialization, **telemetry, observability, and evaluations** run underneath every project from the first one on, and the course closes with **Demo Day**, where you demo your Capstone live. The **[FDE Companion](https://companion.traversaal.ai)** goes alongside every module.
+Six modules teach the concepts; the assignments and a final project make you ship them. A dedicated **Voice AI Agents** workshop adds a specialization, **telemetry, observability, and evaluations** run underneath every assignment from the first one on, and the course closes with **Demo Day**, where you demo your final project live. The **[FDE Companion](https://companion.traversaal.ai)** goes alongside every module.
 
 > **Branches are cohort archives.** `main` is always the course as it is being taught now
 > (currently cohort 2026-04). Every past cohort is frozen on its own branch and never moves again:
@@ -77,22 +77,22 @@ Modern AI builders need more than model skills.
 5. [Module 5: Multi-agent Systems with MCP, A2A, and Orchestration](#module-5-multi-agent-systems-with-mcp-a2a-and-orchestration)
 6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling)
 7. [Specialization workshop: Voice AI Agents](#specialization-workshop-voice-ai-agents)
-8. [Demo Day: showcase your Capstone](#demo-day-showcase-your-capstone)
+8. [Demo Day: showcase your final project](#demo-day-showcase-your-final-project)
 
-**Also on this page:** [The FDE Companion](#the-fde-companion-before-day-one-and-throughout) · [The four projects](#the-four-projects) · [How to use this repo](#how-to-use-this-repo) · [What you'll build](#what-youll-build) · [Sprint Zero](#full-stack-projects) · [Starter Projects](#starter-projects) · [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback) · [Start here](START_HERE.md) · [How to submit](SUBMISSION.md)
+**Also on this page:** [The FDE Companion](#the-fde-companion-before-day-one-and-throughout) · [The assignments](#the-assignments) · [How to use this repo](#how-to-use-this-repo) · [What you'll build](#what-youll-build) · [Sprint Zero](#full-stack-projects) · [Starter Projects](#starter-projects) · [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback) · [Start here](START_HERE.md) · [How to submit](SUBMISSION.md)
 
 ### 🗺️ Course at a glance
 
-| # | Module | The big idea | Project |
+| # | Module | The big idea | Assignment |
 |---|--------|--------------|---------|
-| 1️⃣ | **Welcome to the World of FDEs** | What FDEs do, leading without authority, communication, landing the role | 📒 **Ledger** kicks off |
-| 2️⃣ | **Agent Loop, Harness & System Design** | How agents reason and act, what a harness does, and evals and observability from day one | 📒 **Ledger**: skills, sub-agents, human gate |
-| 3️⃣ | **Building Your Own Harness, ReAct Agents, MCP & ADK** | From Claude Code to your own harness, and the system design trade-offs | 📣 **Herald** kicks off |
-| 4️⃣ | **RAG and LLM Deployment Deep Dive** | Running your own model on a GPU, then multimodal agentic RAG across documents and video, measured against golden datasets | 📣 **Herald**: RAG, video RAG, golden datasets |
-| 5️⃣ | **Multi-agent Systems with MCP, A2A, and Orchestration** | Coordinate agents, tools, and outside systems so multi-step workflows stay reliable | 🎼 **Chorus**: builds on Herald |
-| 6️⃣ | **Deployment & Scaling** | Take agentic systems to production, scale them, keep them observable | 🏆 **Capstone** kicks off: a problem of your choosing |
-| 🎙️ | **Voice AI Agents** (specialization workshop, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **VOXA** |
-| 🚀 | **Demo Day** | Show it, measure it, defend it | 🏆 **Capstone**, demoed live |
+| 1️⃣ | **Welcome to the World of FDEs** | What FDEs do, leading without authority, communication, landing the role | 📝 **Assignment 1**: leading without authority; 📒 **Assignment 2** starts |
+| 2️⃣ | **Agent Loop, Harness & System Design** | How agents reason and act, what a harness does, and evals and observability from day one | 📒 **Assignment 2A or 2B** |
+| 3️⃣ | **Building Your Own Harness, ReAct Agents, MCP & ADK** | From Claude Code to your own harness, and the system design trade-offs | |
+| 4️⃣ | **RAG and LLM Deployment Deep Dive** | Running your own model on a GPU, then multimodal agentic RAG across documents and video, measured against golden datasets | 🔎 **Assignment 3, Part A**: documents, video and the web |
+| 5️⃣ | **Multi-agent Systems with MCP, A2A, and Orchestration** | Coordinate agents, tools, and outside systems so multi-step workflows stay reliable | 🔎 **Assignment 3, Part B**: your database through MCP |
+| 6️⃣ | **Deployment & Scaling** | Take agentic systems to production, scale them, keep them observable | 🏆 **Final project** starts: a problem of your choosing |
+| 🎙️ | **Voice AI Agents** (specialization workshop, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **A voice agent** |
+| 🚀 | **Demo Day** | Show it, measure it, defend it | 🏆 **Final project**, demoed live |
 
 ---
 
@@ -109,7 +109,7 @@ Open `multi-agent-course` in VS Code, open the Claude panel, and type `/companio
 
 - **Gets you set up.** Checks Git and that you've opened the right folder, pulls the latest course files, and asks your name, your role and how you like to learn (Socratic, lecture with checkpoints, or hands-on build-along).
 - **Shows you around.** A five-minute tour of the repo: where to start, this cohort's projects, how you submit, the module material, and the starter projects, with the first step picked for your role.
-- **Answers anything about the course.** *"/companion where do I start on Ledger?"*, *"where's the material for module 3?"*, *"what's the difference between a skill and a subagent?"* It reads the repo before answering and links you to the exact files.
+- **Answers anything about the course.** *"/companion where do I start on Assignment 3?"*, *"where's the material for module 3?"*, *"what's the difference between a skill and a subagent?"* It reads the repo before answering and links you to the exact files.
 - **Teaches, quizzes and builds with you.** Ask it to teach a module, quiz you, or walk you through a hands-on exercise, in the style you picked.
 - **Remembers where you are.** Your progress and weak spots live in `progress/learner-progress.md`; next time, `/companion` picks up where you left off.
 - **Runs the companion's hands-on steps.** The topics on the site that have something to do here (Parcelly's orders, your tip splitter, a client brief) use the files in [`fde-companion-kit/`](fde-companion-kit/README.md).
@@ -120,19 +120,20 @@ You never type commands: it runs them, says what each one does, and asks before 
 
 ---
 
-## The Four Projects
+## The Assignments
 
-Concepts are taught in the modules; the projects are where you ship. Each is a real product built end to end and graded against a **measurable rubric plus a short video demo, not vibes**. Each project spec lands in its module folder as the course reaches it.
+Concepts are taught in the modules; the assignments are where you ship. Each is graded on **a video of what works and its eval outcome, not your code** (see [`SUBMISSION.md`](SUBMISSION.md)). Each brief lands in [`FDE-03-assignments/`](FDE-03-assignments/) as the course reaches it.
 
-| # | Project | Modules | You build | Spec |
-|---|---|---|---|---|
-| 1 | 📒 **Ledger**: Procurement Audit Planner | 1–2 | An agent team built from skills and sub-agents, with a human gate before anything consequential happens | [Ledger spec](FDE-03-assignments/Assignment_1_Ledger/) |
-| 2 | 📣 **Herald**: Search & RAG | 3–4 | Internet search and deep research, RAG and video RAG, measured against golden datasets | spec coming |
-| 3 | 🎼 **Chorus**: builds on Herald | 5 | Herald grown into a multi-agent system: MCP + ADK, A2A, and orchestration | spec coming |
-| 4 | 🏆 **Capstone**: a problem of your choosing | 6 → Demo Day | Your own problem statement, built, deployed, and demoed live on Demo Day | spec coming |
-| 🎙️ | **VOXA** (workshop project): open-source voice agent | Workshop | A streaming STT → LLM → TTS voice agent that holds a real-time conversation | [Voice Agent spec](fde-past-assignments/Assignment_2_voice_agent/) |
+| # | Modules | You build | Brief |
+|---|---|---|---|
+| 1 | 1 | A short write-up on leading without authority | announced in class |
+| 2A | 1–2 | A procurement audit planner: an agent team of skills and sub-agents, with a human gate before anything consequential | [Assignment 2A](FDE-03-assignments/Assignment_1_Ledger/) |
+| 2B | 1–2 | An app built by a sub-agent product team, from a reference product you pick | [Assignment 2B](FDE-03-assignments/Assignment_1_Sprint_Zero/) |
+| 3 | 4–5 | An agent that can find things: documents, video and the web (Part A), then your database through MCP (Part B). Part 1 of the final project | [Assignment 3](FDE-03-assignments/Assignment_3_Agentic_RAG/) |
+| 🏆 | 6 → Demo Day | Final project: your own problem, built, deployed, and demoed live on Demo Day | coming |
+| 🎙️ | Workshop | A voice agent: streaming STT → LLM → TTS that holds a real-time conversation | [Voice agent brief](fde-past-assignments/Assignment_2_voice_agent/) |
 
-**Telemetry, observability, and evaluations run throughout every project.** Every project ships an `eval/` folder with a `rubric.json` and an `eval.py` that scores your running deployment, captures evidence, and produces a **Product Evaluation** report you submit with a 60–90s demo. [See a sample scorecard →](fde-past-assignments/Assignment_1_Live_Translate/README.md#sample-scorecard)
+**Telemetry, observability, and evaluations run throughout every project.** Every assignment is judged on an eval from a real run, never on code: Assignment 2A ships an `eval/` folder with a `rubric.json` that scores your running deployment; Assignment 3's eval is the `run_questions.py` report you mark against your own graded questions. Each comes with a short demo video. [See a sample scorecard →](fde-past-assignments/Assignment_1_Live_Translate/README.md#sample-scorecard)
 
 ---
 
@@ -140,15 +141,15 @@ Concepts are taught in the modules; the projects are where you ship. Each is a r
 
 ### Start here: understand the course in 15 minutes
 
-1. **Read the outline above**, then the [course at a glance](#quick-links) table: six modules, a voice workshop, and four shipped projects.
+1. **Read the outline above**, then the [course at a glance](#quick-links) table: six modules, a voice workshop, three assignments and a final project.
 2. **Open one module folder.** Module material lives at `modules/Module_N_Name/` and follows the same shape: a `README.md` that says what the module covers and what's inside, a `study-material/` folder with `lesson.md`, `key-concepts.md`, `exercises.md`, `quiz.md`, and `recap-and-preview.md`, and the notebooks, apps, and specs next to them. The folder names still carry the previous cohort's titles; the [curriculum](#course-curriculum) below maps each module of this cohort to the folders that hold its material. A good first stop is [Alex](modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md), a finished reference app you can clone and take apart.
 3. **Let an agent walk you through it.** Open the repo in Claude Code and type `/companion`, or point any other coding agent at [`AGENTS.md`](AGENTS.md). Either way you get a tutor that teaches one concept at a time and tracks you in `progress/learner-progress.md`. See [Learn with Claude](#learn-with-claude-ai-tutor).
-4. **Read one project spec end to end** before touching code. The [LUMINA PRD](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md) from the previous cohort shows the shape every project follows: a fixed API contract, a provided UI that is the acceptance test, an SLA you prove with a benchmark, and a rubric. This is a *reading* course first.
-5. **Know how work gets judged** and how to give feedback that helps: [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback). And how you submit: a Vercel link to your deployed app with an `/evals` sub page that proves itself. See [`SUBMISSION.md`](SUBMISSION.md).
+4. **Read one project spec end to end** before touching code. The [previous cohort's search-engine PRD](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md) shows the shape of a full project spec, the one Assignment 2A follows: a fixed API contract, a provided UI that is the acceptance test, an SLA you prove with a benchmark, and a rubric. Assignment 3 is lighter: a README and a starter. This is a *reading* course first.
+5. **Know how work gets judged** and how to give feedback that helps: [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback). And how you submit: a video of what works and its eval outcome, never code. See [`SUBMISSION.md`](SUBMISSION.md).
 
 ### Layout
 
-- Content is organized **module by module** under `modules/`, aligned with the live sessions and project milestones. New project specs ship inside their module folders; the previous cohort's specs, still used for VOXA and as reference material, live under `fde-past-assignments/`. Ungraded practice apps live in `Starter_Projects/`, and the companion's hands-on steps in `fde-companion-kit/`.
+- Content is organized **module by module** under `modules/`, aligned with the live sessions and project milestones. New project specs ship inside their module folders; the previous cohort's specs, still used for the voice workshop and as reference material, live under `fde-past-assignments/`. Ungraded practice apps live in `Starter_Projects/`, and the companion's hands-on steps in `fde-companion-kit/`.
 - **Google Colab Pro** is the preferred environment for the notebooks. You can also **clone locally** and run them in Jupyter or your IDE.
 - Most notebooks include their own dependencies via `!pip install`; where a module needs more, a `requirements.txt` sits alongside it.
 
@@ -218,7 +219,7 @@ What forward deployed engineers do, leading without authority, communication, la
 - [FDE Companion](https://companion.traversaal.ai): the Foundation (your FDE workbench) and Module 1 (what an FDE does, a first look at system design), with its hands-on steps in [`fde-companion-kit/`](fde-companion-kit/README.md)
 - Optional reading on leading without authority: [Leading AI Systems Across Teams](modules/Module_6_Leading_AI_Systems_Across_Teams/README.md)
 
-**🚀 Project kickoff: Ledger.** A procurement audit planner built by an agent team: skills, sub-agents, a human gate. It runs across Modules 1–2. Spec: [`FDE-03-assignments/Assignment_1_Ledger/`](FDE-03-assignments/Assignment_1_Ledger/).
+**🚀 Assignments:** 1, a short write-up on leading without authority, and 2 starts: 2A, a procurement audit planner built by an agent team, or 2B, an app built by a sub-agent product team. It runs across Modules 1–2. Briefs: [`FDE-03-assignments/`](FDE-03-assignments/README.md).
 
 ---
 
@@ -235,7 +236,7 @@ How agents reason and act, what a harness does, AI system design, and evals and 
 **🔎 Reference app: Alex.** A finished Perplexity-style assistant you can clone and take apart. Four levels (LLM → chatbot → tool-using agent → RAG assistant), a debug panel that shows the exact API request behind every answer, and a keyword-vs-semantic Search Lab. Hosted at https://lumina-perplexity-clone.vercel.app (password shared in class).
 [Open Alex →](modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md)
 
-**📒 Project: Ledger** (continues). Skills, sub-agents, a human gate, and an agent team.
+**📒 Assignment 2** (continues). Skills, sub-agents, a human gate, and an agent team.
 
 ---
 
@@ -254,8 +255,6 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 - [`FDE-03-labs/`](FDE-03-labs/): the ReAct vs Router lab, in plain Python and in ADK (Colab notebooks, or `.py` files for VS Code)
 
 **📦 Featured project: [Sprint Zero](#full-stack-projects).** A multi-agent system that turns a product URL and three answers into six spec docs and a working full-stack app: the orchestrator + subagents pattern, end to end.
-
-**🚀 Project kickoff: Herald.** Search & RAG: internet search and deep research, growing into RAG and video RAG in Module 4.
 
 ---
 
@@ -295,7 +294,7 @@ streamlit run app.py
 **📏 Featured notebook: AI Evaluation Metrics.** A plain-English tour of the metrics used across every layer of an AI system: LLM quality & reasoning, RAG retrieval & generation, and full agent/multi-agent evaluation. No API keys, no model downloads, just the standard library doing the arithmetic so you can watch the numbers move.
 [View documentation →](modules/Module_3_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/modules/Module_3_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/AI_Eval_Metrics.ipynb)
 
-**📣 Project: Herald** (continues). RAG + video RAG, measured against golden datasets.
+**🔎 Assignment 3, Part A.** One ADK agent over your documents, your videos and the web, measured against your own graded questions.
 
 ---
 
@@ -319,7 +318,7 @@ cp .env.example .env      # add Google Cloud + Mem0 keys
 python -m cs_agent.a2a.run_servers   # start the A2A servers, then run the CLI
 ```
 
-**🚀 Project: Chorus.** Builds on Herald: MCP + ADK, A2A, and orchestration.
+**🔎 Assignment 3, Part B.** Your database, reached through an MCP server.
 
 ---
 
@@ -335,7 +334,7 @@ Take agentic systems to production: deploy them, scale them, and keep them obser
 - [AI Infra on Kubernetes](fde-past-assignments/Bonus_AI_Infra_K8s/README.md): self-hosted model serving (vLLM on GKE) with manifests, a demo, and evals
 - [FDE Companion](https://companion.traversaal.ai), topic 6.1 *Why demos break in production*, with its client brief in [`fde-companion-kit/labs/m5-client-brief/`](fde-companion-kit/labs/m5-client-brief/)
 
-**🚀 Project kickoff: Capstone.** A problem of your choosing: your own problem statement, built and deployed, then demoed live on [Demo Day](#demo-day-showcase-your-capstone).
+**🚀 Final project starts.** A problem of your choosing: your own problem statement, built and deployed, then demoed live on [Demo Day](#demo-day-showcase-your-final-project).
 
 ---
 
@@ -349,14 +348,14 @@ A dedicated 3–4 hour live workshop where you build an open-source voice agent 
 
 **Material in this repo:** [`modules/Module_5_Voice_Agents_Conversational_Systems/`](modules/Module_5_Voice_Agents_Conversational_Systems/README.md)
 
-**🎙️ Workshop project: VOXA.** An open-source voice agent: streaming STT → LLM → TTS with a knowledge router, evals, and telemetry, holding a real-time conversation.
+**🎙️ Workshop project: a voice agent.** Open-source: streaming STT → LLM → TTS with a knowledge router, evals, and telemetry, holding a real-time conversation.
 [Voice Agent spec →](fde-past-assignments/Assignment_2_voice_agent/)
 
 ---
 
-### Demo Day: showcase your Capstone
+### Demo Day: showcase your final project
 
-**Showcase · Evaluate · Feedback · Next steps.** The course closes with Demo Day. You demo your **Capstone** live: a real problem of your choosing, deployed and doing real work. It is graded on the rubric, not the pitch: scored by its eval, critiqued on its trajectory, and defended on the numbers you declared before you built it.
+**Showcase · Evaluate · Feedback · Next steps.** The course closes with Demo Day. You demo your **final project** live: a real problem of your choosing, deployed and doing real work. It is graded on the rubric, not the pitch: scored by its eval, critiqued on its trajectory, and defended on the numbers you declared before you built it.
 
 [Demo Day brief →](modules/Module_7_Demo_Day/README.md)
 
@@ -370,13 +369,12 @@ This course goes beyond theory. Across six weeks, the workshop, and Demo Day you
 |------------|----------------|
 | 🔁 **ReAct agent** built from scratch | You understand the loop, not just a framework |
 | 🤝 **Sprint Zero**: multi-agent app builder | You can orchestrate specialized subagents to a shared spec |
-| 📒 **Ledger**: procurement audit planner | You can build an agent team from skills and sub-agents, with a human gate where it matters |
-| 📣 **Herald**: search & RAG, with 🎬 **Moment RAG** as the video reference | Retrieval reasons across the web, documents, and video, and is measured against golden datasets |
-| 🎼 **Chorus**: Herald as a multi-agent system | You can coordinate many agents over real protocols (MCP · ADK · A2A) |
+| 📒 **Assignment 2A**: procurement audit planner | You can build an agent team from skills and sub-agents, with a human gate where it matters |
+| 🔎 **Assignment 3**: search & RAG, with 🎬 **Moment RAG** as the video reference | Retrieval reasons across the web, documents, and video, and is measured against golden datasets |
 | 🛎️ **Multi-agent support system** (MCP · A2A · ADK) | You can wire the protocol layer end to end and secure it |
 | ✅ **Evaluation + telemetry, in every project** | You ship with measurable quality and observability |
-| 🎙️ **VOXA**: real-time voice agent | You can budget latency and survive barge-in |
-| 🏆 **Capstone**: your problem, deployed and demoed live on Demo Day | You can take a real problem from statement to production, and defend it on the numbers |
+| 🎙️ **Voice agent**: real-time | You can budget latency and survive barge-in |
+| 🏆 **Final project**: your problem, deployed and demoed live on Demo Day | You can take a real problem from statement to production, and defend it on the numbers |
 
 ---
 
@@ -423,7 +421,7 @@ self-contained: read its README, copy `.env.example` to `.env`, run it. None shi
 | [meetingmemo](Starter_Projects/meetingmemo/) | Turns raw meeting notes into a structured standup update (Next.js + Anthropic API) | Module 2 |
 | [meeting-notes-summarizer](Starter_Projects/meeting-notes-summarizer/) | Summarizes meeting notes into action items (Node.js + Express) | Module 2 |
 | [prd-generator](Starter_Projects/prd-generator/) | Single-page PRD generator | Module 3 |
-| [royal-pop-website](Starter_Projects/royal-pop-website/) | Scroll-driven product landing page built from a 15-second video (GSAP, Lenis, canvas frame playback) | Module 3 / Capstone |
+| [royal-pop-website](Starter_Projects/royal-pop-website/) | Scroll-driven product landing page built from a 15-second video (GSAP, Lenis, canvas frame playback) | Module 3 / final project |
 
 Also worth a look, hosted elsewhere: [word-humanizer](https://github.com/hamzafarooq/word-humanizer/) ·
 [seo-writer](https://github.com/hamzafarooq/seo-writer) · [linkedin-growth](https://github.com/hamzafarooq/linkedin-growth).
@@ -442,11 +440,11 @@ Everything in this repo, a module, a project submission, a pull request, is held
 3. **Every rule cites the failure that created it.** A rule with no incident behind it is an opinion. Rules in this course carry IDs (`A1` tool errors surface, `A2` the loop finished rather than hit a cap, `R2` forbidden tools were not called, `E2` declared eval thresholds met, `B1`–`B3` token, latency, and cost budgets, `P1` a human read the trajectory) and each cites the real incident that made it a rule.
 4. **Gates run in order, and each one blocks.** Static checks, then the declared contract, then a smoke run, then the trajectory, then the eval, then a human. Cheap and deterministic first; expensive and human last. Nothing downstream runs on upstream garbage.
 
-The [LUMINA spec, section 13](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) (from the previous cohort) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
+The [previous cohort's search-engine spec, section 13](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) (from the previous cohort) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
 
 ### How to give feedback that helps
 
-Whether you are reviewing a classmate's capstone or opening an issue on this repo:
+Whether you are reviewing a classmate's final project or opening an issue on this repo:
 
 - **Read the trajectory, not the answer.** Before you say a project works, read one complete *successful* run and one complete *failing* run, every step. If you cannot produce a failing run, you do not understand the failure surface yet. Say which two runs you read.
 - **Cite a rule ID, then the evidence.** "`A1`: the fetch on step 3 failed and returned an empty string the model read as a normal result" is a better review than a paragraph. It points at the precedent and tells the author exactly what to fix.

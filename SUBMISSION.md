@@ -1,15 +1,25 @@
 # Submission Guidelines
 
-One rule for every project in this course: **you submit a URL, and the URL proves itself.**
+One rule for every assignment in this course: **you submit a video of what works and its eval
+outcome, never code.**
 
 New to how these assignments are structured? Start with
 [`START_HERE.md`](START_HERE.md).
 
 ## What you submit
 
-A single **Vercel link** to your deployed app. That's it. **No repo, no zip, no code.** Nobody reads
-your source to grade you; the running product and its own evidence page are the submission. The app
-must have two things a grader can open without asking you anything:
+| Assignment | You submit |
+|---|---|
+| **Assignment 3** | **A Loom video** showing what works, and **a link to your eval report**, a file in your repo. Its README says what the video must show |
+| **Final project** | Demoed live on Demo Day; its hand-in comes with its brief |
+| **Assignment 2A** (procurement audit planner) | **A Vercel link** whose `/evals` page carries the eval and the video, as below |
+| **Assignment 2B** (the sub-agent product team) | A demo video and the six spec docs, as its README says |
+
+Nobody reads your source to grade you. **No zip, no code.**
+
+### Assignment 2A: one Vercel link
+
+The app must have two things a grader can open without asking you anything:
 
 | Route | What it is |
 |---|---|
@@ -21,7 +31,7 @@ tooling can pull it. Its shape:
 
 ```jsonc
 {
-  "assignment": "LUMINA",
+  "assignment": "2A",
   "student": "Priya Nair",
   "video": "https://youtu.be/…",
   "design": { /* the five questions: components, responsibilities, communication, state, trade-offs */ },
@@ -37,27 +47,27 @@ tooling can pull it. Its shape:
 ```
 
 The `/evals` page is **not** something you hand-write. Your project's eval skill
-(for example `/fde-lumina-eval`) runs the gates against the deployed app and writes
+(for example `/fde-ledger-eval`) runs the gates against the deployed app and writes
 `report.json`; the provided UI renders it. Numbers on that page come from a real run.
 **Fabricated numbers are an automatic fail.**
 
 ## Where and when
 
-Post the Vercel URL where your instructor tells you (the Maven assignment for the project, or the
-cohort channel). The URL is the submission; nothing else needs attaching.
+Post your links where your instructor tells you (the Maven assignment, or the cohort channel).
 
-| Project | Modules | Due |
+| Assignment | Modules | Due |
 |---|---|---|
-| Ledger (procurement audit planner) | 1–2 | announced in class |
-| Herald (search & RAG) | 3–4 | announced in class |
-| Chorus (multi-agent, builds on Herald) | 5 | announced in class |
-| Capstone (a problem of your choosing) | 6 | demoed live on Demo Day, URL posted before the session |
-| VOXA (voice agent, workshop project) | Workshop | announced in class |
+| 1: leading without authority | 1 | announced in class |
+| 2A or 2B | 1–2 | announced in class |
+| 3, Part A: documents, video and the web | 4 | before Module 5 |
+| 3, Part B: your database through MCP | 5 | announced in Module 5 |
+| Final project (a problem of your choosing) | 6 | demoed live on Demo Day |
+| Voice agent (workshop project) | Workshop | announced in class |
 
-Your app must be **up when it is graded**. Graders run the eval against your URL during the
+**Assignment 2A:** your app must be **up when it is graded**. Graders run the eval against your URL during the
 grading window, so a sleeping or broken deploy scores what it shows.
 
-**Where each piece lives.** Only the first row is fixed:
+**Where each piece lives (Assignment 2A).** Only the first row is fixed:
 
 | Piece | Host | Fixed? |
 |---|---|---|
@@ -70,7 +80,7 @@ Deployment choice does not affect your grade, with one exception: a service that
 or enforces a spend cap must not be reachable from the internet, because a cap that can be
 bypassed by calling the service directly is not a cap. That is a red line, not a preference.
 
-## Before you post the link
+## Before you post a Vercel link (Assignment 2A)
 
 - [ ] `/` works for a stranger with no setup: fresh browser, no local services.
 - [ ] `/evals` renders, `/evals/report.json` returns valid JSON, and every number on it came from a run against **this** deployment.
@@ -84,33 +94,35 @@ bypassed by calling the service directly is not a cap. That is a red line, not a
 Reviews cite **rule IDs, then evidence**, per the [quality bar](README.md#the-quality-bar-how-work-is-judged-and-how-to-give-feedback):
 "`A1`: the fetch on step 3 failed and returned an empty string the model read as a normal result."
 Expect that shape, and use it when you review a classmate. Feedback lands as comments on your
-submission within the following week, and the rubric rows marked Fail or Partial tell you what to
-fix first.
+submission within the following week. For 2A, the rubric rows marked Fail or Partial tell you what
+to fix first; for Assignment 3, the targets in its README you missed.
 
 ## Resubmission and lateness
 
-- You may redeploy and re-run your eval as many times as you like before the deadline. The
-  grader takes what the URL shows at grading time.
-- One resubmission is allowed after feedback, for the rows marked Fail or Partial, within one week. Redeploy, re-run the eval, and repost the same URL.
-- Late without notice: the project is graded on the rubric's automated rows only. Talk to the
+- Before the deadline, change your work as often as you like. For 2A the grader takes what the
+  URL shows at grading time; for Assignment 3, the video and report you last posted.
+- One resubmission is allowed after feedback, within one week. 2A: redeploy, re-run the eval,
+  repost the same URL. Assignment 3: post a new Loom link and a new report link.
+- Late without notice: graded on the eval alone (2A: the rubric's automated rows; Assignment 3:
+  the report). Talk to the
   instructor before the deadline if you need more time; life happens, silence doesn't.
 
-## Per-project specifics
+## Per-assignment specifics
 
-Each assignment's README has a **Submit** section with the project-specific flow the video must
-show and the eval skill to run: [Ledger](FDE-03-assignments/Assignment_1_Ledger/README.md#how-you-submit) (eval skill
-`/fde-ledger-eval`) and [VOXA](fde-past-assignments/Assignment_2_voice_agent/README.md) today;
-Herald, Chorus and the Capstone as their specs land. For a finished
-example of the flow, see the previous cohort's [LUMINA](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/README.md#submit). Where an older README says
-"submit `PRODUCT_EVAL.md` plus a video" or asks you to push a repo, read it as: that content now
-lives at `/evals` on your deployed app, and the code stays yours.
+Each assignment's README says what the video must show and how the eval runs:
+[Assignment 2A](FDE-03-assignments/Assignment_1_Ledger/README.md#how-you-submit) (eval skill
+`/fde-ledger-eval`), [Assignment 3](FDE-03-assignments/Assignment_3_Agentic_RAG/README.md#hand-in)
+(a Loom video and your `run_questions.py` report), and the
+[voice agent](fde-past-assignments/Assignment_2_voice_agent/README.md). The final project's
+brief lands as the course reaches it. Where an older README asks you to push a repo for grading,
+read it as: submit the video and the eval, and the code stays yours.
 
 ## Why no code
 
 Three reasons, and none of them is that the code doesn't matter.
 
-1. **A running product is a harder claim than a repo.** Source can look immaculate and not work. A URL a stranger can open, under an eval that ran against that deployment, cannot.
+1. **Working is a harder claim than code.** Source can look immaculate and not work. A video of it working, with an eval that ran against it, cannot.
 2. **It's the forward-deployed reality.** Customers judge the thing that's up, not the branch.
-3. **It keeps the evidence honest.** Every number on `/evals` came from your live app rather than a local run nobody can reproduce. That is the [quality bar](README.md#the-quality-bar-how-work-is-judged-and-how-to-give-feedback)'s first law: a thing that ran is not a thing that worked.
+3. **It keeps the evidence honest.** Every number in your eval came from a real run of your agent. That is the [quality bar](README.md#the-quality-bar-how-work-is-judged-and-how-to-give-feedback)'s first law: a thing that ran is not a thing that worked.
 
-Keep your repo private if you like. Bring it to office hours when you want a pair of eyes on the code itself; that's a conversation, not a submission.
+Your eval report sits in your repo, so share that repo with the course staff (or make it public). Bring the code to office hours when you want a pair of eyes on the code itself; that's a conversation, not a submission.

@@ -20,8 +20,8 @@
 | 04 — Memory & Multimodal Agentic RAG | not started | |
 | 05 — Multi-agent Systems with MCP, A2A, and Orchestration | not started | |
 | 06 — Deployment & Scaling | not started | |
-| Workshop — Voice AI Agents (VOXA) | not started | |
-| Demo Day — Capstone | not started | |
+| Workshop — Voice AI Agents | not started | |
+| Demo Day — final project | not started | |
 
 Status values: not started · in progress · completed · needs review
 

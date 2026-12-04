@@ -179,7 +179,7 @@ File-level RBAC — gating individual documents rather than whole sources — is
 
 **Required — sub-query division.** Split compound questions (e.g. *"What was Uber's and Lyft's revenue in 2021?"*) into individual sub-queries, route each one independently (they may land on different sources), and synthesise a single composed answer with citations preserved.
 
-**Bonus (optional, ungraded) — RBAC with a semantic cache.** Put a cache behind the Section 6 access gate without leaking across roles: a cache keyed only on the question will happily serve a finance answer to an engineer who was just denied. Learners build a role-partitioned (or permission-tagged) cache and pass a self-check that includes an explicit leak test. Good warm-up for **ARGUS**, where caching and cost-per-source reporting are first-class requirements.
+**Bonus (optional, ungraded) — RBAC with a semantic cache.** Put a cache behind the Section 6 access gate without leaking across roles: a cache keyed only on the question will happily serve a finance answer to an engineer who was just denied. Learners build a role-partitioned (or permission-tagged) cache and pass a self-check that includes an explicit leak test.
 
 ---
 
@@ -333,9 +333,8 @@ Beyond the notebooks, `Knowledge_Graphs/` ships a runnable Streamlit app (`app.p
 
 ## Assignments
 
-Two sets, very different in size. The first is the coursework inside the notebooks. The second
-is **ARGUS** — the full-stack project for this module, where you ship the production version of
-what these notebooks teach.
+Two sets. The first is the coursework inside the notebooks. The second is **Assignment 3**, this
+cohort's graded assignment for this module.
 
 ### Set 1 — Notebook assignments
 
@@ -348,26 +347,16 @@ In [`001. Agentic Router.ipynb`](001.%20Agentic%20Router.ipynb), at the end.
 
 The bonus assumes the semantic cache material, so attempt it after notebooks 3 and 4.
 
-### Set 2 — ARGUS (full-stack assignment)
+### Set 2 — Assignment 3
 
-**[Moment Search at Scale](../../fde-past-assignments/Assignment_3_Moment_Search_Scaled/README.md)** — starts Week 3, due before the Week 5 live session.
+**[An agent that can find things](../../FDE-03-assignments/Assignment_3_Agentic_RAG/README.md)**: one
+ADK agent over your documents, your videos and the web (Part A, this module), then your database
+through MCP (Part B, Module 5). You hand in a Loom video of what works and a link to your eval
+report; see [`SUBMISSION.md`](../../SUBMISSION.md).
 
-*Full stack* here means full-stack SWE **and** AI engineering: the frontend, the agent logic, the
-ingestion pipeline, the caching, and the deployment — one product, entirely yours.
-
-Take [`traversaal-ai/momentsearch`](https://github.com/traversaal-ai/momentsearch), a working
-video-only moment-search product, and turn it into a **multi-source knowledge engine**: ingest
-papers and slide decks alongside talks, run them through an **asynchronous work queue**, and
-answer one question with cited moments across every source — the video timestamp *and* the paper
-page *and* the deck slide. Ends with a Fly.io deploy and a benchmark proving ingestion never
-starves search.
-
-It's the production form of this module: routing, hybrid retrieval, caching and cost reporting,
-all under real ingestion load. Read the spec yourself before touching any code — it's a reading
-assignment first, and it says so.
-
-Submission is a single Vercel URL with a working `/` and a self-proving `/evals` page — see
-[`SUBMISSION.md`](../../SUBMISSION.md).
+The previous cohort's assignment for this module,
+[Moment Search at Scale](../../fde-past-assignments/Assignment_3_Moment_Search_Scaled/README.md), is
+still there as reference.
 
 ---
 

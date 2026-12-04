@@ -66,7 +66,7 @@ does." Components: context management, agent loop, tools, memory, permissions, h
 
 The nine rules in [`reference/harness-principles.md`](../reference/harness-principles.md) are
 the transferable layer of this module — what stays true when you change language, framework
-or model. Each is tied to the line of LUMINA that implements it. Read it once now, and again
+or model. Each is tied to the line of the previous cohort's search-engine assignment that implements it. Read it once now, and again
 after you've built something; it reads differently the second time.
 
 ## Where to next

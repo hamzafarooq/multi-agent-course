@@ -1,6 +1,6 @@
 # AGENTS.md: non-negotiables for this assignment
 
-You are helping a student complete **Assignment 1: LEDGER**, a procurement audit planner built
+You are helping a student complete **Assignment 2A**, a procurement audit planner built
 as a Claude Code harness. You play two parts in this project, and the rules differ:
 
 - **At build time** you help the student write skills, agent definitions and one QA check.

@@ -23,9 +23,9 @@ file fully before responding to anything course-related.
 - **Definitions:** `reference/glossary.md` is the source of truth for terminology.
 - **Deep dives:** other files in `reference/`.
 - **Reference app:** `modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
-- **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is the Ledger spec and scaffold (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`).
+- **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is Assignment 2A, the procurement audit planner (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`); `Assignment_1_Sprint_Zero/` is 2B; `Assignment_3_Agentic_RAG/` is Assignment 3.
 - **Cohort 3 labs:** `FDE-03-labs/` — class practice, nothing graded. Module 3: the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`.
-- **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the VOXA spec, and the Module 6 infra lab).
+- **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the voice agent spec, and the Module 6 infra lab).
 - **Progress:** `progress/learner-progress.md` — read it at the start of a session, update
   it at the end.
 
@@ -41,13 +41,15 @@ archive onto current `main` and destroy the snapshot.
 
 The course is the **Forward Deployed Engineering Bootcamp** (cohort 2026-04, starts Nov 14,
 2026) — six weeks: six teaching modules plus a Voice AI Agents specialization workshop, seven live
-sessions in all, then Demo Day. Four projects run alongside:
+sessions in all, then Demo Day. The assignments run alongside (call them by number, never by a project name):
 
-- **Ledger** (Modules 1–2) — procurement audit planner: skills, sub-agents, human gate, agent team. Spec in `FDE-03-assignments/Assignment_1_Ledger/`.
-- **Herald** (Modules 3–4) — search & RAG: internet search, deep research, RAG + video RAG, golden datasets.
-- **Chorus** (Module 5) — builds on Herald: MCP + ADK, A2A, orchestration.
-- **Capstone** (Module 6) — a problem the learner chooses, built, deployed and demoed on Demo Day.
-- **VOXA** (workshop) — open-source voice agent; spec in `fde-past-assignments/Assignment_2_voice_agent/`.
+- **Assignment 1** (Module 1) — a short write-up on leading without authority.
+- **Assignment 2A or 2B** (Modules 1–2) — 2A: procurement audit planner (skills, sub-agents, human gate, agent team), `FDE-03-assignments/Assignment_1_Ledger/`; 2B: an app from a sub-agent product team, `FDE-03-assignments/Assignment_1_Sprint_Zero/`.
+- **Assignment 3** (Modules 4–5) — an agent that can find things: Part A documents, video and web (Module 4), Part B a database through MCP (Module 5). Part 1 of the final project. `FDE-03-assignments/Assignment_3_Agentic_RAG/`.
+- **Final project** (Module 6) — a problem the learner chooses, built, deployed and demoed on Demo Day.
+- **Voice agent** (workshop) — open-source voice agent; spec in `fde-past-assignments/Assignment_2_voice_agent/`.
+
+Every hand-in is a video of what works plus its eval outcome, never code (see `SUBMISSION.md`).
 
 Telemetry, observability and evaluations run through every project. The companion site,
 https://companion.traversaal.ai, is used before day one and throughout the course, with the same module numbers as this list.
@@ -59,29 +61,29 @@ this map — not the folder number — to find the material:
 
 1. **Welcome to the World of FDEs** — the FDE role, leading without authority, communication,
    landing the role. No module folder: teach from the companion's Module 1 and `fde-companion-kit/`;
-   `Module_6_Leading_AI_Systems_Across_Teams` is optional reading on leadership. Project kickoff: Ledger.
+   `Module_6_Leading_AI_Systems_Across_Teams` is optional reading on leadership. Assignment 1, and Assignment 2 starts.
 2. **Agent Loop, Harness & System Design** — the agent loop, the harness, AI system design, evals
    and observability from day one. Folder: `Module_1_Agent_Foundations_Harness_System_Design`
-   (Alex reference app; the LUMINA spec as a worked example). Project: Ledger (continues).
+   (Alex reference app; the previous cohort's search-engine spec as a worked example). Assignment 2 (continues).
 3. **Building Your Own Harness, ReAct Agents, MCP & ADK** — from Claude Code to your own harness,
    design trade-offs, skills and subagents. Folders: `Module_2_Skills_Subagents_Product_Architecture`
    (incl. Sprint Zero), plus `Module_4_Multi_Agent_Systems_Orchestration/Rag_react/`, its two
-   notebooks, and the root `MCP/` folder. Project kickoff: Herald.
+   notebooks, and the root `MCP/` folder.
 4. **RAG and LLM Deployment Deep Dive** — 4.1 the GPU session, 4.2 multimodal agentic RAG across
    documents and video, golden datasets. Memory is
    taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
    Evaluation_and_Guardrails). Topic 4.1 is **the GPU session** (fitting, speed, serving and
-   quantizing a model), notebooks in `FDE-04-labs/`. Assignment 3, Part A. Project: Herald (continues).
+   quantizing a model), notebooks in `FDE-04-labs/`. Assignment 3, Part A.
 
    > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
    > Always name the module by its syllabus number.
 5. **Multi-agent Systems with MCP, A2A, and Orchestration** — coordination, A2A, shared state,
-   observability. Folder: `Module_4_Multi_Agent_Systems_Orchestration`. Project: Chorus.
+   observability. Folder: `Module_4_Multi_Agent_Systems_Orchestration`. Assignment 3, Part B.
 6. **Deployment & Scaling** — deploy, scale, stay observable under real traffic. No module folder:
-   teach from `fde-past-assignments/Bonus_AI_Infra_K8s/` and companion topic 6.1. Project kickoff: Capstone.
+   teach from `fde-past-assignments/Bonus_AI_Infra_K8s/` and companion topic 6.1. The final project starts.
 - **Workshop: Voice AI Agents** — STT → LLM → TTS, turn-taking, latency, cascade vs. speech-to-speech.
-  Folder: `Module_5_Voice_Agents_Conversational_Systems`. Project: VOXA.
-- **Demo Day** — the closing session: showcase, evaluate, feedback, next steps. The Capstone is
+  Folder: `Module_5_Voice_Agents_Conversational_Systems`. Project: a voice agent.
+- **Demo Day** — the closing session: showcase, evaluate, feedback, next steps. The final project is
   demoed live and graded against its rubric. Folder: `Module_7_Demo_Day` (a README brief).
 
 
@@ -137,7 +139,7 @@ If no style is recorded yet, run the `/companion` onboarding before teaching (`/
   using the module's `recap-and-preview.md`.
 - `fde-assignment` — break a one-line problem into a spec pack a coding agent can build from and
   be graded against, in seven moves (deconstruct, contract, numbers, evals and QA, documents,
-  scaffold, lint); Socratic by default, `--generate` for instructor authoring. LUMINA is the
+  scaffold, lint); Socratic by default, `--generate` for instructor authoring. The previous cohort's search-engine assignment is the
   worked example (`references/00-how-lumina-happened.md`), not the template.
 
 Invoke the matching skill whenever the learner's request fits its description.

@@ -1,4 +1,4 @@
-# SPEC, Assignment 1: LEDGER (procurement audit planner)
+# SPEC, Assignment 2A (procurement audit planner)
 
 > **This is the exhaustive specification, written to be read by a coding agent.** It is
 > deliberately dense: every requirement, file shape, stop condition and failure mode is

@@ -1,4 +1,4 @@
-# Assignment 2: LEDGER
+# Assignment 2A: a procurement audit planner
 
 > Build the harness for a procurement audit planner. Agents read a council's purchasing
 > rulebook, analyse every payment, fold in past audit findings and rate the risks; you approve
@@ -25,7 +25,7 @@ node viewer/collect.mjs && python -m http.server -d viewer/dist 8000   # then op
 ```
 
 Every panel of the site says **Not built yet**. That message is your progress bar (it plays
-the part of LUMINA's `501`). Each TODO you finish lights one up.
+the previous cohort's `501`). Each TODO you finish lights one up.
 
 ## Then read, in this order
 

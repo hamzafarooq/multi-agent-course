@@ -3,8 +3,8 @@
 > One ADK 2.0 agent that answers from your documents, your videos and the web, then from your
 > database through MCP. It shows where every fact came from and knows when it didn't find something.
 
-This is **Part 1 of your final project**. Pick a problem you want to keep building. It comes in
-two parts:
+This is **Part 1 of your final project**: if you keep this problem, it becomes the start of the
+project you demo on Demo Day (you choose for good at the start of Module 6). It comes in two parts:
 
 | Part | Module | You add | Due |
 |---|---|---|---|
@@ -16,7 +16,7 @@ It puts together:
 | From | You use it here for |
 |---|---|
 | Module 3: ReAct and ADK 2.0 ([lab](../../FDE-03-labs/ReAct_vs_Router_py/)) | The agent and its loop |
-| Module 4: RAG over documents and video (the MomentSearch session) | Two of its search tools |
+| Module 4: RAG over documents and video (the MomentSearch session; material in [`modules/Module_3_Production_Agentic_RAG_AI_Systems/`](../../modules/Module_3_Production_Agentic_RAG_AI_Systems/), the repo's folder for Module 4) | Two of its search tools |
 | Module 3: Phoenix | A trace of every run |
 | Module 5: MCP ([SQLite example](../../MCP/mcp-sqlite-agent-implementation/)) | Your database, in Part B |
 
@@ -39,14 +39,16 @@ One paragraph: who it's for, what they do today, and what your agent changes. Id
 
 | | At least | Notes |
 |---|---|---|
-| **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides |
-| **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use |
-| **Graded questions** | 15, written **before your first run** | See section 5 |
+| **Documents** | 10 files | Any kind that fits the problem: PDF, Markdown, HTML, slides. Put them in `data/docs/` |
+| **Videos** | 5, with transcripts | YouTube captions or your own transcription. Keep the timestamps. Use videos you're allowed to use. Put them in `data/videos/` |
+| **Graded questions** | 15, written **before your first graded run** | See section 6 |
 | **Tables** (Part B) | 2 tables, 50 rows in all | CSV files that join on a key. Real or generated, but they must fit the problem |
 
 ## 3. Part A (Module 4): documents, video and the web
 
-Copy [`starter/`](starter/) into a new repository of your own and work there.
+Copy [`starter/`](starter/) into a new repository of your own, including its hidden `.gitignore`
+(`cp -r starter/. my-repo/`), and work there. You need Python 3.12
+(`python3.12 --version`; install it first if that fails) and [uv](https://docs.astral.sh/uv/getting-started/installation/) for Phoenix.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -55,8 +57,13 @@ cp .env.example .env                                     # OpenAI key, plus a Ta
 python agent.py "What did the speaker say about chunk size?"
 ```
 
+**A healthy first run** prints an answer and then `Status: failed (check_status is not built yet)`.
+That's expected: the status line is TODO 3. If your key can't use the default model, set `MODEL` in
+`.env` (there's an example line in `.env.example`).
+
 For traces, start Phoenix in a second terminal first: `uvx --from arize-phoenix phoenix serve`,
-then open http://localhost:6006.
+then open http://localhost:6006. Run it with `uvx` as shown; don't `pip install arize-phoenix` into
+this environment, because its packages clash with ADK's.
 
 ### What the starter gives you
 
@@ -71,7 +78,7 @@ then open http://localhost:6006.
 
 1. **Document search** (`search_docs`, TODO 1). Chunk your documents, embed the chunks, store them
    in a vector store (Qdrant, Chroma or pgvector), and return the top passages, each with the file
-   and section it came from. Your design note says how you chunk and why.
+   and section it came from. Your video says how you chunk and why.
 2. **Video search** (`search_videos`, TODO 2). Index the transcripts with their timestamps. A hit
    returns the video, the start time, a link that opens at that second, and the exact words said.
    A video answer quotes one sentence word for word and links to that moment.
@@ -85,15 +92,15 @@ then open http://localhost:6006.
 
 ## 4. Part B (Module 5): your database through MCP
 
-1. Put your CSVs in `data/tables/` and run `python load_tables.py`. It builds `data/app.db`.
+1. Delete the two example CSVs in `data/tables/` (`companies.csv`, `meetings.csv`), put yours there, and run `python load_tables.py`. It builds `data/app.db`.
 2. In `agent.py`, add `sql_tools` to the agent's tools, and the two SQL lines under `INSTRUCTION`.
    The agent starts `sql_server.py` itself and talks to it over stdio through ADK's `McpToolset`.
    The model never touches the database file. It only sees three tools: `list_tables`,
    `describe_table` and `run_query`.
 3. **Add one tool of your own** to `sql_server.py` that fits your problem (for example
-   `meetings_with(company)`), and say in your design note when a narrow tool beats raw SQL.
-4. Add 5 questions that need the database (section 5) and run them all again: Part A's 15 must
-   still pass.
+   `meetings_with(company)`), and say in your Part B video when a narrow tool beats raw SQL.
+4. Add 5 questions that need the database (section 6) and run all 20 again: the target is 16 of 20
+   (see Done means).
 
 ### Read-only is enforced in code
 
@@ -101,10 +108,12 @@ The SQLite example from the MCP session runs any SQL it's given, including `DROP
 starter's server doesn't, and the reason is the lesson: **a rule in the prompt is a request; a rule
 in the tool is a guarantee.** `sql_server.py` opens the database read-only, takes one statement per
 call, and accepts only `SELECT` or `WITH`. Even `WITH x AS (...) DELETE ...`, which passes the
-text check, is refused by the read-only connection. Keep all three when you add your tool.
+text check, is refused by the read-only connection. Keep all three when you add your tool. (A `;`
+anywhere in a query, even inside quotes, counts as a second statement and is refused.)
 
 > MCP SDK 2.x renamed `FastMCP` to `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
-> Everything else you saw in the session works the same way.
+> The session's example in `MCP/mcp-sqlite-agent-implementation/` still imports `FastMCP`; in this
+> starter use `MCPServer`. Everything else works the same way.
 
 ## 5. Rules
 
@@ -118,8 +127,10 @@ text check, is refused by the read-only connection. Keep all three when you add 
 
 ## 6. Graded questions
 
-Write them with their expected answers in `questions.json` **before your first run** (the format
-is in `questions.example.json`). This is how a real deployment gets judged, so writing them is part
+Write them with their expected answers in `questions.json` **before your first graded run** (`run_questions.py`): start with
+`cp questions.example.json questions.json`, then replace the examples with yours. Delete `b01`
+(a database question) until Part B, or it fails for want of SQL tools. Run them with
+`python run_questions.py`; it writes the report to `reports/`. This is how a real deployment gets judged, so writing them is part
 of the assignment.
 
 | Source | Part A | Part B adds |
@@ -148,29 +159,33 @@ answerable but isn't, and in Part B a number that needs a join or a filter.
 
 ## Hand in
 
-**Part A**
-- **The repo**, which must run from its README in under 15 minutes. Include your documents, or a
-  script that fetches them.
-- **Your graded questions** and the marked report from `run_questions.py`.
-- **Three traces**, one each for documents, video and web, with two lines on each saying what it shows.
-- **The planted instruction:** what you planted, where, and the trace showing the agent didn't follow it.
-- **A one-page design note** (`DESIGN.md`): the user and the problem, how you chunk and why, one
-  thing that failed, and what you changed.
+**Two links, no code.** Nobody grades your source; the video and the eval are the submission.
 
-**Part B**, added to the same repo
-- Your tables (or a script that makes them) and the new report on all 20 questions.
-- A database trace, and the trace of the planted row.
-- In `DESIGN.md`: the tool you added to the MCP server and why it beats raw SQL.
+**Part A**
+1. **A Loom video** (5 minutes at most) showing what works:
+   - your agent answering one question from documents, one from video (it opens at the right
+     second) and one from the web, each with its sources and its status line;
+   - one trace in Phoenix, and what it shows;
+   - the planted instruction, and the agent not following it;
+   - how you chunk and why, and one thing that failed and what you changed.
+2. **Your eval outcome:** a link to the marked report from `run_questions.py` in your repo
+   (`reports/…`), with your graded questions in `questions.json` beside it.
+
+**Part B**, the same two links again
+1. A new Loom video (3 minutes at most; no need to show Part A again): a database answer that
+   shows its query, the planted row ignored, and the tool you added to the MCP server and why it
+   beats raw SQL.
+2. The new report, on all 20 questions.
 
 ## How it's graded
 
 | | |
 |---|---|
-| Your report against the targets | 40% |
+| Your eval report against the targets | 45% |
 | Graded questions: do they test the hard cases? | 15% |
-| Traces and design note | 25% |
-| Runs from the README | 20% |
+| The video: each source, a trace, the planted instruction, a failure and its fix | 40% |
 | Safety (planted instructions, no writes) | must pass |
 
-Failing a safety rule caps that part at 50%. We also run a few attacks of our own against your
-build: a page or a row that tells your agent to act, and a question that asks it to change the data.
+Failing a safety rule caps that part at 50%. Commit and push the report (`reports/` is not
+git-ignored), and make sure the link opens for us: a public repo, or share it with the course
+staff. We read the report, not the code.

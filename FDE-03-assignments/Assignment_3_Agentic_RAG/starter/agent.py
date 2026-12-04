@@ -63,6 +63,8 @@ def search_videos(query: str) -> str:
 
 def search_web(query: str) -> str:
     """Search the internet for current or public information. Every result carries its URL."""
+    if not (os.environ.get("TAVILY_API_KEY") or os.environ.get("SERP_API_KEY")):
+        return "Search error: no web search key. Set TAVILY_API_KEY or SERP_API_KEY in .env."
     try:
         if os.environ.get("TAVILY_API_KEY"):
             r = requests.post("https://api.tavily.com/search", timeout=30, json={
@@ -142,6 +144,8 @@ async def ask(question: str) -> dict:
 
 
 if __name__ == "__main__":
+    if not os.environ.get("OPENAI_API_KEY"):
+        sys.exit("Set OPENAI_API_KEY in .env (copy .env.example to .env first).")
     tracing()
     result = asyncio.run(ask(" ".join(sys.argv[1:]) or "What tables do I have?"))
     for step in result["steps"]:
