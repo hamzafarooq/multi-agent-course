@@ -73,7 +73,7 @@ Modern AI builders need more than model skills.
 1. [Module 1: Welcome to the World of FDEs](#module-1-welcome-to-the-world-of-fdes)
 2. [Module 2: Agent Loop, Harness & System Design](#module-2-agent-loop-harness--system-design)
 3. [Module 3: Building Your Own Harness, ReAct Agents, MCP & ADK](#module-3-building-your-own-harness-react-agents-mcp--adk)
-4. [Module 4: Multimodal Agentic RAG](#module-4-multimodal-agentic-rag)
+4. [Module 4: RAG and LLM Deployment Deep Dive](#module-4-rag-and-llm-deployment-deep-dive)
 5. [Module 5: Multi-agent Systems with MCP, A2A, and Orchestration](#module-5-multi-agent-systems-with-mcp-a2a-and-orchestration)
 6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling)
 7. [Specialization workshop: Voice AI Agents](#specialization-workshop-voice-ai-agents)
@@ -88,7 +88,7 @@ Modern AI builders need more than model skills.
 | 1️⃣ | **Welcome to the World of FDEs** | What FDEs do, leading without authority, communication, landing the role | 📒 **Ledger** kicks off |
 | 2️⃣ | **Agent Loop, Harness & System Design** | How agents reason and act, what a harness does, and evals and observability from day one | 📒 **Ledger**: skills, sub-agents, human gate |
 | 3️⃣ | **Building Your Own Harness, ReAct Agents, MCP & ADK** | From Claude Code to your own harness, and the system design trade-offs | 📣 **Herald** kicks off |
-| 4️⃣ | **Multimodal Agentic RAG** | Retrieval that reasons across documents and video, measured against golden datasets; special topic: the GPU session | 📣 **Herald**: RAG, video RAG, golden datasets |
+| 4️⃣ | **RAG and LLM Deployment Deep Dive** | Running your own model on a GPU, then multimodal agentic RAG across documents and video, measured against golden datasets | 📣 **Herald**: RAG, video RAG, golden datasets |
 | 5️⃣ | **Multi-agent Systems with MCP, A2A, and Orchestration** | Coordinate agents, tools, and outside systems so multi-step workflows stay reliable | 🎼 **Chorus**: builds on Herald |
 | 6️⃣ | **Deployment & Scaling** | Take agentic systems to production, scale them, keep them observable | 🏆 **Capstone** kicks off: a problem of your choosing |
 | 🎙️ | **Voice AI Agents** (specialization workshop, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **VOXA** |
@@ -259,13 +259,13 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 
 ---
 
-### Module 4: Multimodal Agentic RAG
+### Module 4: RAG and LLM Deployment Deep Dive
 
-Give agents retrieval that reasons across documents and video, measured against golden datasets. Treat retrieval as a tool the agent *decides* to use, add a semantic cache for real latency/cost wins, contrast vector RAG with Knowledge Graphs, and push retrieval down to the exact *moment* in a video.
+First the GPU session: whether a model fits, how fast it answers, how many people one GPU serves. Then give agents retrieval that reasons across documents and video, measured against golden datasets. Treat retrieval as a tool the agent *decides* to use, add a semantic cache for real latency/cost wins, contrast vector RAG with Knowledge Graphs, and push retrieval down to the exact *moment* in a video.
 
 **Key topics:** naive vs. agentic RAG · query routing & multi-hop retrieval · hybrid retrieval & RRF fusion · cross-encoder re-ranking · semantic caching · Knowledge Graphs · video RAG · golden datasets and the eval pyramid · guardrails (Llama Guard)
 
-📖 **Companion:** [Module 4](https://companion.traversaal.ai/m3/): 4.1 [Agentic RAG over documents and video](https://companion.traversaal.ai/m3/rag/), and the special topic [The GPU session](https://companion.traversaal.ai/m3/gpu-session/)
+📖 **Companion:** [Module 4](https://companion.traversaal.ai/m3/): 4.1 [The GPU session](https://companion.traversaal.ai/m3/gpu-session/), 4.2 [Multimodal agentic RAG](https://companion.traversaal.ai/m3/rag/)
 
 📝 **Assignment:** [Assignment 3, Part A](FDE-03-assignments/Assignment_3_Agentic_RAG/): one ADK agent over your documents, your videos and the web.
 
