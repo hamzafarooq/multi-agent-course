@@ -1,4 +1,4 @@
-# Assignment 1: LEDGER
+# Assignment 2: LEDGER
 
 > Build the harness for a procurement audit planner. Agents read a council's purchasing
 > rulebook, analyse every payment, fold in past audit findings and rate the risks; you approve
