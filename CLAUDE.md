@@ -73,7 +73,7 @@ this map — not the folder number — to find the material:
    documents and video, golden datasets. Memory is
    taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
    Evaluation_and_Guardrails). Topic 4.1 is **the GPU session** (fitting, speed, serving and
-   quantizing a model), notebooks in `FDE-04-labs/`. Assignment 3, Part A.
+   quantizing a model), notebooks in `modules/Special_Module_GPU/`. Assignment 3, Part A.
 
    > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
    > Always name the module by its syllabus number.
