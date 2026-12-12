@@ -17,22 +17,12 @@ SQLite comes with Python: no database server and no Docker.
 
 ## Setup (once)
 
-You need Python 3.12 (3.11 works too) and an OpenAI key.
-
-1. Clone the course repo, or `git pull` if you already have it. In VS Code: **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-03-labs/Module_5/sql_agent_demo`.
-2. Copy `.env.example` to `.env` and paste your key into it.
-3. In a terminal in this folder:
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for both of today's exercises.
 
 ## Run it
 
 1. Open `overview.ipynb`, choose the `.venv` kernel (top right), and **Run All**.
-2. Then the browser view. In the terminal, with `.venv` active:
+2. Then the browser view. In the terminal, with the Module 5 `.venv` active, in this folder:
 
 ```bash
 adk web

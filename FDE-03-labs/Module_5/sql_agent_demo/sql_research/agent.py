@@ -18,6 +18,7 @@ from mcp import StdioServerParameters
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(ROOT, ".env"))
+load_dotenv(os.path.join(ROOT, "..", ".env"))  # the Module 5 folder's .env
 MODEL = LiteLlm(model=os.environ.get("MODEL", "openai/gpt-5.6-luna"))
 
 sql_tools = McpToolset(connection_params=StdioConnectionParams(

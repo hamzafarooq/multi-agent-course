@@ -33,22 +33,15 @@ The bug from class stays in on purpose: Alice can get Bob's order 5. Section 7 f
 
 ## Setup (once)
 
-You need Python 3.12 (3.11 works too) and an OpenAI key ([platform.openai.com](https://platform.openai.com)).
-
-1. Clone the repo. In VS Code, open the Command Palette and run **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-03-labs/Module_5/customer_support_adk`.
-2. Copy `.env.example` to `.env` and paste your key into it. `.env` is git-ignored.
-3. Install the Python and Jupyter extensions in VS Code if you don't have them. **Run Cell** needs both.
+Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for both of today's exercises. (A `.env` in this folder also works.) Then build the database, in this folder:
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 python shop_db.py
 ```
 
 ## Run it
 
-Three terminals, all in this folder with `.venv` active:
+Three terminals, all in this folder with the Module 5 `.venv` active (`source ../.venv/bin/activate`; Windows `..\.venv\Scripts\activate`):
 
 ```bash
 # terminal 1: the two security agents (Judge :10002, Masker :10003)

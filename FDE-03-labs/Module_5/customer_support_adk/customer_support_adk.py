@@ -61,7 +61,8 @@ from dotenv import load_dotenv
 
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 load_dotenv(os.path.join(HERE, ".env"))
-assert os.environ.get("OPENAI_API_KEY"), "Add OPENAI_API_KEY to the .env file (see .env.example)."
+load_dotenv(os.path.join(HERE, "..", ".env"))  # the Module 5 folder's .env
+assert os.environ.get("OPENAI_API_KEY"), "Add OPENAI_API_KEY to the .env file in FDE-03-labs/Module_5 (see .env.example)."
 assert os.path.exists(os.path.join(HERE, "data", "shop.db")), "Build the database first: python shop_db.py"
 print("Key loaded, database found.")
 
