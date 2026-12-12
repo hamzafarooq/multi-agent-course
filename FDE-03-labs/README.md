@@ -16,6 +16,8 @@ Two notebooks for Module 3, used in class. Labs are practice: nothing to hand in
 
 ## [Module 5](Module_5/): Customer support with ADK 2.0, MCP and A2A
 
+**Start with the [Module 5 README](Module_5/README.md):** how to update your clone, one setup for both exercises, and the order to do them in.
+
 Class practice for Module 5, Multi-agent Systems with MCP, A2A and Orchestration. Nothing to hand in and nothing graded. Assignment 3 Part B is in [`FDE-03-assignments/Assignment_3_Agentic_RAG/`](../FDE-03-assignments/Assignment_3_Agentic_RAG/).
 
 | Lab | What you do |
