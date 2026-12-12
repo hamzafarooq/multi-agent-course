@@ -2,7 +2,7 @@
 
 A support desk for an online shop, built from several agents and services, each with one job. It is Module 4's
 customer support capstone ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/))
-rebuilt on Google ADK 2.0. This is a lab: class practice, nothing to hand in and nothing graded.
+rebuilt on Google ADK 2.0. (That folder is named `Module_4_...` from an older course outline; it is taught in Module 5.) This is a lab: class practice, nothing to hand in and nothing graded.
 
 ```
  customer ─► sanitize ─► Security Judge ─► Guardrail ─► Support Agent ─► Data Masker ─► answer
@@ -55,6 +55,8 @@ Three terminals, all in this folder with `.venv` active:
 python security_agents.py
 
 # terminal 2, optional: Phoenix, for traces at http://localhost:6006
+# wait for "Uvicorn running on http://127.0.0.1:6006" before you start terminal 3:
+# the lab checks for Phoenix once, when it starts
 uvx --from arize-phoenix phoenix serve
 
 # terminal 3: the lab

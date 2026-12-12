@@ -306,9 +306,15 @@ Coordinate agents, tools, and outside systems so multi-step workflows stay relia
 
 📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/) (coming soon)
 
-**Material in this repo:** [`modules/Module_4_Multi_Agent_Systems_Orchestration/`](modules/Module_4_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system.
+**Material in this repo:**
+- [`FDE-05-labs/customer_support_adk/`](FDE-05-labs/customer_support_adk/): **the class lab.** A shop's support desk on ADK 2.0: an MCP server over the shop's database, two security agents over A2A, the desk as a `Workflow`, memory across conversations, and an eval. OpenAI key only.
+- [`modules/Module_4_Multi_Agent_Systems_Orchestration/`](modules/Module_4_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system (the folder carries an older number; it is taught in Module 5).
 
-**🛎️ Featured project: Advanced Customer Support Agent.** A CLI support agent that ties all three protocols together: **ADK** defines the agents (Gemini 2.5 Flash), **A2A** runs the Security Judge and PII Masker as independent microservices, and **MCP Toolbox** exposes a PostgreSQL backend as tools. Wrapped in a multi-layer security pipeline (input sanitization → A2A security judge → DLP-based PII masking).
+```bash
+cd FDE-05-labs/customer_support_adk     # setup and run: see its README
+```
+
+**🛎️ Reference project: Advanced Customer Support Agent.** The production-shaped version the class lab is rebuilt from. A CLI support agent that ties all three protocols together: **ADK** defines the agents (Gemini 2.5 Flash), **A2A** runs the Security Judge and PII Masker as independent microservices, and **MCP Toolbox** exposes a PostgreSQL backend as tools. Wrapped in a multi-layer security pipeline (input sanitization → A2A security judge → DLP-based PII masking).
 [View documentation →](modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/README.md)
 
 ```bash
