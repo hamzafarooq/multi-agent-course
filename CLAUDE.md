@@ -24,7 +24,7 @@ file fully before responding to anything course-related.
 - **Deep dives:** other files in `reference/`.
 - **Reference app:** `modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
 - **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is Assignment 2A, the procurement audit planner (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`); `Assignment_1_Sprint_Zero/` is 2B; `Assignment_3_Agentic_RAG/` is Assignment 3.
-- **Cohort 3 labs:** class practice, nothing graded, in `FDE-03-labs/` (the cohort's number, never the module's), one folder per module: `Module_3/` holds the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`; `Module_5/customer_support_adk/` is the customer support orchestrator on ADK 2.0 (MCP, A2A, a `Workflow`, memory). The GPU session notebooks are in `modules/Special_Module_GPU/`. A new module's lab goes in `FDE-03-labs/Module_N/`.
+- **Cohort 3 labs:** class practice, nothing graded, in `FDE-03-labs/` (the cohort's number, never the module's), one folder per module: `Module_3/` holds the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`; `Module_5/customer_support_adk/` is the customer support orchestrator on ADK 2.0 (MCP, A2A, a `Workflow`, memory). The GPU session notebooks are in `FDE-03-labs/Module_4/`. A new module's lab goes in `FDE-03-labs/Module_N/`.
 - **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the voice agent spec, and the Module 6 infra lab).
 - **Progress:** `progress/learner-progress.md` — read it at the start of a session, update
   it at the end.
@@ -73,7 +73,7 @@ this map — not the folder number — to find the material:
    documents and video, golden datasets. Memory is
    taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
    Evaluation_and_Guardrails). Topic 4.1 is **the GPU session** (fitting, speed, serving and
-   quantizing a model), notebooks in `modules/Special_Module_GPU/`. Assignment 3, Part A.
+   quantizing a model), notebooks in `FDE-03-labs/Module_4/`. Assignment 3, Part A.
 
    > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
    > Always name the module by its syllabus number.

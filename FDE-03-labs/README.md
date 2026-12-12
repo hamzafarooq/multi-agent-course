@@ -14,6 +14,10 @@ Two notebooks for Module 3, used in class. Labs are practice: nothing to hand in
 | [ReAct vs Router 1: from scratch in Python](Module_3/ReAct_vs_Router_1_Python.ipynb) · [Open in Colab](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/FDE-03-labs/Module_3/ReAct_vs_Router_1_Python.ipynb) | [`1_python/router_vs_react.py`](Module_3/ReAct_vs_Router_py/1_python/router_vs_react.py) | Build three tools, a router and a ReAct loop by hand, run both on the same question, trace them in Phoenix, add a tool of your own, and score both on the same 12 questions |
 | [ReAct vs Router 2: with ADK 2.0](Module_3/ReAct_vs_Router_2_ADK.ipynb) · [Open in Colab](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/FDE-03-labs/Module_3/ReAct_vs_Router_2_ADK.ipynb) | [`2_adk/router_vs_react_adk.py`](Module_3/ReAct_vs_Router_py/2_adk/router_vs_react_adk.py) | The same two designs in Google ADK (an `Agent` and a `Workflow`), traced in Phoenix, your tool added, and the same eval, compared with your notebook 1 scores |
 
+## [Module 4](Module_4/): the GPU session
+
+**Start with the [Module 4 README](Module_4/README.md):** the two notebooks Ali runs in class, then four take-home notebooks: how an LLM runs, how it fits on a GPU, the speed metrics, serving with vLLM, and quantization. Nothing to hand in and nothing graded. They need a GPU runtime (Colab's free T4 works for most).
+
 ## [Module 5](Module_5/): Customer support with ADK 2.0, MCP and A2A
 
 **Start with the [Module 5 README](Module_5/README.md):** how to update your clone, one setup, the exercise, and the optional orchestrator.
