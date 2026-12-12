@@ -17,7 +17,7 @@ SQLite comes with Python: no database server and no Docker.
 
 ## Setup (once)
 
-Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for both of today's exercises.
+Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for everything in Module 5.
 
 ## Run it
 

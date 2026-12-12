@@ -1,8 +1,7 @@
 # Module 5 lab: customer support with ADK 2.0, MCP and A2A
 
-A customer support orchestrator for an online shop, built from several agents and services, each with one job. It is Module 4's
-customer support capstone ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/))
-rebuilt on Google ADK 2.0. (That folder is named `Module_4_...` from an older course outline; it is taught in Module 5.) This is a lab: class practice, nothing to hand in and nothing graded.
+A customer support orchestrator for an online shop, built from several agents and services, each with one job. It rebuilds an older version of this lab, a customer support agent in the course repo ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/)),
+on Google ADK 2.0. (That folder is named `Module_4_...` from an older course outline.) This is a lab: class practice, nothing to hand in and nothing graded.
 
 ```
  customer ─► sanitize ─► Security Judge ─► Guardrail ─► Support Agent ─► Data Masker ─► answer
@@ -17,9 +16,9 @@ rebuilt on Google ADK 2.0. (That folder is named `Module_4_...` from an older co
 | [`security_agents.py`](security_agents.py) | The Security Judge and the Data Masker, each served over A2A with `to_a2a()` |
 | [`shop_db.py`](shop_db.py) | Builds `data/shop.db`: 10 customers, 17 orders, an empty actions log |
 
-## What changed from the Module 4 capstone
+## What changed from the older version
 
-| Module 4 capstone | This lab |
+| The older version | This lab |
 |---|---|
 | ~900 lines of hand-written A2A (types, task manager, server, client) | `to_a2a(agent)` to serve, `RemoteA2aAgent` to call |
 | Postgres + the MCP Toolbox (Node) | One Python MCP server over SQLite, through ADK's `McpToolset` |
@@ -33,7 +32,7 @@ The bug from class stays in on purpose: Alice can get Bob's order 5. Section 7 f
 
 ## Setup (once)
 
-Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for both of today's exercises. (A `.env` in this folder also works.) Then build the database, in this folder:
+Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for everything in Module 5. (A `.env` in this folder also works.) Then build the database, in this folder:
 
 ```bash
 python shop_db.py

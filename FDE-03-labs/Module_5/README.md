@@ -1,13 +1,13 @@
 # Module 5: start here
 
-Two exercises today, in this order. Both are practice: nothing to hand in, nothing graded.
+One exercise today, plus an optional one. Both are practice: nothing to hand in, nothing graded.
 
 | | Exercise | Where | Time |
 |---|---|---|---|
 | 1 | **Build a small one:** your database behind MCP, and two agents. The shape of Assignment 3 Part B | [`sql_agent_demo/`](sql_agent_demo/) | 15 min, in class |
-| 2 | **The full customer support orchestrator:** MCP, A2A, a Workflow, memory, a bug to fix, and an eval | [`customer_support_adk/`](customer_support_adk/) | Shown in class; run it yourself after |
+| Optional | **The full customer support orchestrator from today's talk:** MCP, A2A, a Workflow, memory, a bug to fix, and an eval. Not part of Assignment 3 | [`customer_support_adk/`](customer_support_adk/) | After class, if you're curious |
 
-Do steps 1 and 2 once. They set up both exercises.
+Do steps 1 and 2 once. They set up everything in this folder.
 
 **Or let Claude Code do the setup.** Open your `multi-agent-course` folder in VS Code, open Claude Code, and paste:
 
@@ -16,7 +16,7 @@ Set up Module 5 for me. Read FDE-03-labs/Module_5/README.md and do steps 1 and 2
 pull the latest course repo, make the .venv in FDE-03-labs/Module_5, install
 requirements.txt, and copy .env.example to .env. Don't ask for my OpenAI key:
 tell me when to paste it into .env myself. Then check that google.adk prints
-2.14.0, and tell me how to start Exercise 1.
+2.14.0, and tell me how to start the exercise.
 ```
 
 It runs each command and explains what it's doing. If something fails, it uses the table at the end of this page to fix it.
@@ -80,7 +80,7 @@ Every new terminal needs the environment switched on again: `source .venv/bin/ac
 
 ---
 
-## Exercise 1: build a small one (in class)
+## The exercise: build a small one (in class)
 
 ```
 you → assistant → sql_analyst (an agent used as a tool) → MCP server → SQLite database
@@ -120,7 +120,9 @@ The **assistant** talks to you. Any question about companies, meetings or deals 
 
 ---
 
-## Exercise 2: the full customer support orchestrator
+## Optional: the full customer support orchestrator
+
+The system from today's talk, if you want to run it yourself. You don't need it for Assignment 3.
 
 ```
 customer → sanitize → Security Judge → Guardrail → Support Agent → Data Masker → answer
