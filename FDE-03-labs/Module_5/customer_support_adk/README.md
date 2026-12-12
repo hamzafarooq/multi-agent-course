@@ -33,7 +33,7 @@ The bug from class stays in on purpose: Alice can get Bob's order 5. Section 7 f
 
 ## Setup (once)
 
-Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for both of today's exercises. (A `.env` in this folder also works.) Then build the database, in this folder:
+Follow steps 1 and 2 in the [Module 5 README](../README.md): they update the repo and make one `.venv` and one `.env` in `FDE-03-labs/Module_5/` for everything in Module 5. (A `.env` in this folder also works.) Then build the database, in this folder:
 
 ```bash
 python shop_db.py
