@@ -252,7 +252,7 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 - [`modules/Module_2_Skills_Subagents_Product_Architecture/`](modules/Module_2_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
 - [ReAct agent + agentic RAG](modules/Module_4_Multi_Agent_Systems_Orchestration/Rag_react/) · [how skills work under the hood](modules/Module_4_Multi_Agent_Systems_Orchestration/how_skills_work_under_the_hood.ipynb) · [agent + subagent orchestrator starter](modules/Module_4_Multi_Agent_Systems_Orchestration/agent_subagent_orchestrator_starter.ipynb)
 - [`MCP/`](MCP/): basic and SQLite MCP agent implementations
-- [`FDE-03-labs/`](FDE-03-labs/): the ReAct vs Router lab, in plain Python and in ADK (Colab notebooks, or `.py` files for VS Code)
+- [`FDE-03-labs/Module_3/`](FDE-03-labs/Module_3/): the ReAct vs Router lab, in plain Python and in ADK (Colab notebooks, or `.py` files for VS Code)
 
 **📦 Featured project: [Sprint Zero](#full-stack-projects).** A multi-agent system that turns a product URL and three answers into six spec docs and a working full-stack app: the orchestrator + subagents pattern, end to end.
 
@@ -307,11 +307,11 @@ Coordinate agents, tools, and outside systems so multi-step workflows stay relia
 📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/) (coming soon)
 
 **Material in this repo:**
-- [`FDE-05-labs/customer_support_adk/`](FDE-05-labs/customer_support_adk/): **the class lab.** A shop's support desk on ADK 2.0: an MCP server over the shop's database, two security agents over A2A, the desk as a `Workflow`, memory across conversations, and an eval. OpenAI key only.
+- [`FDE-03-labs/Module_5/customer_support_adk/`](FDE-03-labs/Module_5/customer_support_adk/): **the class lab.** A shop's customer support orchestrator on ADK 2.0: an MCP server over the shop's database, two security agents over A2A, the orchestrator as a `Workflow`, memory across conversations, and an eval. OpenAI key only.
 - [`modules/Module_4_Multi_Agent_Systems_Orchestration/`](modules/Module_4_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system (the folder carries an older number; it is taught in Module 5).
 
 ```bash
-cd FDE-05-labs/customer_support_adk     # setup and run: see its README
+cd FDE-03-labs/Module_5/customer_support_adk    # setup and run: see its README
 ```
 
 **🛎️ Reference project: Advanced Customer Support Agent.** The production-shaped version the class lab is rebuilt from. A CLI support agent that ties all three protocols together: **ADK** defines the agents (Gemini 2.5 Flash), **A2A** runs the Security Judge and PII Masker as independent microservices, and **MCP Toolbox** exposes a PostgreSQL backend as tools. Wrapped in a multi-layer security pipeline (input sanitization → A2A security judge → DLP-based PII masking).

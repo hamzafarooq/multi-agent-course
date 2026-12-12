@@ -1,6 +1,6 @@
 # Module 5 lab: customer support with ADK 2.0, MCP and A2A
 
-A support desk for an online shop, built from several agents and services, each with one job. It is Module 4's
+A customer support orchestrator for an online shop, built from several agents and services, each with one job. It is Module 4's
 customer support capstone ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/))
 rebuilt on Google ADK 2.0. (That folder is named `Module_4_...` from an older course outline; it is taught in Module 5.) This is a lab: class practice, nothing to hand in and nothing graded.
 
@@ -35,7 +35,7 @@ The bug from class stays in on purpose: Alice can get Bob's order 5. Section 7 f
 
 You need Python 3.12 (3.11 works too) and an OpenAI key ([platform.openai.com](https://platform.openai.com)).
 
-1. Clone the repo. In VS Code, open the Command Palette and run **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-05-labs/customer_support_adk`.
+1. Clone the repo. In VS Code, open the Command Palette and run **Git: Clone** with `https://github.com/hamzafarooq/multi-agent-course`, then open the folder `FDE-03-labs/Module_5/customer_support_adk`.
 2. Copy `.env.example` to `.env` and paste your key into it. `.env` is git-ignored.
 3. Install the Python and Jupyter extensions in VS Code if you don't have them. **Run Cell** needs both.
 
@@ -78,5 +78,5 @@ http://localhost:10002/.well-known/agent-card.json and http://localhost:10003/.w
   the first sections.
 - Answers change from run to run. The class demo's gift question (section 6) usually gets Bob's city out of the
   agent; if it doesn't on your run, ask it again.
-- In Phoenix, each message is one trace named `invoke_workflow support_desk`. The A2A client adds many small spans
+- In Phoenix, each message is one trace named `invoke_workflow support_orchestrator`. The A2A client adds many small spans
   of its own (`a2a.client...`); collapse them to read the workflow.
