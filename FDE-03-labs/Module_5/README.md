@@ -9,6 +9,18 @@ Two exercises today, in this order. Both are practice: nothing to hand in, nothi
 
 Do steps 1 and 2 once. They set up both exercises.
 
+**Or let Claude Code do the setup.** Open your `multi-agent-course` folder in VS Code, open Claude Code, and paste:
+
+```text
+Set up Module 5 for me. Read FDE-03-labs/Module_5/README.md and do steps 1 and 2:
+pull the latest course repo, make the .venv in FDE-03-labs/Module_5, install
+requirements.txt, and copy .env.example to .env. Don't ask for my OpenAI key:
+tell me when to paste it into .env myself. Then check that google.adk prints
+2.14.0, and tell me how to start Exercise 1.
+```
+
+It runs each command and explains what it's doing. If something fails, it uses the table at the end of this page to fix it.
+
 ---
 
 ## Step 1: get the latest course repo
