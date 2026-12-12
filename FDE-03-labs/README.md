@@ -21,3 +21,4 @@ Class practice for Module 5, Multi-agent Systems with MCP, A2A and Orchestration
 | Lab | What you do |
 |---|---|
 | [Customer support with ADK 2.0, MCP and A2A](Module_5/customer_support_adk/) | Run a customer support orchestrator built from several agents: an MCP server over the shop's database, two security agents served over A2A, and an ADK 2.0 `Workflow` wiring them together, with memory. Find the bug where one customer can read another's order, fix it in code, and score the orchestrator on attacks blocked and real customers served |
+| [Your database through MCP, with a second agent](Module_5/sql_agent_demo/) | The shape of Assignment 3 Part B: an assistant hands data questions to a SQL agent, which reaches SQLite only through the starter's read-only MCP server. A notebook shows every step; `adk web` shows the same run as a trace in the browser |
