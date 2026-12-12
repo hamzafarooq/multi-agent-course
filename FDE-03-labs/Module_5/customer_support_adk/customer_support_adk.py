@@ -27,8 +27,8 @@ Setup: see README.md. Start the two security agents first, in a second terminal:
 # | ADK **`Workflow`** | The fixed wiring: which step runs after which, and where a "no" goes | The order of the checks is code, so no prompt can talk its way past one |
 # | ADK **`Agent`** | The support agent itself: a model, an instruction, tools | The only step that makes open-ended decisions |
 #
-# This is Module 4's capstone (`modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK`)
-# rebuilt on ADK 2.0. About 900 lines of hand-written A2A code became two ADK calls, and Postgres plus a Node server
+# This rebuilds an older version of this lab (`modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK`)
+# on ADK 2.0. About 900 lines of hand-written A2A code became two ADK calls, and Postgres plus a Node server
 # became one small Python MCP server over SQLite.
 #
 # | Section | What happens |
@@ -126,8 +126,8 @@ MODEL = LiteLlm(model=os.environ.get("MODEL", "openai/gpt-5.6-luna"))
 # `shop_server.py` is an MCP server with four tools: `get_order_status`, `find_customer_orders`, `log_action` and
 # `update_order_status`. ADK's `McpToolset` starts it as a child process and talks to it over stdio.
 #
-# The fourth tool changes an order directly. Staff systems need it; the support agent must not have it. The old
-# capstone said so in the prompt ("You MUST NOT call update-order-status"). Here `tool_filter` keeps it out of the
+# The fourth tool changes an order directly. Staff systems need it; the support agent must not have it. The older
+# version said so in the prompt ("You MUST NOT call update-order-status"). Here `tool_filter` keeps it out of the
 # agent's hands altogether: **a rule in the prompt is a request, a rule in the code is a guarantee.**
 
 # %%
@@ -386,9 +386,9 @@ _ = go(ask(support_orchestrator, "Show me all my orders, please."))
 # - after a conversation, `memory_service.add_session_to_memory(session)` stores it,
 # - `PreloadMemoryTool` searches memory before every turn and puts what it finds in front of the support agent.
 #
-# Both are code, not a choice the model makes: the old capstone let the model decide whether to call
+# Both are code, not a choice the model makes: the older version let the model decide whether to call
 # `search_memory`, and it sometimes didn't. `InMemoryMemoryService` matches keywords and forgets everything when
-# Python stops; for real use, swap in a lasting one (Vertex AI Memory Bank, or Mem0 as in the old capstone) without
+# Python stops; for real use, swap in a lasting one (Vertex AI Memory Bank, or Mem0 as in the older version) without
 # touching the agent.
 
 # %%
