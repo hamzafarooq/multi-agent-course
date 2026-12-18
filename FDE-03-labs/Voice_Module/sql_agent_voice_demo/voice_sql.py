@@ -74,12 +74,13 @@ VOICE = "gemini" if gemini_key() else "openai"
 GEMINI_VOICE_MODEL, GEMINI_VOICE_NAME = "gemini-3.8-flash-tts", "Sulafat"   # Google calls it warm
 OPENAI_VOICE_MODEL, OPENAI_VOICE_NAME = "gpt-4o-mini-tts", "coral"
 VOICE_STYLE = "warm and relaxed"                   # the tone, when the LLM did not choose one
-VOICE_PACE = ("Speak a little slower than normal conversation, relaxed and never rushed. Take a soft, natural breath "
-              "before a longer sentence, and leave a brief pause between sentences.")   # added to every direction
-# Said to the voice with every sentence, so it stays one person. Each sentence is made on its own,
-# and without this a new tone can come out sounding like a new speaker.
-VOICE_CHARACTER = ("The same speaker in every sentence: one warm, relaxed voice, like a friendly colleague "
-                   "talking you through something, at a steady pitch.")
+VOICE_PACE = "A relaxed, unhurried pace."     # added to every direction
+# Who is speaking, sent with every piece. Ask for a person talking, not reading: telling it to keep "a steady pitch"
+# made it flat and robotic (Hamza, 18 Dec, after comparing samples).
+VOICE_CHARACTER = ("Sound like a friendly colleague on a phone call, not someone reading: natural intonation that rises "
+                   "and falls, relaxed, with a little warmth and a smile in the voice.")
+# The voice gets the first sentence on its own, so it starts at once, then the rest of the answer as one take.
+# One clip per sentence restarts the voice's tone at every full stop, which sounds choppy.
 PORT = 8766
 
 # Arya greets first, the moment a call starts: the page plays this line (cascaded), the speech model says it (speech to speech).
@@ -88,6 +89,12 @@ PERSONA = f"""
 Your name is Arya. Every call opens with you saying: "{GREETING}" You have already said it, so never say your
 name or "how can I help" again unless they ask who you are. If they greet you, answer briefly and warmly in a few words,
 for example "I'm doing well, thanks for asking. What would you like to know?", and otherwise go straight to what they asked."""
+# How a reply should sound on a call: said, not written. Added here, so the agent file stays close to Module 5's.
+SPOKEN = """
+You are talking on the phone, so write the way people talk: everyday words, contractions, and a natural start such as
+"So," or "Sure," when it fits. Don't name tables or say where the data came from unless they ask; that overrides
+the line above about saying which table. Say dates the short way, "November twelfth", and leave out the year
+when it is this year."""
 
 # Expressive mode: the LLM chooses how each reply should sound. Added here, so the agent file stays close to Module 5's.
 EXPRESSIVE = """
@@ -126,7 +133,7 @@ class WaitingTool(AgentTool):
         return declaration
 
 
-live_agent = Agent(name="assistant", model=LIVE_MODEL, instruction=root_agent.instruction + PERSONA + LIVE_STYLE,
+live_agent = Agent(name="assistant", model=LIVE_MODEL, instruction=root_agent.instruction + PERSONA + SPOKEN + LIVE_STYLE,
                    tools=[WaitingTool(sql_analyst)])   # the same SQL agent, still on its own LLM
 LIVE = RunConfig(
     response_modalities=["AUDIO"],
@@ -136,7 +143,7 @@ LIVE = RunConfig(
     output_audio_transcription=types.AudioTranscriptionConfig(),   # what it said
 )
 
-root_agent.instruction += PERSONA + EXPRESSIVE   # EXPRESSIVE: the cascade only, a speech model chooses its own tone
+root_agent.instruction += PERSONA + SPOKEN + EXPRESSIVE   # EXPRESSIVE: the cascade only, a speech model chooses its own tone
 
 
 # ---- v2: the same two agents, but the SQL agent is handed the table map up front ----
@@ -239,7 +246,7 @@ def runner_for(version: int):
 
 async def agent_events(text: str, session_id: str, version: int = 1):
     """One turn of the agent, as it happens: its steps, its tone, its words, and each sentence once it is whole."""
-    said, unsaid, in_pieces = "", "", False
+    said, unsaid, in_pieces, first_said = "", "", False, False
     opening, tone = "", ""   # opening: the start of a message, held until we know whether it begins with a [tone]
     message = types.Content(role="user", parts=[types.Part(text=text)])
     streaming = RunConfig(streaming_mode=StreamingMode.SSE)   # the answer arrives in pieces
@@ -281,10 +288,11 @@ async def agent_events(text: str, session_id: str, version: int = 1):
                 unsaid += piece
                 if piece:
                     yield {"text": piece}
-                *whole, unsaid = SENTENCE_END.split(unsaid)
-                for sentence in whole:
-                    if sentence.strip():
-                        yield {"say": sentence.strip(), "tone": tone}
+                if not first_said:   # the first sentence goes to the voice as soon as it is whole; the rest waits
+                    first, *rest = SENTENCE_END.split(unsaid, maxsplit=1)
+                    if rest and first.strip():
+                        yield {"say": first.strip(), "tone": tone}
+                        first_said, unsaid = True, rest[0]
     if opening:   # a "[" that never closed: it was ordinary text after all
         said, unsaid = said + opening, unsaid + opening
         yield {"text": opening}
