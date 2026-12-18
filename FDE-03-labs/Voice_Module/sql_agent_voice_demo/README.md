@@ -48,13 +48,26 @@ When the server starts, the terminal prints the ears, the voice and the speech t
 
 ## Set it up (once)
 
-Open a terminal in this folder (`sql_agent_voice_demo`). On a Mac, type `python3` wherever you see `python`.
+Open a terminal in this folder (`sql_agent_voice_demo`).
 
-**1. Make an environment.**
+**1. Make an environment.** On Windows:
 
 ```
 python -m venv .venv
 ```
+
+On Mac or Linux, name Python 3.12 so you get the right one. The `python3` that comes with a Mac is 3.9, and the install in step 3 fails on it:
+
+```bash
+python3.12 -m venv .venv
+```
+
+If the terminal says `command not found: python3.12`, install Python 3.12 first, then open a new terminal and run that line again. Either of these works:
+
+- The macOS installer from python.org (Downloads, Python 3.12).
+- Homebrew: `brew install python@3.12`.
+
+After step 2, plain `python` is the right one on every computer, so the rest of this page just says `python`.
 
 **2. Switch it on.** On Windows:
 
@@ -178,6 +191,7 @@ The traces stay in memory on your computer. Nothing is sent anywhere, and a rest
 | A long wait before it speaks | Open View trace on that answer. The longest bar is the slow step, usually the model calls inside the SQL agent |
 | One sentence is silent | The voice failed for that sentence. The terminal says why |
 | The terminal says a model "did not work" | The ears switched to the spare model by themselves. The line gives the reason |
+| `pip` says `No matching distribution found for google-adk==2.14.0` | The environment is on a Python older than 3.11 (on a Mac, the built-in `python3`). Delete the `.venv` folder and go back to step 1 |
 | The page looks old after a change | Refresh it. After a change to `voice_sql.py`, restart the server |
 
 ## Settings
