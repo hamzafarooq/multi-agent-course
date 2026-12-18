@@ -171,6 +171,13 @@
   .msg .tone { font-size: 12px; font-style: italic; color: var(--muted); }
 
   /* ---- The switch between the two ways to give the agent a voice ---- */
+  .v2 { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: var(--text); font-weight: 500; cursor: pointer; }
+  .v2 input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+  .v2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .v2:has(input:disabled) { opacity: 0.45; cursor: default; }
+  .compare { padding: 8px 18px; border-top: 1px solid var(--line); font: 12px/1.5 var(--mono); color: var(--muted); }
+  .compare[hidden] { display: none; }
+  .compare b { color: var(--text); font-weight: 600; }
   .modebar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .mode { display: inline-flex; gap: 2px; padding: 3px; background: var(--sunk); border-radius: 10px; }
   .mode button { padding: 5px 12px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--muted); }
@@ -209,6 +216,7 @@
           <button type="button" id="mode-s2s" aria-pressed="false">Speech to speech</button>
         </div>
         <span id="mode-note">Ears, then the agents, then a voice: three steps you can time.</span>
+        <label class="v2" title="v1 is Module 5's SQL agent: it looks up the tables before every query. v2 is handed the table map at start-up and goes straight to the query."><input type="checkbox" id="v2"> Run v2 <small>the SQL agent gets the table map up front</small></label>
       </div>
 
       <ol class="pipe" id="pipe" aria-label="The steps of the last turn and how long each took">
@@ -218,6 +226,7 @@
         <li id="p-first" data-state="idle"><b>Total wait</b><span class="what">Until the answer starts</span><span class="time"></span></li>
       </ol>
       <div class="share" id="share" hidden aria-hidden="true"></div>
+      <div class="compare" id="compare" hidden aria-live="polite"></div>
 
       <div class="talk" id="talk" aria-live="polite" aria-label="The conversation">
         <p class="empty" id="empty"><b>Nothing said yet</b>Ask about a company, a contact or a deal. Start a call and speak, or pick a question from the list.</p>
@@ -253,9 +262,17 @@
 const PAUSE_MS = 1100;       // this long quiet means you have finished. Raise it if it sends too early
 const MIN_SPEECH_MS = 400;   // a shorter sound is not speech (a cough, a click)
 const BARGE_IN = true;       // talking over the answer stops it. Set false with loud speakers and no headphones
-const SPEED = 1.1;           // how fast the answer plays. 1 is as the voice model made it, 1.25 is clearly quicker
+const SPEED = 1;             // how fast the answer plays. 1 is as the voice model made it, 1.25 is clearly quicker
 // Said when the assistant turns to the database, never for small talk. Empty the list to switch this off.
-const FILLERS = ['Let me fetch that for you.', 'One moment, let me look that up.', 'Let me check the database.'];
+const FILLERS = ['Hmm, let me find more info on that.', 'Hmm, let me look into that for you.', 'Hmm, one moment, let me find that.'];
+// Said once more if the answer has still not started this long after the line above. Set STILL to '' to switch it off.
+const STILL = 'Almost there, just pulling up the details.';
+const STILL_AFTER_MS = 5000;
+// Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye" (also after "okay" or "thanks").
+const ENDS_CALL = /^\W*(?:(?:ok(?:ay)?|please|thanks|thank you)[\s,.!]+)*(?:(?:end|stop|finish)(?: the)? call|hang up|(?:good)?bye)\b/i;
+const GOODBYE = 'Okay, ending the call now. Goodbye!';
+const endsCall = text => text.trim().split(/\s+/).length <= 6 && ENDS_CALL.test(text);   // short, so a longer question that starts with "bye" is still a question
+// Arya's greeting, the moment a cascaded call starts, is GREETING in voice_sql.py.
 
 const VAD_FILES = 'https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.31/dist/';
 const ORT_FILES = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
@@ -290,6 +307,19 @@ function stage(name, note) {
 const rest = () => stage(onCall ? 'listening' : 'idle');
 
 const seconds = ms => (ms / 1000).toFixed(2) + ' s';
+
+// v1 against v2: the agents' time on the last data question each one answered
+const lastAgents = {};
+function showCompare() {
+  const line = $('compare');
+  line.replaceChildren('Agents, last data question:   ');
+  for (const version of [1, 2]) {
+    const time = document.createElement('b');
+    time.textContent = lastAgents[version] ? (lastAgents[version] / 1000).toFixed(1) + ' s' : 'not yet';
+    line.append(version === 2 ? '   ·   v2 ' : 'v1 ', time);
+  }
+  line.hidden = false;
+}
 
 function startStep(name, from = performance.now()) {
   const cell = $('p-' + name);
@@ -355,12 +385,17 @@ requestAnimationFrame(followSound);
 
 const fillerSound = {};   // phrase -> a promise of its audio
 let fillerTurn = 0;
-for (const phrase of FILLERS) {
-  fillerSound[phrase] = fetch('/speak?' + new URLSearchParams({ text: phrase, tone: 'warm and helpful' }))
-    .then(reply => reply.ok ? reply.blob() : null)
-    .then(sound => sound && URL.createObjectURL(sound))
-    .catch(() => null);
-}
+const preload = (phrase, tone) => fetch('/speak?' + new URLSearchParams({ text: phrase, tone }))
+  .then(reply => reply.ok ? reply.blob() : null)
+  .then(sound => sound && URL.createObjectURL(sound))
+  .catch(() => null);
+for (const phrase of FILLERS) fillerSound[phrase] = preload(phrase, 'warm and helpful');
+if (STILL) fillerSound[STILL] = preload(STILL, 'warm and reassuring');
+fillerSound[GOODBYE] = preload(GOODBYE, 'warm and friendly');
+// The greeting: its words from the server, its sound made now, so it plays the instant a call starts
+const greeting = fetch('/greeting').then(reply => reply.json())
+  .then(async ({ text }) => ({ text, url: await preload(text, 'warm and welcoming') }))
+  .catch(() => null);
 
 // What the call bar says while the agents work, step by step
 const DOING = {
@@ -381,7 +416,7 @@ function say(who, text) {   // adds a bubble and returns it. Its second child is
   msg.className = 'msg ' + who;
   const name = document.createElement('div');
   name.className = 'who';
-  name.textContent = { you: 'You', agent: 'Assistant', error: 'Problem' }[who];
+  name.textContent = { you: 'You', agent: 'Arya', error: 'Problem' }[who];
   const body = document.createElement('p');
   body.textContent = text;
   msg.append(name, body);
@@ -524,6 +559,7 @@ async function startTurn({ text, clip, before }) {
   try {
     if (clip) { stage('ears'); startStep('ears'); }
     const question = await me.words;
+    if (live() && clip && onCall && endsCall(question)) return await sayGoodbye(me, question);   // "end call": no agents
     if (!live()) return;
     if (clip) took.ears = performance.now() - began;
     endStep('ears', clip ? seconds(took.ears) : 'typed');
@@ -534,7 +570,9 @@ async function startTurn({ text, clip, before }) {
     startStep('agents');
     const asked = performance.now();
 
+    const version = $('v2').checked ? 2 : 1;   // read once per turn: ticking it mid-answer changes the next one
     me.nodes.push(answer = say('agent', ''));
+    if (version === 2) answer.children[0].textContent += ' · v2';
     answer.children[1].dataset.wait = '...';
     // Said once, and only when the assistant decides it needs the database. A greeting gets no "let me fetch that".
     const fetching = () => {
@@ -546,16 +584,29 @@ async function startTurn({ text, clip, before }) {
         const audio = new Audio(url);
         audio.defaultPlaybackRate = audio.playbackRate = SPEED;
         me.players.push(audio);
-        me.queue = me.queue.then(() => playOne(me, audio, true));
+        me.queue = me.queue.then(() => playOne(me, audio, true)).then(stillWaiting);
       });
     };
+    // Still no answer a while after the line above: say one more, so the wait is never long and silent
+    const stillWaiting = () => setTimeout(() => {
+      if (!STILL || !live() || me.sentences) return;
+      fillerSound[STILL]?.then(url => {
+        if (!url || !live() || me.sentences) return;
+        answer.children[1].dataset.wait = STILL;
+        const audio = new Audio(url);
+        audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+        me.players.push(audio);
+        me.queue = me.queue.then(() => playOne(me, audio, true));
+      });
+    }, STILL_AFTER_MS);
 
-    const reply = await post('/ask', JSON.stringify({ text: question, session }), 'application/json', me.stop.signal);
+    const reply = await post('/ask', JSON.stringify({ text: question, session, version }), 'application/json', me.stop.signal);
     for await (const event of lines(reply)) {
       if (!live()) return;
       if (event.error) throw new Error(event.error);
       if (event.trace) addTraceLink(answer, event.trace);
       if (event.step) {
+        me.usedData = true;
         if (event.step.kind === 'asked' && !answer.querySelector('.step')) fetching();   // its first hand-over this turn
         addStep(answer, event.step);
         if ($('callbar').dataset.stage === 'agents') stage('agents', DOING[event.step.kind + ' ' + event.step.who]);
@@ -571,6 +622,7 @@ async function startTurn({ text, clip, before }) {
       if (event.say) {
         if (!me.sentences++) {   // the first whole sentence: the agents' wait is over, the voice's begins
           took.agent = performance.now() - asked;
+          if (me.usedData) { lastAgents[version] = took.agent; showCompare(); }   // small talk is not a fair race
           endStep('agents', seconds(took.agent));
           stage('voice');
           startStep('voice');
@@ -645,6 +697,35 @@ async function startCall() {
   lockMode(true);
   $('end').disabled = false;
   rest();
+  greet();
+}
+
+async function sayGoodbye(me, question) {   // you said "end call" or "bye": Arya says goodbye, then the call ends
+  for (const name of ['ears', 'agents', 'voice', 'first']) endStep(name, '');
+  me.nodes.push(say('you', question), say('agent', GOODBYE));
+  const url = await fillerSound[GOODBYE];
+  if (url && turn === me) {
+    const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+    me.players.push(audio);
+    audio.addEventListener('playing', () => stage('speaking'), { once: true });
+    await playOne(me, audio, true);
+  }
+  if (turn === me) endCall();
+}
+
+async function greet() {   // Arya speaks first. Talk over it and it stops, like any answer
+  const me = turn = { stop: new AbortController(), players: [], sentences: 1, queue: Promise.resolve(), spoke: true, nodes: [] };
+  const hello = await greeting;
+  if (turn !== me || !hello) return;
+  me.nodes.push(say('agent', hello.text));
+  if (!hello.url) return void (turn = null);   // no sound: the words on screen are enough
+  const audio = new Audio(hello.url);
+  audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+  me.players.push(audio);
+  audio.addEventListener('playing', () => stage('speaking'), { once: true });
+  await playOne(me, audio, true);
+  if (turn === me) { turn = null; rest(); }
 }
 
 function endCall() {
@@ -682,6 +763,7 @@ function setMode(next) {
   cancelTurn();
   for (const name of ['cascade', 's2s']) $('mode-' + name).setAttribute('aria-pressed', name === mode);
   $('pipe').dataset.mode = mode;
+  $('v2').disabled = mode === 's2s';   // v2 changes the cascade's agents only
   $('mode-note').textContent = MODES[mode][0];
   $('p-first').children[1].textContent = MODES[mode][1];
   $('hint').textContent = MODES[mode][2];
@@ -701,6 +783,7 @@ function liveBubble(me, who) {   // one bubble for your question, one for everyt
 }
 
 function liveWords(me, who, text, whole) {   // the words arrive in pieces, then once more as the whole part
+  if (who === 'you' && whole && endsCall(text)) me.ending = true;   // it says goodbye, then the call ends
   if (who === 'you' && me.agent && me.answered) {   // it had answered: this is your next question
     me.you = me.agent = null;
     me.answered = false;
@@ -769,6 +852,10 @@ function liveEvent(me, event) {
     if (me.agent) markCut({ nodes: [me.agent] });
     me.you = me.agent = null;
     me.answered = false;
+  }
+  if (event.done && me.ending && me.agent) {   // its goodbye is written: end the call once the sound has played
+    const hangUp = () => (live !== me ? null : me.sounds.size ? setTimeout(hangUp, 200) : endLive('Call ended. The microphone is off.'));
+    hangUp();
   }
   if (event.done || event.interrupted) {
     me.finished = true;

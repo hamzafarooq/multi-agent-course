@@ -19,7 +19,7 @@ It runs on your own computer. Nothing on the network can reach it.
 | Key | Needed? | What you get |
 |---|---|---|
 | `OPENAI_API_KEY` | Yes | The agents. Also the ears and the voice, if you add no other key |
-| `GEMINI_API_KEY` | Recommended | The natural voice and the Speech to speech mode. Without it, only Cascaded works, with OpenAI's older voice |
+| `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | Recommended | The natural voice and the Speech to speech mode. Without it, only Cascaded works, with OpenAI's older voice. Either name works |
 | `GROQ_API_KEY` | Optional | Faster ears |
 
 ## Which models it uses
@@ -34,14 +34,14 @@ These are the defaults. Nothing here needs changing to run it.
 | Hearing you, with a Groq key | `whisper-large-v3-turbo`, tried first | Groq | Add `GROQ_API_KEY` to `.env` |
 | Knowing you stopped talking | Silero VAD v5, running in the browser | Open source | `PAUSE_MS` in `page/index.html` |
 | The assistant and the SQL agent (the LLM) | `gpt-5.6-luna` for both | OpenAI, through LiteLLM | `MODEL=` in `.env` |
-| Speaking, with a Gemini key | `gemini-3.8-flash-tts`, voice Kore | Google | `GEMINI_VOICE_MODEL` and `GEMINI_VOICE_NAME` in `voice_sql.py` |
+| Speaking, with a Gemini key | `gemini-3.8-flash-tts`, voice Sulafat | Google | `GEMINI_VOICE_MODEL` and `GEMINI_VOICE_NAME` in `voice_sql.py` |
 | Speaking, without a Gemini key | `gpt-4o-mini-tts`, voice coral | OpenAI | `OPENAI_VOICE_MODEL` and `OPENAI_VOICE_NAME` in `voice_sql.py` |
 
 **Speech to speech mode**
 
 | Job | Default model | From | Where to change it |
 |---|---|---|---|
-| Hearing, the assistant, and speaking, all in one | `gemini-3.8-live`, voice Kore | Google | `LIVE_MODEL=` in `.env` |
+| Hearing, the assistant, and speaking, all in one | `gemini-3.8-live`, voice Sulafat | Google | `LIVE_MODEL=` in `.env` |
 | The SQL agent | `gpt-5.6-luna`, the same as in Cascaded | OpenAI, through LiteLLM | `MODEL=` in `.env` |
 
 When the server starts, the terminal prints the ears, the voice and the speech to speech model it will actually use, so you can always check.
@@ -168,7 +168,7 @@ Both use the same SQL agent and the same data. Only the way the voice is added c
 | The clocks | Ears, Agents, Voice, Total wait | One clock: your last sound to its first |
 | View trace | One trace per answer | One trace for the whole call, which grows as you talk |
 
-To use Speech to speech: add `GEMINI_API_KEY` to `.env`, restart, pick **Speech to speech**, then **Start call**.
+To use Speech to speech: add `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) to `.env`, restart, pick **Speech to speech**, then **Start call**.
 
 ## See what the agent did
 
@@ -181,6 +181,16 @@ The terminal also prints one line for each thing that happens, with its time: `e
 
 The traces stay in memory on your computer. Nothing is sent anywhere, and a restart clears them.
 
+## Run v2: a faster agent
+
+Open **View trace** on any data question and you see where the wait goes: about six calls to the language model, one after another, at roughly a second and a half each. ADK, the tools and the database take almost nothing.
+
+Two of those calls are the SQL agent finding its way around the database before every query: which tables are there, and what columns do they have. The tables never change during a call. So **v2** reads them once, when the server starts, and puts that map in the SQL agent's instruction. It goes straight to the query. Nothing else changes: the same agents, tools, data and model.
+
+Tick **Run v2** on the page (Cascaded mode) and ask the same question again. The line under the clocks shows the agents' time on the last data question for v1 and v2, side by side. The code is `table_map()` and `sql_analyst_v2` in `voice_sql.py`.
+
+The trade-off: the map has to change when the tables do, and a database with hundreds of tables needs a smaller map with only the tables this agent uses.
+
 ## If something goes wrong
 
 | What you see | Do this |
@@ -192,6 +202,7 @@ The traces stay in memory on your computer. Nothing is sent anywhere, and a rest
 | One sentence is silent | The voice failed for that sentence. The terminal says why |
 | The terminal says a model "did not work" | The ears switched to the spare model by themselves. The line gives the reason |
 | `pip` says `No matching distribution found for google-adk==2.14.0` | The environment is on a Python older than 3.11 (on a Mac, the built-in `python3`). Delete the `.venv` folder and go back to step 1 |
+| `APIConnectionError` or `CERTIFICATE_VERIFY_FAILED`, often on a work laptop | Your company's network checks secure traffic with its own certificate, and Python doesn't know it. Start with `SSL_CERT_FILE` pointing at a file with your company's certificates (ask IT, or on a Mac export them from Keychain Access) |
 | The page looks old after a change | Refresh it. After a change to `voice_sql.py`, restart the server |
 
 ## Settings
@@ -200,13 +211,16 @@ At the top of the script in `page/index.html`:
 
 - `PAUSE_MS` (1100): how long a silence means you have finished.
 - `MIN_SPEECH_MS` (400): shorter sounds are not counted as speech.
-- `SPEED` (1.1): how fast the answer plays.
-- `FILLERS`: the lines said while the agents work. Empty the list to switch them off.
+- `SPEED` (1): how fast the answer plays. 1 is as the voice model made it.
+- `FILLERS`: the lines said when the assistant hands a question to the SQL agent ("Hmm, let me find more info on that."). Empty the list to switch them off.
+- `STILL` and `STILL_AFTER_MS` (5000): one more line if the answer has still not started that long after the first. Set `STILL` to `''` to switch it off.
+- `ENDS_CALL` and `GOODBYE`: saying "end call", "hang up" or "bye" on a call ends it, after a short goodbye.
 - `BARGE_IN` (true): talking over the answer stops it. There is no Interrupt button: talking is how you cut in.
 
 At the top of `voice_sql.py`:
 
 - The voice: `GEMINI_VOICE_NAME`, `VOICE_CHARACTER` (who is speaking, sent with every sentence), `VOICE_STYLE`, `VOICE_PACE`.
+- `GREETING`: what Arya says the moment a call starts, in both modes. `PERSONA` tells the agent it has already said it.
 - `EXPRESSIVE`: the lines that let the LLM choose a tone for each reply.
 - `LIVE_MODEL` and `LIVE_STYLE`: the speech model and how it should sound. `LIVE_MODEL` can also go in `.env`.
 - `LIVE_WAITS_FOR_TOOLS` (True): the speech model waits for the SQL agent and answers once. Set it to `False` only if a call refuses to start with a message about "behavior".
@@ -214,7 +228,7 @@ At the top of `voice_sql.py`:
 ## Good to know
 
 - **The voice never changes during a call.** If the Gemini voice fails on a sentence, it is tried again with Gemini, never said in another voice. Every sentence is also sent with the same description of the speaker (`VOICE_CHARACTER`), so a new tone stays the same person.
-- **The two modes do not sound identical.** Both use the voice named Kore, but Cascaded and Speech to speech are two different models, so the voice differs a little when you switch.
+- **The two modes do not sound identical.** Both use the voice named Sulafat, but Cascaded and Speech to speech are two different models, so the voice differs a little when you switch.
 - **The wait is mostly the agents.** A data question takes several model calls (assistant, SQL agent, list tables, read columns, query, answer). Streaming and the "let me fetch that" line make the wait easier, not shorter.
 - **Speech to speech starts talking fast, but the database is no faster.** A data question still waits for the SQL agent.
 - **Speech to speech uses `gemini-3.8-live`.** The ADK version pinned here (2.14) only handles tool calls properly for Gemini 3 live models. Newer names may never run the SQL lookup.

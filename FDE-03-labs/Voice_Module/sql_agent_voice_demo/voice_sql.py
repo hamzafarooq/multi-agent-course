@@ -22,6 +22,7 @@ import asyncio
 import json
 import os
 import re
+import sqlite3
 import struct
 import subprocess
 import sys
@@ -44,7 +45,7 @@ from google import genai
 from google.adk import Agent
 from google.adk.agents.live_request_queue import LiveRequestQueue
 from google.adk.agents.run_config import RunConfig, StreamingMode
-from google.adk.runners import InMemoryRunner
+from google.adk.runners import InMemoryRunner, Runner
 from google.adk.tools.agent_tool import AgentTool
 from google.genai import types
 from openai import AsyncOpenAI
@@ -52,6 +53,11 @@ from opentelemetry import context, trace
 from opentelemetry.sdk.trace import SpanProcessor, TracerProvider
 
 from sql_research.agent import root_agent, sql_analyst  # also loads .env
+
+
+def gemini_key():
+    """The Gemini key, under either name: GEMINI_API_KEY, or GOOGLE_API_KEY as Google's own libraries call it."""
+    return os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -62,17 +68,26 @@ EARS_MODELS = ["gpt-transcribe", "gpt-4o-mini-transcribe"]
 # With GROQ_API_KEY in .env, Whisper on Groq is tried first: it is fast.
 if os.getenv("GROQ_API_KEY"):
     EARS_MODELS.insert(0, "groq/whisper-large-v3-turbo")
-# The voice. Gemini's takes a direction well and sounds the most natural. It needs GEMINI_API_KEY in .env.
+# The voice. Gemini's takes a direction well and sounds the most natural. It needs GEMINI_API_KEY (or GOOGLE_API_KEY) in .env.
 # Without that key, OpenAI's voice is used. The voice never changes inside a call.
-VOICE = "gemini" if os.getenv("GEMINI_API_KEY") else "openai"
-GEMINI_VOICE_MODEL, GEMINI_VOICE_NAME = "gemini-3.8-flash-tts", "Kore"
+VOICE = "gemini" if gemini_key() else "openai"
+GEMINI_VOICE_MODEL, GEMINI_VOICE_NAME = "gemini-3.8-flash-tts", "Sulafat"   # Google calls it warm
 OPENAI_VOICE_MODEL, OPENAI_VOICE_NAME = "gpt-4o-mini-tts", "coral"
-VOICE_STYLE = "friendly and clear"                 # the tone, when the LLM did not choose one
-VOICE_PACE = "Speak at a brisk, natural pace."     # added to every direction
+VOICE_STYLE = "warm and relaxed"                   # the tone, when the LLM did not choose one
+VOICE_PACE = ("Speak a little slower than normal conversation, relaxed and never rushed. Take a soft, natural breath "
+              "before a longer sentence, and leave a brief pause between sentences.")   # added to every direction
 # Said to the voice with every sentence, so it stays one person. Each sentence is made on its own,
 # and without this a new tone can come out sounding like a new speaker.
-VOICE_CHARACTER = "The same speaker in every sentence: one warm, clear woman's voice, at a steady pitch and pace."
+VOICE_CHARACTER = ("The same speaker in every sentence: one warm, relaxed voice, like a friendly colleague "
+                   "talking you through something, at a steady pitch.")
 PORT = 8766
+
+# Arya greets first, the moment a call starts: the page plays this line (cascaded), the speech model says it (speech to speech).
+GREETING = "Hello, I'm Arya. How can I help you today?"
+PERSONA = f"""
+Your name is Arya. Every call opens with you saying: "{GREETING}" You have already said it, so never say your
+name or "how can I help" again unless they ask who you are. If they greet you, answer briefly and warmly in a few words,
+for example "I'm doing well, thanks for asking. What would you like to know?", and otherwise go straight to what they asked."""
 
 # Expressive mode: the LLM chooses how each reply should sound. Added here, so the agent file stays close to Module 5's.
 EXPRESSIVE = """
@@ -88,13 +103,15 @@ The voice follows the square brackets and does not read them aloud."""
 # (newer names such as gemini-4-live are not recognised by it, and their tool calls may hang).
 LIVE_MODEL = os.getenv("LIVE_MODEL", "gemini-3.8-live")
 LIVE_STYLE = """
-You are on a live voice call. Sound warm and natural.
+You are on a live voice call. Sound warm and relaxed, like a friendly colleague.
+Speak a little slower than normal conversation, never rushed, with a soft breath before a longer sentence.
 Keep one steady voice for the whole call: the same pitch, pace and accent in every reply, also after you fetch something.
 Let your mood follow the news a little, never your voice.
-Before you ask sql_analyst, say one short line such as "Let me check that for you", so the wait is never silent.
+Before you ask sql_analyst, say one short line such as "Hmm, let me find more info on that", so the wait is never silent.
 Ask sql_analyst once per question, with the whole question in plain words. Never write SQL yourself:
 you do not know the tables' column names, sql_analyst does. Then give the answer once.
-Answer in one or two short sentences unless the person asks for more."""
+Answer in one or two short sentences unless the person asks for more.
+If the caller says "end call", "hang up" or goodbye, say one short goodbye and nothing else: the call then ends."""
 # A live model, left alone, carries on talking while a tool runs and answers again when the result lands.
 # True makes it wait for the SQL agent's answer and speak once. If a call refuses to start with a message
 # about "behavior", set this to False.
@@ -109,7 +126,7 @@ class WaitingTool(AgentTool):
         return declaration
 
 
-live_agent = Agent(name="assistant", model=LIVE_MODEL, instruction=root_agent.instruction + LIVE_STYLE,
+live_agent = Agent(name="assistant", model=LIVE_MODEL, instruction=root_agent.instruction + PERSONA + LIVE_STYLE,
                    tools=[WaitingTool(sql_analyst)])   # the same SQL agent, still on its own LLM
 LIVE = RunConfig(
     response_modalities=["AUDIO"],
@@ -119,14 +136,48 @@ LIVE = RunConfig(
     output_audio_transcription=types.AudioTranscriptionConfig(),   # what it said
 )
 
-root_agent.instruction += EXPRESSIVE   # the cascade only: a speech model chooses its own tone
+root_agent.instruction += PERSONA + EXPRESSIVE   # EXPRESSIVE: the cascade only, a speech model chooses its own tone
+
+
+# ---- v2: the same two agents, but the SQL agent is handed the table map up front ----
+# v1 is Module 5's SQL agent: on every question it spends two model calls finding its way
+# (list_tables, then describe_table) before it writes the query. The tables do not change during a call,
+# so v2 reads them once, at start-up, and puts that map in the SQL agent's instruction. Same tools, same data.
+
+def table_map() -> str:
+    """What list_tables and describe_table would tell the SQL agent: every table, its columns, two example rows."""
+    db = os.path.join(HERE, "data", "app.db")
+    if not os.path.exists(db):
+        subprocess.run([sys.executable, os.path.join(HERE, "load_tables.py")], check=True, capture_output=True)
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        lines = []
+        for (table,) in conn.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
+            columns = conn.execute(f'PRAGMA table_info("{table}")').fetchall()
+            rows = conn.execute(f'SELECT * FROM "{table}" LIMIT 2').fetchall()
+            lines.append(f"{table}: " + ", ".join(f"{c[1]} {c[2]}" for c in columns)
+                         + "\n  for example: " + "; ".join(map(str, rows)))
+        return "\n".join(lines)
+    finally:
+        conn.close()
+
+
+sql_analyst_v2 = Agent(
+    name="sql_analyst", model=sql_analyst.model, description=sql_analyst.description, tools=sql_analyst.tools,
+    instruction=f"""You answer data questions by querying the database. You already know its tables:
+{table_map()}
+So go straight to run_query. Call list_tables or describe_table only if a query fails.
+Never estimate a number: run SQL. Reply with the answer, then the SQL you ran.""",
+)
+root_agent_v2 = Agent(name="assistant", model=root_agent.model, instruction=root_agent.instruction,
+                      tools=[AgentTool(sql_analyst_v2)])
 
 APP, USER = "voice_sql", "student"
 client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY") or "missing")
 # Groq speaks OpenAI's API, so the same library reaches it at another address
 groq = AsyncOpenAI(api_key=os.getenv("GROQ_API_KEY") or "missing", base_url="https://api.groq.com/openai/v1")
 # v1beta: the version of Google's API that serves the TTS models
-gemini = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+gemini = genai.Client(api_key=gemini_key(),
                       http_options=types.HttpOptions(api_version="v1beta")) if VOICE == "gemini" else None
 runner = InMemoryRunner(agent=root_agent, app_name=APP)
 live_runner = InMemoryRunner(agent=live_agent, app_name=APP)
@@ -179,13 +230,20 @@ async def hear(audio: bytes) -> str:
             del EARS_MODELS[0]
 
 
-async def agent_events(text: str, session_id: str):
+def runner_for(version: int):
+    """v1 or v2 for this turn. Both share one session store, so a call can switch mid-conversation."""
+    if version == 2:
+        return Runner(app_name=APP, agent=root_agent_v2, session_service=runner.session_service)
+    return runner
+
+
+async def agent_events(text: str, session_id: str, version: int = 1):
     """One turn of the agent, as it happens: its steps, its tone, its words, and each sentence once it is whole."""
     said, unsaid, in_pieces = "", "", False
     opening, tone = "", ""   # opening: the start of a message, held until we know whether it begins with a [tone]
     message = types.Content(role="user", parts=[types.Part(text=text)])
     streaming = RunConfig(streaming_mode=StreamingMode.SSE)   # the answer arrives in pieces
-    async for event in runner.run_async(user_id=USER, session_id=session_id, new_message=message, run_config=streaming):
+    async for event in runner_for(version).run_async(user_id=USER, session_id=session_id, new_message=message, run_config=streaming):
         for part in (event.content and event.content.parts) or []:
             if part.function_call:
                 if event.partial:
@@ -247,7 +305,7 @@ async def forget_unfinished(session_id: str):
     del runner.session_service.sessions[APP][USER][session_id].events[mark:]
 
 
-async def ask(text: str, session_id: str):
+async def ask(text: str, session_id: str, version: int = 1):
     """The agent, as in Module 5, streamed. One ADK session per call id, so follow-up questions work.
 
     The turn runs in its own task. If the page stops reading (you spoke again), the task is
@@ -270,7 +328,7 @@ async def ask(text: str, session_id: str):
             watching[trace_id] = queue
             await queue.put({"trace": trace_id})
             try:
-                async for item in agent_events(text, session_id):
+                async for item in agent_events(text, session_id, version):
                     await queue.put(item)
                 await queue.put(None)
             except Exception as error:
@@ -355,6 +413,11 @@ async def page():
     return FileResponse(os.path.join(HERE, "page", "index.html"), headers={"Cache-Control": "no-store"})
 
 
+@app.get("/greeting")
+async def greeting():
+    return {"text": GREETING}   # the page says it when a cascaded call starts
+
+
 @app.get("/trace")
 async def trace_page():
     return FileResponse(os.path.join(HERE, "page", "trace.html"), headers={"Cache-Control": "no-store"})
@@ -403,9 +466,10 @@ async def ask_route(request: Request):
 
     async def lines():   # one JSON object per line, sent as each thing happens
         began = time.monotonic()
-        note("ask", began, {"question": body["text"]})
+        version = 2 if body.get("version") == 2 else 1
+        note("ask", began, {"question": body["text"], "version": version})
         try:
-            async for item in ask(body["text"], body["session"]):
+            async for item in ask(body["text"], body["session"], version):
                 if "text" not in item and "trace" not in item:   # the steps and sentences, not the word-by-word pieces
                     note("ask", began, item)
                 yield json.dumps(item) + "\n"
@@ -483,8 +547,8 @@ async def live_route(socket: WebSocket):
     out:  bytes = the assistant's voice, JSON = the words, the steps and the signals in live_items()
     """
     await socket.accept()
-    if not os.getenv("GEMINI_API_KEY"):
-        await socket.send_json({"error": "Speech to speech needs GEMINI_API_KEY in .env. Add it and start again."})
+    if not gemini_key():
+        await socket.send_json({"error": "Speech to speech needs GEMINI_API_KEY (or GOOGLE_API_KEY) in .env. Add it and start again."})
         return await socket.close()
     session = await live_runner.session_service.create_session(app_name=APP, user_id=USER)
     queue = LiveRequestQueue()
@@ -531,6 +595,8 @@ async def live_route(socket: WebSocket):
             del traces[next(iter(traces))]
         watching[trace_id] = inner_steps
         await socket.send_json({"trace": trace_id})
+        # A speech model only speaks when spoken to. This nudge, never shown on the page, makes Arya greet first.
+        queue.send_content(types.Content(role="user", parts=[types.Part(text=f'(The caller just joined. Say: "{GREETING}")')]))
         tasks = [asyncio.create_task(job()) for job in (from_page, to_page, steps_to_page)]
         try:
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)   # the page left, or the model did
@@ -558,8 +624,8 @@ if __name__ == "__main__":
         sys.exit("No OPENAI_API_KEY. Copy .env.example to .env in this folder and paste your key after the = sign.")
     subprocess.run([sys.executable, os.path.join(HERE, "load_tables.py")], check=True)   # CSVs -> data/app.db
     print(f"\nEars:  {EARS_MODELS[0]}" + ("" if os.getenv("GROQ_API_KEY") else " (no GROQ_API_KEY in .env)"))
-    print(f"Voice: {GEMINI_VOICE_MODEL if VOICE == 'gemini' else OPENAI_VOICE_MODEL + ' (no GEMINI_API_KEY in .env)'}")
-    print(f"Speech to speech: {LIVE_MODEL if VOICE == 'gemini' else 'off (no GEMINI_API_KEY in .env)'}")
+    print(f"Voice: {GEMINI_VOICE_MODEL if VOICE == 'gemini' else OPENAI_VOICE_MODEL + ' (no GEMINI_API_KEY or GOOGLE_API_KEY in .env)'}")
+    print(f"Speech to speech: {LIVE_MODEL if VOICE == 'gemini' else 'off (no GEMINI_API_KEY or GOOGLE_API_KEY in .env)'}")
     print(f"Open http://127.0.0.1:{PORT} in your browser. Press Ctrl+C here to stop.\n")
     # 127.0.0.1 = this computer only. Nothing on the network can reach it.
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

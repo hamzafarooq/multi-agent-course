@@ -26,6 +26,7 @@ import dotenv
 dotenv.load_dotenv = lambda *args, **kwargs: False   # the check never opens .env
 os.environ["OPENAI_API_KEY"] = "sk-made-up-for-the-check"
 os.environ.pop("GEMINI_API_KEY", None)   # start on the OpenAI voice; the Gemini voice is tested with a stand-in below
+os.environ.pop("GOOGLE_API_KEY", None)   # the same key under Google's own name
 os.environ.pop("GROQ_API_KEY", None)     # start on OpenAI's ears; Groq's are tested with a stand-in below
 
 subprocess.run([sys.executable, "load_tables.py"], check=True, capture_output=True)
@@ -49,6 +50,10 @@ logging.getLogger("google_adk.google.adk.telemetry._metrics").setLevel(logging.E
 
 assert "read aloud" in root_agent.instruction, "the assistant's instruction lost its line for speech"
 assert "square brackets" in root_agent.instruction, "expressive mode was not added to the assistant's instruction"
+assert "meetings: meeting_id" in voice_sql.sql_analyst_v2.instruction and "list_tables and describe_table" not in voice_sql.sql_analyst_v2.instruction, \
+    "v2's SQL agent must get the table map instead of looking the tables up"
+assert voice_sql.runner_for(2).session_service is voice_sql.runner.session_service, "v1 and v2 must share one session store"
+print("ok  v2: the SQL agent has the table map, and v1 and v2 share the conversation")
 
 
 def reply(text, partial=None):
