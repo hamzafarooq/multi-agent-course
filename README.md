@@ -9,7 +9,7 @@
 &nbsp;
 ![Shape](https://img.shields.io/badge/6%20Weeks-7%20live%20sessions-2EA043?style=for-the-badge)
 &nbsp;
-![Assignments](https://img.shields.io/badge/3%20assignments%20%2B%20final%20project-%2B%201%20specialization-6E40C9?style=for-the-badge)
+![Assignments](https://img.shields.io/badge/3%20assignments%20%2B%20final%20project-%2B%20a%20voice%20agent-6E40C9?style=for-the-badge)
 &nbsp;
 [![FDE Companion](https://img.shields.io/badge/FDE-Companion-0F766E?style=for-the-badge)](https://companion.traversaal.ai)
 &nbsp;
@@ -19,7 +19,7 @@
 
 <img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules (Module 6 is Voice AI, then Deployment and Scaling), Demo Day, three assignments, the final project and the voice agent" src="assets/course-outline-2026-04.png" />
 
-**Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 3 assignments + a final project · 1 specialization · closing with Demo Day**
+**Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 3 assignments + a final project + a voice agent · closing with Demo Day**
 
 </div>
 
@@ -27,7 +27,7 @@
 
 Welcome to the official course repository for the **Forward Deployed Engineering Bootcamp** ([★ 4.9 from 87 ratings on Maven](https://maven.com/boring-bot/ai-system-design)): all the code, notebooks, exercises, and project specs used throughout the course.
 
-Six modules teach the concepts; the assignments and a final project make you ship them. A dedicated **Voice AI Agents** workshop adds a specialization, **telemetry, observability, and evaluations** run underneath every assignment from the first one on, and the course closes with **Demo Day**, where you demo your final project live. The **[FDE Companion](https://companion.traversaal.ai)** goes alongside every module.
+Six modules teach the concepts; the assignments and a final project make you ship them. **6.1 Voice AI**, a 4-hour live session in Module 6, adds a voice agent, **telemetry, observability, and evaluations** run underneath every assignment from the first one on, and the course closes with **Demo Day**, where you demo your final project live. The **[FDE Companion](https://companion.traversaal.ai)** goes alongside every module.
 
 > **Branches are cohort archives.** `main` is always the course as it is being taught now
 > (currently cohort 2026-04). Every past cohort is frozen on its own branch and never moves again:
@@ -53,7 +53,7 @@ Modern AI builders need more than model skills.
 - Engineer **multimodal agentic RAG** across documents and video, measured against **golden datasets**, and size and serve your own model on a GPU.
 - Design **multi-agent systems** with **A2A** and orchestration that stay reliable under real load.
 - **Deploy and scale** agentic systems and keep them observable under real traffic.
-- Build a **real-time voice agent** in the specialization workshop.
+- Build a **real-time voice agent** in 6.1 Voice AI.
 
 ## Who this course is for
 
@@ -75,9 +75,8 @@ Modern AI builders need more than model skills.
 3. [Module 3: Building Your Own Harness, ReAct Agents, MCP & ADK](#module-3-building-your-own-harness-react-agents-mcp--adk)
 4. [Module 4: RAG and LLM Deployment Deep Dive](#module-4-rag-and-llm-deployment-deep-dive)
 5. [Module 5: Multi-agent Systems with MCP, A2A, and Orchestration](#module-5-multi-agent-systems-with-mcp-a2a-and-orchestration)
-6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling)
-7. [Specialization workshop: Voice AI Agents](#specialization-workshop-voice-ai-agents)
-8. [Demo Day: showcase your final project](#demo-day-showcase-your-final-project)
+6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling), with [6.1 Voice AI](#61-voice-ai)
+7. [Demo Day: showcase your final project](#demo-day-showcase-your-final-project)
 
 **Also on this page:** [The FDE Companion](#the-fde-companion-before-day-one-and-throughout) · [The assignments](#the-assignments) · [How to use this repo](#how-to-use-this-repo) · [What you'll build](#what-youll-build) · [Sprint Zero](#full-stack-projects) · [Starter Projects](#starter-projects) · [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback) · [Start here](START_HERE.md) · [How to submit](SUBMISSION.md)
 
@@ -91,7 +90,7 @@ Modern AI builders need more than model skills.
 | 4️⃣ | **RAG and LLM Deployment Deep Dive** | Running your own model on a GPU, then multimodal agentic RAG across documents and video, measured against golden datasets | 🔎 **Assignment 3, Part A**: documents, video and the web |
 | 5️⃣ | **Multi-agent Systems with MCP, A2A, and Orchestration** | Coordinate agents, tools, and outside systems so multi-step workflows stay reliable | 🔎 **Assignment 3, Part B**: your database through MCP |
 | 6️⃣ | **Deployment & Scaling** | Take agentic systems to production, scale them, keep them observable | 🏆 **Final project** starts: a problem of your choosing |
-| 🎙️ | **Voice AI Agents** (specialization workshop, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **A voice agent** |
+| 🎙️ | **6.1 Voice AI** (Module 6, 3–4h live) | Build an open-source voice agent end to end | 🎙️ **A voice agent** |
 | 🚀 | **Demo Day** | Show it, measure it, defend it | 🏆 **Final project**, demoed live |
 
 ---
@@ -101,7 +100,7 @@ Modern AI builders need more than model skills.
 The **[FDE Companion](https://companion.traversaal.ai)** is the reading that goes with the bootcamp, used for the whole course: short videos, readings, and step-by-step checklists for every module.
 
 - **Before day one,** do everything that's open (about two hours) and set up your work environment, so you arrive ready to build.
-- **During the course,** come back to the module you're in. New topics appear as the course reaches them, and the modules marked *coming soon* fill in. Each module below links its companion page.
+- **During the course,** come back to the module you're in. Every module is open now. Each module below links its companion page and topics, numbered as on the site.
 
 ### Type `/companion`
 
@@ -131,7 +130,7 @@ Concepts are taught in the modules; the assignments are where you ship. Each is 
 | 2B | 1–2 | An app built by a sub-agent product team, from a reference product you pick | [Assignment 2B](FDE-03-assignments/Assignment_1_Sprint_Zero/) |
 | 3 | 4–5 | An agent that can find things: documents, video and the web (Part A), then your database through MCP (Part B). Part 1 of the final project | [Assignment 3](FDE-03-assignments/Assignment_3_Agentic_RAG/) |
 | 🏆 | 6 → Demo Day | Final project: your own problem, built, deployed, and demoed live on Demo Day | coming |
-| 🎙️ | Workshop | A voice agent: streaming STT → LLM → TTS that holds a real-time conversation | [Voice agent brief](fde-past-assignments/Assignment_2_voice_agent/) |
+| 🎙️ | 6.1 | A voice agent: streaming STT → LLM → TTS that holds a real-time conversation | [Voice agent brief](fde-past-assignments/Assignment_2_voice_agent/) |
 
 **Telemetry, observability, and evaluations run throughout every project.** Every assignment is judged on an eval from a real run, never on code: Assignment 2A ships an `eval/` folder with a `rubric.json` that scores your running deployment; Assignment 3's eval is the `run_questions.py` report you mark against your own graded questions. Each comes with a short demo video. [See a sample scorecard →](fde-past-assignments/Assignment_1_Live_Translate/README.md#sample-scorecard)
 
@@ -141,7 +140,7 @@ Concepts are taught in the modules; the assignments are where you ship. Each is 
 
 ### Start here: understand the course in 15 minutes
 
-1. **Read the outline above**, then the [course at a glance](#quick-links) table: six modules, a voice workshop, three assignments and a final project.
+1. **Read the outline above**, then the [course at a glance](#quick-links) table: six modules (with 6.1 Voice AI), three assignments, a final project and a voice agent.
 2. **Open one module folder.** Module material lives at `modules/Module_N_Name/` and follows the same shape: a `README.md` that says what the module covers and what's inside, a `study-material/` folder with `lesson.md`, `key-concepts.md`, `exercises.md`, `quiz.md`, and `recap-and-preview.md`, and the notebooks, apps, and specs next to them. `Module_N_…` is Module N; some modules also use material from other folders, and the [curriculum](#course-curriculum) below lists every folder each module uses. A good first stop is [Alex](modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md), a finished reference app you can clone and take apart.
 3. **Let an agent walk you through it.** Open the repo in Claude Code and type `/companion`, or point any other coding agent at [`AGENTS.md`](AGENTS.md). Either way you get a tutor that teaches one concept at a time and tracks you in `progress/learner-progress.md`. See [Learn with Claude](#learn-with-claude-ai-tutor).
 4. **Read one project spec end to end** before touching code. The [previous cohort's search-engine PRD](modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md) shows the shape of a full project spec, the one Assignment 2A follows: a fixed API contract, a provided UI that is the acceptance test, an SLA you prove with a benchmark, and a rubric. Assignment 3 is lighter: a README and a starter. This is a *reading* course first.
@@ -149,7 +148,7 @@ Concepts are taught in the modules; the assignments are where you ship. Each is 
 
 ### Layout
 
-- Content is organized **module by module** under `modules/`, aligned with the live sessions and project milestones. New project specs ship inside their module folders; the previous cohort's specs, still used for the voice workshop and as reference material, live under `fde-past-assignments/`. Ungraded practice apps live in `Starter_Projects/`, and the companion's hands-on steps in `fde-companion-kit/`.
+- Content is organized **module by module** under `modules/`, aligned with the live sessions and project milestones. New project specs ship inside their module folders; the previous cohort's specs, still used for 6.1 Voice AI and as reference material, live under `fde-past-assignments/`. Ungraded practice apps live in `Starter_Projects/`, and the companion's hands-on steps in `fde-companion-kit/`.
 - **Google Colab Pro** is the preferred environment for the notebooks. You can also **clone locally** and run them in Jupyter or your IDE.
 - Most notebooks include their own dependencies via `!pip install`; where a module needs more, a `requirements.txt` sits alongside it.
 
@@ -205,7 +204,7 @@ To go deeper on building LLM applications, see the book
 
 ## Course Curriculum
 
-> Six modules across six weeks, plus a dedicated Voice AI Agents workshop: seven live sessions in all, closing with Demo Day. Every module ends with something you built yourself, and telemetry, observability, and evaluations run underneath every project.
+> Six modules across six weeks, with 6.1 Voice AI as its own 4-hour session: seven live sessions in all, closing with Demo Day. Every module ends with something you built yourself, and telemetry, observability, and evaluations run underneath every project.
 >
 > **Where the material lives.** Module folders carry this cohort's numbers: `modules/Module_N_…` is Module N (renumbered on 18 Dec 2026; the words after the number are the previous cohort's titles). Some modules also use material from other folders. Each module below lists the folders that hold its material.
 
@@ -215,8 +214,10 @@ What forward deployed engineers do, leading without authority, communication, la
 
 **Key topics:** the FDE role · leadership · landing a role
 
+📖 **Companion:** [Module 1](https://companion.traversaal.ai/m0/): 1.1 [What an FDE does](https://companion.traversaal.ai/m0/what-an-fde-does/), 1.2 [A first look at system design](https://companion.traversaal.ai/m0/system-design/). Before it, the [Foundation](https://companion.traversaal.ai/foundation/): get set up, and [your FDE workbench](https://companion.traversaal.ai/m0/workbench/)
+
 **Material in this repo:**
-- [FDE Companion](https://companion.traversaal.ai): the Foundation (your FDE workbench) and Module 1 (what an FDE does, a first look at system design), with its hands-on steps in [`fde-companion-kit/`](fde-companion-kit/README.md)
+- The companion's hands-on steps for the Foundation and Module 1, in [`fde-companion-kit/`](fde-companion-kit/README.md)
 - Optional reading on leading without authority: [Leading AI Systems Across Teams](modules/Module_1_Leading_AI_Systems_Across_Teams/README.md)
 
 **🚀 Assignments:** 1, a short write-up on leading without authority, and 2 starts: 2A, a procurement audit planner built by an agent team, or 2B, an app built by a sub-agent product team. It runs across Modules 1–2. Briefs: [`FDE-03-assignments/`](FDE-03-assignments/README.md).
@@ -229,7 +230,7 @@ How agents reason and act, what a harness does, AI system design, and evals and 
 
 **Key topics:** the agent loop · ReAct (Reasoning + Acting) · agent vs. workflow vs. chatbot · the harness (tools, context, permissions, memory) · components & responsibilities · scale up vs. scale out · evals and observability from day one
 
-📖 **Companion:** [Module 2](https://companion.traversaal.ai/m1/)
+📖 **Companion:** [Module 2](https://companion.traversaal.ai/m1/): 2.1 [How LLMs work](https://companion.traversaal.ai/m0/how-llms-work/), 2.2 [What turns an LLM into an agent](https://companion.traversaal.ai/m1/llm-to-agent/), 2.3 [The harness and Claude Code](https://companion.traversaal.ai/m1/harness/), 2.4 [CLAUDE.md and Skills](https://companion.traversaal.ai/m1/claude-md-and-skills/), 2.5 [MCP and Subagents](https://companion.traversaal.ai/m1/mcp-and-subagents/)
 
 **Material in this repo:** [`modules/Module_2_Agent_Foundations_Harness_System_Design/`](modules/Module_2_Agent_Foundations_Harness_System_Design/README.md) · [harness principles](modules/Module_2_Agent_Foundations_Harness_System_Design/reference/harness-principles.md)
 
@@ -246,7 +247,7 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 
 **Key topics:** design trade-offs · ReAct agents · skills & sub-agents · isolated context windows · the orchestrator pattern · defining subagents in `.claude/agents/` · MCP (tools) · ADK (Google's agent framework)
 
-📖 **Companion:** [Module 3](https://companion.traversaal.ai/m2/)
+📖 **Companion:** [Module 3](https://companion.traversaal.ai/m2/): 3.1 [Full-stack AI architecture](https://companion.traversaal.ai/m2/full-stack-architecture/), 3.2 [ReAct: the loop inside every agent](https://companion.traversaal.ai/m2/react/), 3.3 [Google ADK 2.0](https://companion.traversaal.ai/m2/adk/), 3.4 [Hub and spoke](https://companion.traversaal.ai/m2/hub-and-spoke/)
 
 **Material in this repo:**
 - [`modules/Module_3_Skills_Subagents_Product_Architecture/`](modules/Module_3_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
@@ -264,7 +265,7 @@ First the GPU session: whether a model fits, how fast it answers, how many peopl
 
 **Key topics:** naive vs. agentic RAG · query routing & multi-hop retrieval · hybrid retrieval & RRF fusion · cross-encoder re-ranking · semantic caching · Knowledge Graphs · video RAG · golden datasets and the eval pyramid · guardrails (Llama Guard)
 
-📖 **Companion:** [Module 4](https://companion.traversaal.ai/m3/): 4.1 [The GPU session](https://companion.traversaal.ai/m3/gpu-session/), 4.2 [Multimodal agentic RAG](https://companion.traversaal.ai/m3/rag/)
+📖 **Companion:** [Module 4](https://companion.traversaal.ai/m3/): 4.1 [The GPU session](https://companion.traversaal.ai/m3/gpu-session/), 4.2 [Agentic RAG](https://companion.traversaal.ai/m3/rag/), 4.3 [Video RAG](https://companion.traversaal.ai/m3/video-rag/)
 
 📝 **Assignment:** [Assignment 3, Part A](FDE-03-assignments/Assignment_3_Agentic_RAG/): one ADK agent over your documents, your videos and the web.
 
@@ -304,7 +305,7 @@ Coordinate agents, tools, and outside systems so multi-step workflows stay relia
 
 **Key topics:** one agent vs. many · topologies (orchestrator-worker, hierarchical, swarm, handoff) · **MCP** (tools), **A2A** (agent-to-agent), **ADK** (Google's framework) · shared state, memory & message passing · tracing and debugging multi-agent runs
 
-📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/)
+📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/): the A2A video, the class slides and the lab
 
 **Material in this repo:**
 - **Start here: [`FDE-03-labs/Module_5/README.md`](FDE-03-labs/Module_5/README.md)**: update your clone, set up once, then the exercise below (the orchestrator is optional).
@@ -336,20 +337,20 @@ Take agentic systems to production: deploy them, scale them, and keep them obser
 
 **Key topics:** deployment · scaling · production · observability under real traffic
 
-📖 **Companion:** [Module 6](https://companion.traversaal.ai/m5/): 6.1 [Voice AI](https://companion.traversaal.ai/m5/voice-agents/) (the [voice workshop](#specialization-workshop-voice-ai-agents)), 6.2 [Deployment](https://companion.traversaal.ai/m5/deployment/), 6.3 Why demos break in production
+📖 **Companion:** [Module 6](https://companion.traversaal.ai/m5/): 6.1 [Voice AI](https://companion.traversaal.ai/m5/voice-agents/) (a 4-hour live session, [below](#61-voice-ai)), 6.2 [Deployment](https://companion.traversaal.ai/m5/deployment/), 6.3 [Why demos break in production](https://companion.traversaal.ai/m5/demo-to-production/)
 
 **Material in this repo:**
 - [`modules/Module_6_Voice_Agents_Conversational_Systems/`](modules/Module_6_Voice_Agents_Conversational_Systems/README.md) and the class lab [`FDE-03-labs/Module_6_Voice_AI/`](FDE-03-labs/Module_6_Voice_AI/README.md): topic 6.1, Voice AI
 - [AI Infra on Kubernetes](fde-past-assignments/Bonus_AI_Infra_K8s/README.md): self-hosted model serving (vLLM on GKE) with manifests, a demo, and evals
-- [FDE Companion](https://companion.traversaal.ai), topic 6.3 *Why demos break in production*, with its client brief in [`fde-companion-kit/labs/m5-client-brief/`](fde-companion-kit/labs/m5-client-brief/)
+- Companion topic 6.3 [Why demos break in production](https://companion.traversaal.ai/m5/demo-to-production/), with its client brief in [`fde-companion-kit/labs/m5-client-brief/`](fde-companion-kit/labs/m5-client-brief/)
 
 **🚀 Final project starts.** A problem of your choosing: your own problem statement, built and deployed, then demoed live on [Demo Day](#demo-day-showcase-your-final-project).
 
 ---
 
-### Specialization workshop: Voice AI Agents
+### 6.1 Voice AI
 
-A dedicated 3–4 hour live workshop where you build an open-source voice agent end to end, and survive real conversation. It is topic 6.1 of [Module 6](#module-6-deployment--scaling).
+A dedicated 3–4 hour live session in [Module 6](#module-6-deployment--scaling) where you build an open-source voice agent end to end, and survive real conversation.
 
 **Key topics:** the voice stack (STT → LLM → TTS) · turn-taking & end-of-turn detection · latency budgeting, streaming & barge-in · tool calling inside a voice loop · cascade vs. speech-to-speech architectures · benchmarking voice agents on cost, latency, and capability
 
@@ -357,7 +358,7 @@ A dedicated 3–4 hour live workshop where you build an open-source voice agent 
 
 **Material in this repo:** [`modules/Module_6_Voice_Agents_Conversational_Systems/`](modules/Module_6_Voice_Agents_Conversational_Systems/README.md) · class lab: [`FDE-03-labs/Module_6_Voice_AI/`](FDE-03-labs/Module_6_Voice_AI/README.md)
 
-**🎙️ Workshop project: a voice agent.** Open-source: streaming STT → LLM → TTS with a knowledge router, evals, and telemetry, holding a real-time conversation.
+**🎙️ 6.1 project: a voice agent.** Open-source: streaming STT → LLM → TTS with a knowledge router, evals, and telemetry, holding a real-time conversation.
 [Voice Agent spec →](fde-past-assignments/Assignment_2_voice_agent/)
 
 ---
@@ -372,7 +373,7 @@ A dedicated 3–4 hour live workshop where you build an open-source voice agent 
 
 ## What You'll Build
 
-This course goes beyond theory. Across six weeks, the workshop, and Demo Day you'll ship real, portfolio-ready artifacts:
+This course goes beyond theory. Across six weeks and Demo Day you'll ship real, portfolio-ready artifacts:
 
 | 🛠️ Artifact | What it proves |
 |------------|----------------|
@@ -480,7 +481,7 @@ That last box is the whole system.
 
 **Instructor:** [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/): CEO & Founder, [Traversaal.ai](https://traversaal.ai) · Ex-Google & Walmart Labs · Adjunct Professor, UCLA & UMN
 
-A hands-on, build-every-week bootcamp for engineers who already write Python and have touched LLM APIs. Six modules and a Voice AI Agents workshop across seven live sessions, closing with Demo Day, with the [FDE Companion](https://companion.traversaal.ai) alongside; you leave with four shipped projects, a specialization, and the **judgment** that separates engineers who ship agents from engineers who follow tutorials.
+A hands-on, build-every-week bootcamp for engineers who already write Python and have touched LLM APIs. Six modules, with 6.1 Voice AI as its own session, across seven live sessions, closing with Demo Day, with the [FDE Companion](https://companion.traversaal.ai) alongside; you leave with four shipped projects, a voice agent, and the **judgment** that separates engineers who ship agents from engineers who follow tutorials.
 
 ---
 
