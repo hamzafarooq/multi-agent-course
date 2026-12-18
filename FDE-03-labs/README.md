@@ -28,3 +28,11 @@ Class practice for Module 5, Multi-agent Systems with MCP, A2A and Orchestration
 |---|---|
 | [Customer support with ADK 2.0, MCP and A2A](Module_5/customer_support_adk/) | Run a customer support orchestrator built from several agents: an MCP server over the shop's database, two security agents served over A2A, and an ADK 2.0 `Workflow` wiring them together, with memory. Find the bug where one customer can read another's order, fix it in code, and score the orchestrator on attacks blocked and real customers served |
 | [Your database through MCP, with a second agent](Module_5/sql_agent_demo/) | The shape of Assignment 3 Part B: an assistant hands data questions to a SQL agent, which reaches SQLite only through the starter's read-only MCP server. A notebook shows every step; `adk web` shows the same run as a trace in the browser |
+
+## [Module 6](Module_6_Voice_AI/): Voice AI
+
+**Start with the [Module 6 README](Module_6_Voice_AI/README.md).** Class practice for the voice session. Nothing to hand in and nothing graded.
+
+| Lab | What you do |
+|---|---|
+| [Talk to the SQL agent](Module_6_Voice_AI/sql_agent_voice_demo/) | Module 5's SQL agent on a voice call, in a cascaded pipeline or with one live speech model. Talk to it, cut in, watch each step in a trace, and compare v1 with v2, which hands the SQL agent the table map and answers about three seconds sooner. Needs an OpenAI key and a Google key from AI Studio |
