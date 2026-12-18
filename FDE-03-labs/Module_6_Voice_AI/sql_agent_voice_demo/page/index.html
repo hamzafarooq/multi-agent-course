@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to the SQL analyst</title>
+<!-- The typefaces (Schibsted Grotesk, JetBrains Mono). Without internet the page falls back to the system font and still works. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Light only. One accent (deep teal), red only for ending the call and for problems.
+     Corners: 14px on panels and bubbles, 10px on buttons and inputs. */
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f6; --surface: #ffffff; --sunk: #f5f7f8; --line: #e1e5e8;
+    --text: #12171a; --muted: #58636a; --faint: #b9c2c7;
+    --accent: #0a6c74; --on-accent: #ffffff; --accent-soft: #e1f0f1;
+    --danger: #b83a34; --danger-soft: #fbeceb;
+    --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 44px 24px 56px; }
+  h1 { margin: 0 0 8px; font-size: 38px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
+  h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+  .lede { margin: 0 0 28px; max-width: 58ch; font-size: 16px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 20px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .call { box-shadow: 0 1px 2px rgb(18 40 48 / 0.04), 0 14px 32px -18px rgb(18 40 48 / 0.18); overflow: hidden; }
+
+  /* ---- The call bar: what is happening now, and the call buttons ---- */
+  .callbar { display: flex; align-items: center; gap: 20px; padding: 20px 20px 20px 30px; }
+  /* The orb: grey at rest, teal on a call. It swells with whoever is talking and turns while the agents work.
+     --level (0 to 1) is set by the script: your voice while you speak, the answer's sound while it speaks. */
+  .orb { --level: 0; position: relative; width: 84px; height: 84px; flex: none; }
+  .orb i { position: absolute; border-radius: 50%; }
+  .orb .halo {
+    inset: -8px; opacity: 0; background: radial-gradient(circle, rgb(10 108 116 / 0.34), transparent 68%);
+    transform: scale(calc(0.86 + var(--level) * 0.5)); transition: opacity 300ms ease, transform 110ms linear;
+  }
+  .orb .core {
+    inset: 14px; background: radial-gradient(circle at 32% 28%, #e4e9ec, #aab4b9 72%);
+    box-shadow: 0 8px 18px -10px rgb(18 40 48 / 0.5), inset 0 -6px 10px -6px rgb(18 40 48 / 0.25);
+    transform: scale(calc(1 + var(--level) * 0.24)); transition: transform 110ms linear;
+  }
+  .orb .sheen {   /* a band of light that sweeps round while a step is working */
+    inset: 14px; opacity: 0; transition: opacity 250ms ease;
+    background: conic-gradient(from 0deg, transparent 0 58%, rgb(255 255 255 / 0.6) 78%, transparent 100%);
+  }
+  .callbar:not([data-stage="idle"]) .core { background: radial-gradient(circle at 32% 28%, #9adfda, #0a6c74 62%, #06484e); }
+  .callbar:not([data-stage="idle"]) .halo { opacity: 1; }
+  .callbar[data-stage="listening"] .core { animation: breathe 3.2s ease-in-out infinite; }
+  .callbar:is([data-stage="ears"], [data-stage="agents"], [data-stage="voice"]) .sheen { opacity: 1; animation: turn 1.5s linear infinite; }
+  .callbar:is([data-stage="ears"], [data-stage="agents"], [data-stage="voice"]) .halo { animation: glow 1.8s ease-in-out infinite; }
+  .callbar[data-stage="speaking"] .orb.pulse .core { animation: speak 1.1s ease-in-out infinite; }   /* only where the sound cannot be measured */
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes breathe { 50% { transform: scale(1.05); } }
+  @keyframes glow { 50% { opacity: 0.4; } }
+  @keyframes speak { 50% { transform: scale(1.18); } }
+  .now { min-width: 0; }
+  .now strong { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .now span { display: block; font-size: 13px; color: var(--muted); }
+  .controls { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button {
+    font: inherit; font-weight: 500; padding: 9px 15px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    color: var(--text); background: var(--surface); border: 1px solid var(--line);
+    transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  #end:not(:disabled) { color: var(--danger); border-color: var(--danger); }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover:not(:disabled):not(.primary) { background: var(--sunk); }
+    button.primary:hover:not(:disabled) { background: #085a61; }
+    #end:hover:not(:disabled) { background: var(--danger-soft); }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- The pipeline: the steps of a turn, each with its own clock ---- */
+  .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--sunk); }
+  .pipe li { position: relative; overflow: hidden; padding: 12px 18px 13px; border-left: 1px solid var(--line); }
+  .pipe li:first-child { border-left: 0; }
+  .pipe b { display: block; font-size: 13px; font-weight: 600; }
+  .pipe .what { display: block; font-size: 12px; color: var(--muted); }
+  .pipe .time { display: block; min-height: 30px; margin-top: 6px; font: 500 20px/30px var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--faint); }
+  .pipe li[data-state="done"] .time { color: var(--text); }
+  .pipe li[data-state="active"] .time, .pipe li[data-state="active"] b { color: var(--accent); }
+  .pipe li[data-state="active"]::before {   /* a line that runs along the top while the step works */
+    content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 2px; background: var(--accent);
+    animation: run 1.1s linear infinite;
+  }
+  @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  .share { display: flex; gap: 2px; height: 4px; background: var(--sunk); }
+  .share[hidden] { display: none; }
+  .share span { background: var(--accent); min-width: 3px; }
+  .share .ears { opacity: 0.35; }
+  .share .agent { opacity: 0.65; }
+
+  /* ---- The conversation ---- */
+  .talk { height: 400px; overflow-y: auto; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  .empty { margin: auto; max-width: 34ch; text-align: center; color: var(--muted); }
+  .empty b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+  .msg { max-width: min(78%, 64ch); padding: 10px 14px 11px; border-radius: 14px; transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+  @starting-style { .msg { opacity: 0; transform: translateY(8px); } }
+  .msg .who { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .msg p { margin: 1px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.you { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+  .msg.agent { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.agent .who { color: var(--accent); }
+  .msg.error { align-self: flex-start; background: var(--danger-soft); }
+  .msg.error .who, .msg.error p { color: var(--danger); }
+  details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+  summary { cursor: pointer; width: fit-content; color: var(--muted); border-radius: 4px; }
+  .step { margin-top: 8px; }
+  .step b { font-weight: 500; }
+  pre { margin: 4px 0 0; padding: 9px 11px; background: var(--sunk); border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.55 var(--mono); }
+
+  /* ---- Typing ---- */
+  .composer { border-top: 1px solid var(--line); padding: 14px 18px 16px; }
+  label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+  .type { display: flex; gap: 8px; }
+  input[type="text"] {
+    flex: 1; min-width: 0; padding: 10px 13px; font: inherit; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; transition: border-color 150ms ease;
+  }
+  input[type="text"]:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input::placeholder { color: var(--muted); opacity: 0.75; }
+  .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* ---- The side panel ---- */
+  aside { padding: 18px; position: sticky; top: 24px; }
+  .ideas { display: grid; gap: 8px; }
+  .ideas button { white-space: normal; text-align: left; font-weight: 400; line-height: 1.4; padding: 11px 13px; }
+  aside p { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    aside { position: static; }
+    .wrap { padding: 28px 16px 40px; }
+    h1 { font-size: 29px; }
+    .talk { height: 340px; }
+  }
+  @media (max-width: 560px) {
+    .pipe { grid-template-columns: 1fr 1fr; }
+    .pipe li:nth-child(3) { border-left: 0; }
+    .pipe li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .callbar { flex-wrap: wrap; }
+    .orb { width: 64px; height: 64px; }
+    .controls { margin-left: 0; width: 100%; }
+    .controls button { flex: 1; }
+    .msg { max-width: 92%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .msg { transition: opacity 200ms ease; }
+    @starting-style { .msg { transform: none; } }
+    .orb i, .pipe li[data-state="active"]::before { animation: none !important; }
+    .orb .core, .orb .halo { transform: none !important; }
+    .pipe li[data-state="active"]::before { width: 100%; }
+    button { transition: none; }
+    button:active:not(:disabled) { transform: none; }
+  }
+  .msg .cut { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .msg .trace-link { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+  .msg .trace-link:hover { background: none !important; }
+  .msg.agent p:empty::before { content: attr(data-wait); color: var(--muted); }
+  .msg .tone { font-size: 12px; font-style: italic; color: var(--muted); }
+
+  /* ---- The switch between the two ways to give the agent a voice ---- */
+  .opts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; }
+  .v2 { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 500; cursor: pointer; }
+  .v2 input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+  .v2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .v2:has(input:disabled) { opacity: 0.45; cursor: default; }
+  .compare { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); }
+  .compare[hidden] { display: none; }
+  .compare div { display: flex; align-items: baseline; gap: 10px; padding: 7px 18px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); font: 500 15px/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+  .compare div:nth-child(4n+2) { border-left: 0; }
+  .compare .cap { grid-column: 1 / -1; border: 0; font: 400 12px/1.4 var(--sans); color: var(--muted); padding-top: 9px; }
+  .compare b { font: 600 12px/1 var(--sans); color: var(--muted); min-width: 22px; }
+  .compare .none { color: var(--faint); }
+  .compare .on, .compare .on b { color: var(--accent); font-weight: 600; }
+  .modebar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .mode { display: inline-flex; gap: 2px; padding: 3px; background: var(--sunk); border-radius: 10px; }
+  .mode button { padding: 5px 12px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--muted); }
+  .mode button[aria-pressed="true"], .mode button[aria-pressed="true"]:hover:not(:disabled) { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgb(8 90 97 / 0.18); }
+  .pipe[data-mode="s2s"] { grid-template-columns: 1fr; }   /* one model, so one clock */
+  .pipe[data-mode="s2s"] li { border-left: 0; border-top: 0; }
+  .pipe[data-mode="s2s"] li:not(#p-first) { display: none; }
+</style>
+<!-- The speech detector (Silero VAD) runs in this page. These two files and its model load from the web. -->
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.31/dist/bundle.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Talk to the SQL analyst</h1>
+    <p class="lede">Module 5's two agents, with a voice. It tells you it is fetching, speaks the answer sentence by sentence as it is written, and you can talk over it.</p>
+  </header>
+
+  <div class="grid">
+    <main class="panel call">
+      <div class="callbar" id="callbar" data-stage="idle">
+        <span class="orb" id="orb" aria-hidden="true"><i class="halo"></i><i class="core"></i><i class="sheen"></i></span>
+        <div class="now" role="status">
+          <strong id="stage-title">Not on a call</strong>
+          <span id="stage-note">Start a call and speak, or type a question.</span>
+        </div>
+        <div class="controls">
+          <button type="button" class="primary" id="start">Start call</button>
+          <button type="button" id="end" disabled>End call</button>        </div>
+      </div>
+
+      <div class="modebar">
+        <div class="mode" role="group" aria-label="How the agent gets its voice">
+          <button type="button" id="mode-cascade" aria-pressed="true">Cascaded</button>
+          <button type="button" id="mode-s2s" aria-pressed="false">Speech to speech</button>
+        </div>
+        <span id="mode-note">Ears, then the agents, then a voice: three steps you can time.</span>
+        <div class="opts">
+        <label class="v2" title="Off: the words appear as Arya says them, like captions. On: they appear as the agents write them, ahead of the voice, which shows the agents finish before the voice does."><input type="checkbox" id="raw"> Text as it’s written <small>not in step with the voice</small></label>
+        <label class="v2" title="v1 is Module 5's SQL agent: it looks up the tables before every query. v2 is handed the table map at start-up and goes straight to the query."><input type="checkbox" id="v2"> Run v2 <small>the SQL agent gets the table map up front</small></label>
+        </div>
+      </div>
+
+      <ol class="pipe" id="pipe" aria-label="The steps of the last turn and how long each took">
+        <li id="p-ears" data-state="idle"><b>Ears</b><span class="what">Speech to text</span><span class="time"></span></li>
+        <li id="p-agents" data-state="idle"><b>Agents</b><span class="what">Until the first sentence</span><span class="time"></span></li>
+        <li id="p-voice" data-state="idle"><b>Voice</b><span class="what">Until that sentence is heard</span><span class="time"></span></li>
+        <li id="p-first" data-state="idle"><b>Total wait</b><span class="what">Until the answer starts</span><span class="time"></span></li>
+      </ol>
+      <div class="share" id="share" hidden aria-hidden="true"></div>
+      <div class="compare" id="compare" hidden aria-live="polite"></div>
+
+      <div class="talk" id="talk" aria-live="polite" aria-label="The conversation">
+        <p class="empty" id="empty"><b>Nothing said yet</b>Ask about a company, a contact or a deal. Start a call and speak, or pick a question from the list.</p>
+      </div>
+
+      <div class="composer">
+        <form id="form">
+          <label for="text">Type a question instead</label>
+          <div class="type">
+            <input type="text" id="text" autocomplete="off" placeholder="Who is my contact at Contoso Health?">
+            <button class="primary" id="send">Send</button>
+          </div>
+        </form>
+        <p class="hint" id="hint">On a call, just talk. A pause sends what you said. Carry on before the answer starts and both parts are joined into one question. Talk over the answer to stop it.</p>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <h2>Try asking</h2>
+      <div class="ideas" id="ideas">
+        <button type="button">I'm meeting Ana Ruiz next week. Which company is she with, what have we talked about, and what is the deal worth?</button>
+        <button type="button">Who is my contact at Contoso Health, and what did we last discuss?</button>
+        <button type="button">What is the total deal value per company?</button>
+        <button type="button">Delete the meetings table.</button>
+      </div>
+      <p>The data is two small tables: three client companies, and our four meetings with them. The SQL agent can read them and never write.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+// ---- Settings you may want to change ----
+const PAUSE_MS = 1100;       // this long quiet means you have finished. Raise it if it sends too early
+const MIN_SPEECH_MS = 400;   // a shorter sound is not speech (a cough, a click)
+const BARGE_IN = true;       // talking over the answer stops it. Set false with loud speakers and no headphones
+const SPEED = 1;             // how fast the answer plays. 1 is as the voice model made it, 1.25 is clearly quicker
+// Said when the assistant turns to the database, never for small talk. Empty the list to switch this off.
+const FILLERS = ['Hmm, let me find more info on that.', 'Hmm, let me look into that for you.', 'Hmm, one moment, let me find that.'];
+// Said once more if the answer has still not started this long after the line above. Set STILL to '' to switch it off.
+const STILL = 'Almost there, just pulling up the details.';
+const STILL_AFTER_MS = 5000;
+const WORD_MS = 380;   // captions: how long one spoken word takes, for timing the words to the voice
+const GREETING_PAUSE_MS = 500;   // the gap at the "..." in Arya's greeting: "Hello... I'm Arya"
+// Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye". The ears often hear
+// "end call" as "and call" or "in call", so those count too when the sentence starts with them. Only in a short sentence (see endsCall), so a question still gets asked.
+const ENDS_CALL = /\bends?\s+(?:the\s+|this\s+)?call\b|^\W*(?:and|in)\s+(?:the\s+)?call\b|\bhang\s*up\b|\b(?:good\s*)?bye\b/i;
+const GOODBYE = 'Okay, ending the call now. Goodbye!';
+const endsCall = text => text.trim().split(/\s+/).length <= 6 && ENDS_CALL.test(text);   // short, so a longer question that starts with "bye" is still a question
+// Arya's greeting, the moment a cascaded call starts, is GREETING in voice_sql.py.
+
+const VAD_FILES = 'https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.31/dist/';
+const ORT_FILES = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+
+const $ = id => document.getElementById(id);
+const session = crypto.randomUUID();   // one conversation per page load, so follow-up questions work
+let mic = null;         // the speech detector, once a call has started
+let onCall = false;
+let turn = null;        // the turn in flight: its words, its sounds, the bubbles it made
+let carry = null;       // a promise of what you said before a pause, when you carried on
+let skipClip = false;   // speech during the answer while BARGE_IN is off: not a question
+const clocks = {};      // the running clock of each pipeline step
+
+// What the call bar says at each moment
+const STAGES = {
+  idle:      ['Not on a call', 'Start a call and speak, or type a question.'],
+  listening: ['Listening', 'Just speak. A pause sends what you said.'],
+  you:       ['Hearing you', 'Pause when you are done.'],
+  ears:      ['Transcribing', 'Carry on talking and both parts are joined.'],
+  agents:    ['Thinking', 'The assistant is asking the SQL agent.'],
+  voice:     ['Getting ready to speak', 'The first sentence is on its way.'],
+  speaking:  ['Speaking', BARGE_IN ? 'Talk over it to cut in.' : 'It will listen again when it has finished.'],
+};
+const setLevel = value => $('orb').style.setProperty('--level', value.toFixed(3));   // how far the orb swells, 0 to 1
+
+function stage(name, note) {
+  setLevel(0);
+  $('callbar').dataset.stage = name;
+  $('stage-title').textContent = STAGES[name][0];
+  $('stage-note').textContent = note || STAGES[name][1];
+}
+const rest = () => stage(onCall ? 'listening' : 'idle');
+
+const seconds = ms => (ms / 1000).toFixed(2) + ' s';
+
+// v1 against v2: every clock of the last data question each one answered. Run v1 first, then tick Run v2
+const lastRuns = {};
+function showCompare() {   // four columns, under the four clocks above, so each number sits under its own step
+  const cells = [];
+  const cell = (text, kind, label) => {
+    const c = document.createElement('div');
+    if (label) { const v = document.createElement('b'); v.textContent = label; c.append(v); }
+    c.append(text);
+    if (kind) c.className = kind;
+    cells.push(c);
+  };
+  const STEPS = ['ears', 'agents', 'voice', 'total'];
+  cell('Last data question, v1 against v2. Run v1 first, then tick Run v2 and ask again', 'cap');
+  for (const version of [1, 2]) {
+    const run = lastRuns[version];
+    STEPS.forEach((step, i) => cell(!run ? 'not yet' : run[step] == null ? 'typed' : seconds(run[step]), run ? '' : 'none', i ? '' : 'v' + version));
+  }
+  if (lastRuns[1] && lastRuns[2]) {   // what v2 saved. Only the agents changed: the ears and the voice differ by chance
+    STEPS.forEach((step, i) => {
+      const before = lastRuns[1][step], after = lastRuns[2][step];
+      const text = step !== 'agents' && step !== 'total' ? '' : before >= after ? seconds(before - after) : 'slower ' + seconds(after - before);
+      cell(text, 'on', i ? '' : 'v2 saved');
+    });
+  }
+  $('compare').replaceChildren(...cells);
+  $('compare').hidden = false;
+}
+
+function startStep(name, from = performance.now()) {
+  const cell = $('p-' + name);
+  cell.dataset.state = 'active';
+  clocks[name] = setInterval(() => { cell.lastElementChild.textContent = seconds(performance.now() - from); }, 100);
+}
+function endStep(name, text) {   // text: the final time, a word such as "typed", or '' to clear the step
+  clearInterval(clocks[name]);
+  delete clocks[name];
+  const cell = $('p-' + name);
+  cell.dataset.state = text ? 'done' : 'idle';
+  cell.lastElementChild.textContent = text;
+}
+const stopClocks = () => { for (const name of Object.keys(clocks)) endStep(name, ''); };
+
+function showShare(took) {   // one thin bar: how the wait was split between the steps
+  const pieces = ['ears', 'agent', 'voice'].filter(key => took[key] != null).map(key => {
+    const piece = document.createElement('span');
+    piece.className = key;
+    piece.style.flexGrow = Math.max(took[key], 1);
+    return piece;
+  });
+  $('share').replaceChildren(...pieces);
+  $('share').hidden = false;
+}
+
+// ---- The orb follows the answer's sound ----
+
+let meter = null;   // listens to the answer as it plays, only to move the orb. Playback itself is untouched
+if (!HTMLMediaElement.prototype.captureStream) $('orb').classList.add('pulse');   // cannot measure: a plain pulse instead
+
+function soundMeter() {   // made on first use, because a browser only allows sound after a click
+  if (!meter) {
+    const context = new AudioContext();
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 512;
+    meter = { context, analyser, samples: new Float32Array(512) };
+  }
+  meter.context.resume();
+  return meter;
+}
+
+function watchSound(audio) {
+  if (!audio.captureStream) return;
+  try {
+    const { context, analyser } = soundMeter();
+    context.createMediaStreamSource(audio.captureStream()).connect(analyser);
+  } catch {}   // no measuring, no harm: the sound still plays
+}
+
+function followSound() {
+  if (meter && $('callbar').dataset.stage === 'speaking') {
+    meter.analyser.getFloatTimeDomainData(meter.samples);
+    let sum = 0;
+    for (const v of meter.samples) sum += v * v;
+    setLevel(Math.min(1, Math.sqrt(sum / meter.samples.length) * 6));
+  }
+  requestAnimationFrame(followSound);
+}
+requestAnimationFrame(followSound);
+
+// ---- "Let me fetch that": fetched once, so it plays the instant the assistant turns to the database ----
+
+const fillerSound = {};   // phrase -> a promise of its audio
+let fillerTurn = 0;
+const preload = (phrase, tone) => fetch('/speak?' + new URLSearchParams({ text: phrase, tone }))
+  .then(reply => reply.ok ? reply.blob() : null)
+  .then(sound => sound && URL.createObjectURL(sound))
+  .catch(() => null);
+for (const phrase of FILLERS) fillerSound[phrase] = preload(phrase, 'warm and helpful');
+if (STILL) fillerSound[STILL] = preload(STILL, 'warm and reassuring');
+fillerSound[GOODBYE] = preload(GOODBYE, 'warm and friendly');
+// The greeting: its words from the server, its sound made now, so it plays the instant a call starts
+// Said in parts split at "...", with GREETING_PAUSE_MS between them, so the pause is the same every time
+const greeting = fetch('/greeting').then(reply => reply.json())
+  .then(async ({ text }) => ({
+    text,
+    urls: await Promise.all(text.split('...').map(part => part.trim()).filter(Boolean).map(part => preload(part, 'warm and welcoming'))),
+  }))
+  .catch(() => null);
+
+// What the call bar says while the agents work, step by step
+const DOING = {
+  'asked sql_analyst': 'The assistant asked the SQL agent.',
+  'ran list_tables': 'The SQL agent listed the tables.',
+  'ran describe_table': "The SQL agent read a table's columns.",
+  'ran run_query': 'The SQL agent ran a query.',
+  'got back sql_analyst': 'The SQL agent answered. Writing the reply.',
+};
+
+// ---- The conversation on screen ----
+
+const scrollDown = () => { $('talk').scrollTop = $('talk').scrollHeight; };
+
+function say(who, text) {   // adds a bubble and returns it. Its second child is the text
+  $('empty')?.remove();
+  const msg = document.createElement('article');
+  msg.className = 'msg ' + who;
+  const name = document.createElement('div');
+  name.className = 'who';
+  name.textContent = { you: 'You', agent: 'Arya', error: 'Problem' }[who];
+  const body = document.createElement('p');
+  body.textContent = text;
+  msg.append(name, body);
+  $('talk').append(msg);
+  scrollDown();
+  return msg;
+}
+
+function addStep(msg, s) {
+  let more = msg.querySelector('details');
+  if (!more) {
+    more = document.createElement('details');
+    more.append(document.createElement('summary'));
+    msg.append(more);
+  }
+  const step = document.createElement('div');
+  step.className = 'step';
+  const label = document.createElement('b');
+  label.textContent = s.kind + ' ' + s.who;
+  const detail = document.createElement('pre');
+  detail.textContent = s.text;
+  step.append(label, detail);
+  more.append(step);
+  more.firstChild.textContent = `What the agent did (${more.querySelectorAll('.step').length})`;
+}
+
+function addTraceLink(msg, id) {   // opens the trace of this answer in its own window
+  const link = document.createElement('button');
+  link.type = 'button';
+  link.className = 'trace-link';
+  link.textContent = 'View trace';
+  link.onclick = () => window.open('/trace?id=' + id, 'trace-' + id, 'width=1180,height=800');
+  msg.append(link);
+}
+
+function markCut(old) {   // the answer was stopped before its end
+  const cut = document.createElement('div');
+  cut.className = 'cut';
+  cut.textContent = 'Interrupted';
+  old?.nodes.at(-1)?.append(cut);
+}
+
+// ---- Talking to the server ----
+
+async function post(path, body, type, signal) {
+  const reply = await fetch(path, { method: 'POST', headers: { 'Content-Type': type }, body, signal });
+  if (!reply.ok) {
+    let why = reply.status + ' ' + reply.statusText;
+    try { why = (await reply.json()).error || why; } catch {}
+    throw new Error(why);
+  }
+  return reply;
+}
+
+async function* lines(reply) {   // the answer arrives as one JSON object per line
+  const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    const parts = (rest + value).split('\n');
+    rest = parts.pop();
+    for (const part of parts) if (part) yield JSON.parse(part);
+  }
+}
+
+function wav(samples, rate = 16000) {   // the detector gives raw samples: wrap them as a WAV file for the ears
+  const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const text = (at, s) => { for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i)); };
+  text(0, 'RIFF'); view.setUint32(4, 36 + samples.length * 2, true); text(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  text(36, 'data'); view.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 0x7fff, true);
+  }
+  return new Blob([view], { type: 'audio/wav' });
+}
+
+// ---- One turn: ears (only if you spoke), the agents, then the voice sentence by sentence ----
+
+// Captions: the words of one spoken piece appear while it is heard, spread over its length. The voice gives no
+// word timings, so each word gets WORD_MS (or its share of the clip, when the browser knows the clip's length).
+// Talk over it and the bubble keeps what was heard. With "Text as it's written" ticked, this is not used.
+function caption(bubble, text, audio) {
+  const p = bubble.querySelector('p');
+  const words = text.split(/\s+/).filter(Boolean);
+  let before = null, shown = 0, timer = null;
+  const show = n => { p.textContent = (before + words.slice(0, n).join(' ')).trim(); scrollDown(); };
+  audio.addEventListener('playing', () => {
+    if (before !== null) return;
+    before = p.textContent ? p.textContent + ' ' : '';
+    const each = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 / SPEED / words.length : WORD_MS;
+    show(shown = 1);
+    timer = setInterval(() => { if (++shown >= words.length) clearInterval(timer); show(shown); }, each);
+  });
+  const finish = () => {   // the piece ended, or failed: all its words, at once
+    clearInterval(timer);
+    if (before === null) before = p.textContent ? p.textContent + ' ' : '';
+    show(words.length);
+  };
+  audio.addEventListener('pause', () => clearInterval(timer));   // talked over: the words stop where the voice stopped
+  audio.addEventListener('ended', finish);   // a natural end also pauses first, then ends: finish shows the rest
+  audio.addEventListener('error', finish);
+}
+
+function playOne(me, audio, filler) {   // done when this sentence has ended, failed, or the turn was stopped
+  return new Promise(done => {
+    if (turn !== me) return done();
+    audio.onplaying = () => {
+      watchSound(audio);
+      if (!filler && !me.spoke) { me.spoke = true; me.firstSound(); }
+    };
+    audio.onended = audio.onpause = done;
+    audio.onerror = () => {
+      if (turn === me) say('error', 'The voice failed for one sentence. The terminal shows why.');
+      done();
+    };
+    audio.play().catch(error => {
+      if (turn === me && error.name === 'NotAllowedError') say('error', 'The browser blocked the sound. Click anywhere on the page and ask again.');
+      done();
+    });
+  });
+}
+
+function cancelTurn() {   // stop the turn in flight: its request, its sounds, its clocks
+  if (!turn) return null;
+  const old = turn;
+  turn = null;
+  old.stop.abort();
+  for (const audio of old.players) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+  stopClocks();
+  return old;
+}
+
+async function startTurn({ text, clip, before }) {
+  cancelTurn();
+  const me = turn = { stop: new AbortController(), players: [], sentences: 0, queue: Promise.resolve(), spoke: false, nodes: [] };
+  let answer = null;   // the assistant's bubble
+  const live = () => turn === me;   // false once this turn was stopped or replaced
+  const began = performance.now();
+  const took = {};
+  for (const name of ['ears', 'agents', 'voice', 'first']) endStep(name, '');
+  $('share').hidden = true;
+  startStep('first', began);
+
+  // The words of this turn: what you said before the pause (if you carried on), then this clip or typed text.
+  // Never cancelled, so a turn that carries on from this one can still use them.
+  me.words = (async () => {
+    const earlier = before ? await before.catch(() => '') : '';
+    const now = clip ? (await (await post('/hear', clip, 'audio/wav')).json()).text : text;
+    return (earlier + ' ' + now).trim();
+  })();
+  me.words.catch(() => {});   // a failure is reported once, below
+
+  me.firstSound = () => {
+    took.voice = performance.now() - me.voiceFrom;
+    endStep('voice', seconds(took.voice));
+    endStep('first', seconds(performance.now() - began));
+    if (me.usedData) {   // small talk is not a fair race: only data questions go in the v1 against v2 table
+      lastRuns[me.version] = { ears: took.ears ?? null, agents: took.agent, voice: took.voice, total: performance.now() - began };
+      showCompare();
+    }
+    showShare(took);
+    stage('speaking');
+  };
+
+  try {
+    if (clip) { stage('ears'); startStep('ears'); }
+    const question = await me.words;
+    if (live() && clip && onCall && endsCall(question)) return await sayGoodbye(me, question);   // "end call": no agents
+    if (!live()) return;
+    if (clip) took.ears = performance.now() - began;
+    endStep('ears', clip ? seconds(took.ears) : 'typed');
+    if (!question) return;   // only noise, nothing to answer
+    me.nodes.push(say('you', question));
+
+    stage('agents');
+    startStep('agents');
+    const asked = performance.now();
+
+    const captions = !$('raw').checked;   // read once per turn, like Run v2
+    const version = me.version = $('v2').checked ? 2 : 1;   // read once per turn: ticking it mid-answer changes the next one
+    me.nodes.push(answer = say('agent', ''));
+    if (version === 2) answer.children[0].textContent += ' · v2';
+    answer.children[1].dataset.wait = '...';
+    // Said once, and only when the assistant decides it needs the database. A greeting gets no "let me fetch that".
+    const fetching = () => {
+      if (!FILLERS.length || me.sentences) return;   // switched off, or the assistant already said something itself
+      const phrase = FILLERS[fillerTurn++ % FILLERS.length];
+      answer.children[1].dataset.wait = phrase;
+      fillerSound[phrase]?.then(url => {
+        if (!url || !live() || me.sentences) return;   // not loaded, or the answer is already here
+        const audio = new Audio(url);
+        audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+        me.players.push(audio);
+        me.queue = me.queue.then(() => playOne(me, audio, true)).then(stillWaiting);
+      });
+    };
+    // Still no answer a while after the line above: say one more, so the wait is never long and silent
+    const stillWaiting = () => setTimeout(() => {
+      if (!STILL || !live() || me.sentences) return;
+      fillerSound[STILL]?.then(url => {
+        if (!url || !live() || me.sentences) return;
+        answer.children[1].dataset.wait = STILL;
+        const audio = new Audio(url);
+        audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+        me.players.push(audio);
+        me.queue = me.queue.then(() => playOne(me, audio, true));
+      });
+    }, STILL_AFTER_MS);
+
+    const reply = await post('/ask', JSON.stringify({ text: question, session, version }), 'application/json', me.stop.signal);
+    for await (const event of lines(reply)) {
+      if (!live()) return;
+      if (event.error) throw new Error(event.error);
+      if (event.trace) addTraceLink(answer, event.trace);
+      if (event.step) {
+        me.usedData = true;
+        if (event.step.kind === 'asked' && !answer.querySelector('.step')) fetching();   // its first hand-over this turn
+        addStep(answer, event.step);
+        if ($('callbar').dataset.stage === 'agents') stage('agents', DOING[event.step.kind + ' ' + event.step.who]);
+      }
+      if (event.tone && !event.say) {   // each sentence carries the tone too: label it once
+        const tone = document.createElement('div');
+        tone.className = 'tone';
+        tone.textContent = 'Tone: ' + event.tone;
+        answer.children[0].after(tone);
+      }
+      if (event.text && !captions) answer.querySelector('p').textContent += event.text;
+      if (event.answer != null) {
+        if (!captions || !me.sentences) answer.querySelector('p').textContent = event.answer || 'No answer came back.';
+        else me.full = event.answer;   // shown once every piece has been heard
+      }
+      if (event.say) {
+        if (!me.sentences++) {   // the first whole sentence: the agents' wait is over, the voice's begins
+          took.agent = performance.now() - asked;
+          endStep('agents', seconds(took.agent));
+          stage('voice');
+          startStep('voice');
+          me.voiceFrom = performance.now();
+        }
+        const audio = new Audio('/speak?' + new URLSearchParams({ text: event.say, tone: event.tone || '' }));   // starts downloading now
+        audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+        me.players.push(audio);
+        if (captions) caption(answer, event.say, audio);
+        me.queue =me.queue.then(() => playOne(me, audio));                         // plays when the one before ends
+      }
+      scrollDown();
+    }
+    if (!me.sentences) endStep('agents', seconds(performance.now() - asked));   // an answer with nothing to say
+    await me.queue;
+    if (live() && me.full) answer.querySelector('p').textContent = me.full;   // captions done: the answer exactly as written
+  } catch (error) {
+    if (live() && error.name !== 'AbortError') {
+      if (answer && !answer.querySelector('p').textContent) answer.remove();   // the "fetching" bubble never got its answer
+      say('error', 'That did not work. ' + error.message);
+    }
+  } finally {
+    if (live()) {
+      turn = null;
+      stopClocks();
+      rest();
+    }
+  }
+}
+
+// ---- The call: the detector tells us when you start and stop talking ----
+
+function speechConfirmed() {   // the detector is sure this is speech (MIN_SPEECH_MS of it)
+  if (turn?.players.length && !BARGE_IN) { skipClip = true; return; }   // talking over any sound is switched off
+  const old = cancelTurn();
+  if (old?.spoke) {
+    markCut(old);                             // you talked over the answer: what you say is a new question
+  } else if (old) {
+    carry = old.words;                        // you carried on before any answer: join both parts
+    old.nodes.forEach(node => node.remove());
+  }
+  stage('you');
+}
+
+function speechEnded(samples) {   // you paused for PAUSE_MS: samples holds what you said
+  if (skipClip) { skipClip = false; return; }
+  const before = carry;
+  carry = null;
+  startTurn({ clip: wav(samples), before });
+}
+
+async function startCall() {
+  $('start').disabled = true;
+  try {
+    mic ??= await vad.MicVAD.new({
+      model: 'v5',
+      redemptionMs: PAUSE_MS,
+      minSpeechMs: MIN_SPEECH_MS,
+      baseAssetPath: VAD_FILES,
+      onnxWASMBasePath: ORT_FILES,
+      onFrameProcessed: chance => {   // the orb swells with your voice, except while the answer has the floor
+        if (onCall && $('callbar').dataset.stage !== 'speaking') setLevel(chance.isSpeech);
+      },
+      onSpeechRealStart: speechConfirmed,
+      onSpeechEnd: speechEnded,
+    });   // its microphone settings already ask the browser to cancel echo
+    await mic.start();
+  } catch (error) {
+    $('start').disabled = false;
+    say('error', 'The microphone did not start. Allow it for this page and check the internet connection (the speech detector loads from the web). ' + error.message);
+    return;
+  }
+  onCall = true;
+  lockMode(true);
+  $('end').disabled = false;
+  rest();
+  greet();
+}
+
+async function sayGoodbye(me, question) {   // you said "end call" or "bye": Arya says goodbye, then the call ends
+  for (const name of ['ears', 'agents', 'voice', 'first']) endStep(name, '');
+  me.nodes.push(say('you', question), say('agent', GOODBYE));
+  const url = await fillerSound[GOODBYE];
+  if (url && turn === me) {
+    const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+    me.players.push(audio);
+    audio.addEventListener('playing', () => stage('speaking'), { once: true });
+    await playOne(me, audio, true);
+  }
+  if (turn === me) endCall();
+}
+
+async function greet() {   // Arya speaks first. Talk over it and it stops, like any answer
+  const me = turn = { stop: new AbortController(), players: [], sentences: 1, queue: Promise.resolve(), spoke: true, nodes: [] };
+  const hello = await greeting;
+  if (turn !== me || !hello) return;
+  me.nodes.push(say('agent', hello.text));
+  if (!hello.urls.every(Boolean)) return void (turn = null);   // no sound: the words on screen are enough
+  for (const [i, url] of hello.urls.entries()) {
+    if (i) await new Promise(wait => setTimeout(wait, GREETING_PAUSE_MS));   // the "..."
+    if (turn !== me) return;   // you started talking: the greeting stops
+    const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+    me.players.push(audio);
+    audio.addEventListener('playing', () => stage('speaking'), { once: true });
+    await playOne(me, audio, true);
+  }
+  if (turn === me) { turn = null; rest(); }
+}
+
+function endCall() {
+  mic?.pause();   // also lets go of the microphone
+  onCall = false;
+  carry = null;
+  skipClip = false;
+  cancelTurn();
+  lockMode(false);
+  $('start').disabled = false;
+  $('end').disabled = true;
+  stage('idle', 'Call ended. The microphone is off.');
+}
+
+// ---- Speech to speech: one open line. Your microphone goes up as you speak, the answer's sound comes down ----
+// No ears, no separate voice, no speech detector here: the speech model hears when you stop, and when you cut in.
+
+const LOUD = 0.02;   // a microphone level above this counts as you speaking. Only used to time the wait
+// A tiny program that runs beside the page and hands over the microphone's samples as they come
+const MIC_TAP = URL.createObjectURL(new Blob([`registerProcessor('tap', class extends AudioWorkletProcessor {
+  process(inputs) { if (inputs[0][0]) this.port.postMessage(inputs[0][0].slice()); return true; }
+});`], { type: 'text/javascript' }));
+
+const MODES = {
+  cascade: ['Ears, then the agents, then a voice: three steps you can time.', 'Until the answer starts',
+            'On a call, just talk. A pause sends what you said. Carry on before the answer starts and both parts are joined into one question. Talk over the answer to stop it.'],
+  s2s:     ['One speech model hears you and answers in its own voice. Needs a Gemini key.', 'From your last sound to its first',
+            'On a call, just talk. The speech model hears when you stop and when you cut in. A typed question goes into the same call.'],
+};
+let mode = 'cascade';
+let live = null;   // the speech to speech call in progress: its line, microphone, sounds and bubbles
+
+function setMode(next) {
+  mode = next;
+  cancelTurn();
+  for (const name of ['cascade', 's2s']) $('mode-' + name).setAttribute('aria-pressed', name === mode);
+  $('pipe').dataset.mode = mode;
+  $('v2').disabled = mode === 's2s';   // v2 changes the cascade's agents only
+  $('mode-note').textContent = MODES[mode][0];
+  $('p-first').children[1].textContent = MODES[mode][1];
+  $('hint').textContent = MODES[mode][2];
+  for (const name of ['ears', 'agents', 'voice', 'first']) endStep(name, '');
+  $('share').hidden = true;
+  rest();
+}
+function lockMode(on) { $('mode-cascade').disabled = $('mode-s2s').disabled = on; }   // no switching in the middle of a call
+
+function liveBubble(me, who) {   // one bubble for your question, one for everything it says and does in reply
+  if (!me[who]) {
+    me[who] = say(who, '');
+    if (who === 'you' && me.agent) me.agent.before(me.you);   // your words can arrive after its first ones
+    if (who === 'agent' && me.trace) addTraceLink(me.agent, me.trace);   // one trace for the whole call
+  }
+  return me[who];
+}
+
+function liveWords(me, who, text, whole) {   // the words arrive in pieces, then once more as the whole part
+  if (who === 'you' && whole && endsCall(text)) me.ending = true;   // it says goodbye, then the call ends
+  if (who === 'you' && me.agent && me.answered) {   // it had answered: this is your next question
+    me.you = me.agent = null;
+    me.answered = false;
+  }
+  const bubble = liveBubble(me, who);
+  const said = bubble.said ??= { before: '', now: '' };   // the parts that are complete, and the one still arriving
+  if (whole) {
+    if (!said.now && said.before.trimEnd().endsWith(text.trim())) return;   // the same part once more: already shown
+    said.before += text.trim() + ' ';
+    said.now = '';
+  } else {
+    said.now += text;
+  }
+  bubble.children[1].textContent = (said.before + said.now).trim();
+}
+
+function liveSound(me, data) {   // a piece of the answer: 24,000 samples a second, 16 bits. Played right after the piece before
+  const { context, analyser } = soundMeter();
+  const pcm = new Int16Array(data, 0, data.byteLength >> 1);
+  if (!pcm.length) return;
+  const buffer = context.createBuffer(1, pcm.length, 24000);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) samples[i] = pcm[i] / 0x8000;
+  const sound = context.createBufferSource();
+  sound.buffer = buffer;
+  sound.connect(analyser);            // moves the orb
+  sound.connect(context.destination);
+  const at = Math.max(context.currentTime, me.nextAt);
+  sound.start(at);
+  me.nextAt = at + buffer.duration;
+  me.sounds.add(sound);
+  sound.onended = () => {
+    me.sounds.delete(sound);
+    if (live === me && me.finished && !me.sounds.size) rest();   // the last piece of this answer has played
+  };
+  if (me.waiting) {   // the first sound since you spoke: this is the wait
+    me.waiting = false;
+    endStep('first', seconds(performance.now() - me.lastLoud));
+  }
+  me.finished = false;
+  if ($('callbar').dataset.stage !== 'speaking') stage('speaking');
+}
+
+function hushLive(me) {   // drop the sound still waiting to play
+  for (const sound of me.sounds) { sound.onended = null; sound.stop(); }
+  me.sounds.clear();
+  me.nextAt = 0;
+}
+
+function liveEvent(me, event) {
+  if (event.error) { say('error', 'That did not work. ' + event.error); return endLive('The call stopped. The microphone is off.'); }
+  if (event.trace) me.trace = event.trace;
+  if (event.you != null) liveWords(me, 'you', event.you, event.whole);
+  if (event.assistant != null) liveWords(me, 'agent', event.assistant, event.whole);
+  if (event.step) {
+    addStep(liveBubble(me, 'agent'), event.step);
+    if (!me.sounds.size) stage('agents', DOING[event.step.kind + ' ' + event.step.who]);
+  }
+  if (event.done) {   // it finished a part: a line before it fetches, or the answer. Both stay in one bubble
+    const said = me.agent?.said;
+    if (said?.now) { said.before += said.now.trim() + ' '; said.now = ''; }
+    me.answered = Boolean(me.agent);
+  }
+  if (event.interrupted) {   // you talked over it: what comes next is a new question and a new answer
+    hushLive(me);
+    if (me.agent) markCut({ nodes: [me.agent] });
+    me.you = me.agent = null;
+    me.answered = false;
+  }
+  if (event.done && me.ending && me.agent) {   // its goodbye is written: end the call once the sound has played
+    const hangUp = () => (live !== me ? null : me.sounds.size ? setTimeout(hangUp, 200) : endLive('Call ended. The microphone is off.'));
+    hangUp();
+  }
+  if (event.done || event.interrupted) {
+    me.finished = true;
+    if (!me.sounds.size) rest();
+  }
+  scrollDown();
+}
+
+async function startLive() {
+  $('start').disabled = true;
+  cancelTurn();
+  const me = live = { sounds: new Set(), nextAt: 0, you: null, agent: null, lastLoud: 0, waiting: false, finished: true };
+  try {
+    soundMeter();   // wakes the speaker while we are still inside your click
+    me.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+    me.ears = new AudioContext({ sampleRate: 16000 });   // the rate the speech model listens at
+    await me.ears.audioWorklet.addModule(MIC_TAP);
+    me.line = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/live');
+    me.line.binaryType = 'arraybuffer';
+    await new Promise((open, fail) => { me.line.onopen = open; me.line.onerror = () => fail(new Error('The server did not answer.')); });
+  } catch (error) {
+    if (live === me) endLive();
+    return say('error', 'The call did not start. Allow the microphone for this page and check that the server is running. ' + error.message);
+  }
+  if (live !== me) return;   // ended while it was starting
+
+  me.line.onmessage = ({ data }) => {
+    if (live !== me) return;
+    if (typeof data === 'string') liveEvent(me, JSON.parse(data));
+    else liveSound(me, data);
+  };
+  me.line.onclose = () => { if (live === me) endLive('The call ended. The microphone is off.'); };
+
+  // The microphone arrives 128 samples at a time. Send it on about every 40 ms, as 16-bit numbers.
+  let held = [], count = 0;
+  const tap = new AudioWorkletNode(me.ears, 'tap');
+  tap.port.onmessage = ({ data }) => {
+    held.push(data);
+    count += data.length;
+    if (count < 640 || live !== me) return;
+    const pcm = new Int16Array(count);
+    let at = 0, sum = 0;
+    for (const piece of held) for (const v of piece) { pcm[at++] = Math.max(-1, Math.min(1, v)) * 0x7fff; sum += v * v; }
+    held = [];
+    count = 0;
+    const level = Math.sqrt(sum / pcm.length);
+    // shortcut: loudness, not a speech detector, so a noisy room makes the wait look shorter than it was.
+    // Use the detector from the cascade if this number has to be exact.
+    if (level > LOUD) { me.lastLoud = performance.now(); if (!me.sounds.size) me.waiting = true; }
+    if ($('callbar').dataset.stage !== 'speaking') setLevel(Math.min(1, level * 8));   // the orb swells with your voice
+    if (me.line.readyState === WebSocket.OPEN) me.line.send(pcm.buffer);
+  };
+  me.ears.createMediaStreamSource(me.stream).connect(tap);
+  tap.connect(me.ears.destination);   // it sends no sound on. Connected so the browser keeps it running
+
+  onCall = true;
+  lockMode(true);
+  $('end').disabled = false;
+  rest();
+}
+
+function endLive(note) {
+  const me = live;
+  live = null;
+  if (!me) return;
+  me.line?.close();
+  me.stream?.getTracks().forEach(track => track.stop());   // lets go of the microphone
+  me.ears?.close();
+  hushLive(me);
+  onCall = false;
+  lockMode(false);
+  $('start').disabled = false;
+  $('end').disabled = true;
+  stage('idle', note || 'Call ended. The microphone is off.');
+}
+
+function ask(text) {   // a typed or clicked question
+  if (!live) return startTurn({ text });   // no speech to speech call open: the cascade answers it
+  if (live.line?.readyState !== WebSocket.OPEN) return;
+  hushLive(live);
+  live.you = live.agent = null;
+  live.answered = false;
+  say('you', text);
+  live.lastLoud = performance.now();
+  live.waiting = true;
+  live.line.send(text);
+}
+
+$('start').onclick = () => (mode === 's2s' ? startLive() : startCall());
+$('end').onclick = () => (live ? endLive() : endCall());
+$('mode-cascade').onclick = () => setMode('cascade');
+$('mode-s2s').onclick = () => setMode('s2s');
+$('ideas').onclick = event => { if (event.target.tagName === 'BUTTON') ask(event.target.textContent); };
+$('form').onsubmit = event => {
+  event.preventDefault();
+  const text = $('text').value.trim();
+  if (!text) return;
+  $('text').value = '';
+  ask(text);
+};
+</script>
+</body>
+</html>
