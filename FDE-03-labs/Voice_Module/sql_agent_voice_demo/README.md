@@ -212,6 +212,7 @@ At the top of the script in `page/index.html`:
 - `PAUSE_MS` (1100): how long a silence means you have finished.
 - `MIN_SPEECH_MS` (400): shorter sounds are not counted as speech.
 - `SPEED` (1): how fast the answer plays. 1 is as the voice model made it.
+- `WORD_MS` (380): the words of an answer appear as Arya says them, like captions, about this long per word. Tick **Text as it's written** on the page to see them as the agents write them instead, ahead of the voice.
 - `FILLERS`: the lines said when the assistant hands a question to the SQL agent ("Hmm, let me find more info on that."). Empty the list to switch them off.
 - `STILL` and `STILL_AFTER_MS` (5000): one more line if the answer has still not started that long after the first. Set `STILL` to `''` to switch it off.
 - `ENDS_CALL` and `GOODBYE`: saying "end call", "hang up" or "bye" on a call ends it, after a short goodbye.

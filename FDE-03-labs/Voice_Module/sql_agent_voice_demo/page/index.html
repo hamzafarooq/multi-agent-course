@@ -171,7 +171,8 @@
   .msg .tone { font-size: 12px; font-style: italic; color: var(--muted); }
 
   /* ---- The switch between the two ways to give the agent a voice ---- */
-  .v2 { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: var(--text); font-weight: 500; cursor: pointer; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; }
+  .v2 { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 500; cursor: pointer; }
   .v2 input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
   .v2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
   .v2:has(input:disabled) { opacity: 0.45; cursor: default; }
@@ -221,7 +222,10 @@
           <button type="button" id="mode-s2s" aria-pressed="false">Speech to speech</button>
         </div>
         <span id="mode-note">Ears, then the agents, then a voice: three steps you can time.</span>
+        <div class="opts">
+        <label class="v2" title="Off: the words appear as Arya says them, like captions. On: they appear as the agents write them, ahead of the voice, which shows the agents finish before the voice does."><input type="checkbox" id="raw"> Text as it’s written <small>not in step with the voice</small></label>
         <label class="v2" title="v1 is Module 5's SQL agent: it looks up the tables before every query. v2 is handed the table map at start-up and goes straight to the query."><input type="checkbox" id="v2"> Run v2 <small>the SQL agent gets the table map up front</small></label>
+        </div>
       </div>
 
       <ol class="pipe" id="pipe" aria-label="The steps of the last turn and how long each took">
@@ -273,6 +277,7 @@ const FILLERS = ['Hmm, let me find more info on that.', 'Hmm, let me look into t
 // Said once more if the answer has still not started this long after the line above. Set STILL to '' to switch it off.
 const STILL = 'Almost there, just pulling up the details.';
 const STILL_AFTER_MS = 5000;
+const WORD_MS = 380;   // captions: how long one spoken word takes, for timing the words to the voice
 const GREETING_PAUSE_MS = 500;   // the gap at the "..." in Arya's greeting: "Hello... I'm Arya"
 // Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye". The ears often hear
 // "end call" as "and call" or "in call", so those count too when the sentence starts with them. Only in a short sentence (see endsCall), so a question still gets asked.
@@ -525,6 +530,31 @@ function wav(samples, rate = 16000) {   // the detector gives raw samples: wrap 
 
 // ---- One turn: ears (only if you spoke), the agents, then the voice sentence by sentence ----
 
+// Captions: the words of one spoken piece appear while it is heard, spread over its length. The voice gives no
+// word timings, so each word gets WORD_MS (or its share of the clip, when the browser knows the clip's length).
+// Talk over it and the bubble keeps what was heard. With "Text as it's written" ticked, this is not used.
+function caption(bubble, text, audio) {
+  const p = bubble.querySelector('p');
+  const words = text.split(/\s+/).filter(Boolean);
+  let before = null, shown = 0, timer = null;
+  const show = n => { p.textContent = (before + words.slice(0, n).join(' ')).trim(); scrollDown(); };
+  audio.addEventListener('playing', () => {
+    if (before !== null) return;
+    before = p.textContent ? p.textContent + ' ' : '';
+    const each = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 / SPEED / words.length : WORD_MS;
+    show(shown = 1);
+    timer = setInterval(() => { if (++shown >= words.length) clearInterval(timer); show(shown); }, each);
+  });
+  const finish = () => {   // the piece ended, or failed: all its words, at once
+    clearInterval(timer);
+    if (before === null) before = p.textContent ? p.textContent + ' ' : '';
+    show(words.length);
+  };
+  audio.addEventListener('pause', () => clearInterval(timer));   // talked over: the words stop where the voice stopped
+  audio.addEventListener('ended', finish);   // a natural end also pauses first, then ends: finish shows the rest
+  audio.addEventListener('error', finish);
+}
+
 function playOne(me, audio, filler) {   // done when this sentence has ended, failed, or the turn was stopped
   return new Promise(done => {
     if (turn !== me) return done();
@@ -600,6 +630,7 @@ async function startTurn({ text, clip, before }) {
     startStep('agents');
     const asked = performance.now();
 
+    const captions = !$('raw').checked;   // read once per turn, like Run v2
     const version = me.version = $('v2').checked ? 2 : 1;   // read once per turn: ticking it mid-answer changes the next one
     me.nodes.push(answer = say('agent', ''));
     if (version === 2) answer.children[0].textContent += ' · v2';
@@ -647,8 +678,11 @@ async function startTurn({ text, clip, before }) {
         tone.textContent = 'Tone: ' + event.tone;
         answer.children[0].after(tone);
       }
-      if (event.text) answer.querySelector('p').textContent += event.text;
-      if (event.answer != null) answer.querySelector('p').textContent = event.answer || 'No answer came back.';
+      if (event.text && !captions) answer.querySelector('p').textContent += event.text;
+      if (event.answer != null) {
+        if (!captions || !me.sentences) answer.querySelector('p').textContent = event.answer || 'No answer came back.';
+        else me.full = event.answer;   // shown once every piece has been heard
+      }
       if (event.say) {
         if (!me.sentences++) {   // the first whole sentence: the agents' wait is over, the voice's begins
           took.agent = performance.now() - asked;
@@ -660,12 +694,14 @@ async function startTurn({ text, clip, before }) {
         const audio = new Audio('/speak?' + new URLSearchParams({ text: event.say, tone: event.tone || '' }));   // starts downloading now
         audio.defaultPlaybackRate = audio.playbackRate = SPEED;
         me.players.push(audio);
+        if (captions) caption(answer, event.say, audio);
         me.queue =me.queue.then(() => playOne(me, audio));                         // plays when the one before ends
       }
       scrollDown();
     }
     if (!me.sentences) endStep('agents', seconds(performance.now() - asked));   // an answer with nothing to say
     await me.queue;
+    if (live() && me.full) answer.querySelector('p').textContent = me.full;   // captions done: the answer exactly as written
   } catch (error) {
     if (live() && error.name !== 'AbortError') {
       if (answer && !answer.querySelector('p').textContent) answer.remove();   // the "fetching" bubble never got its answer
