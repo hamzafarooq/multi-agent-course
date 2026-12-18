@@ -17,7 +17,7 @@
 
 [**FDE Bootcamp on Maven**](https://maven.com/boring-bot/ai-system-design) · [**Companion**](https://companion.traversaal.ai) · [**Curriculum**](#course-curriculum) · [**The assignments**](#the-assignments) · [**What you'll build**](#what-youll-build) · [**Learn with Claude**](#learn-with-claude-ai-tutor)
 
-<img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules, the Voice AI Agents workshop, Demo Day, three assignments and the final project" src="assets/course-outline-2026-04.png" />
+<img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules (Module 6 is Voice AI, then Deployment and Scaling), Demo Day, three assignments, the final project and the voice agent" src="assets/course-outline-2026-04.png" />
 
 **Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 3 assignments + a final project · 1 specialization · closing with Demo Day**
 
