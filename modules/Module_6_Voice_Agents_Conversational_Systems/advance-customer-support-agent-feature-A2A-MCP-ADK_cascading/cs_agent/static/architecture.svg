@@ -121,8 +121,7 @@
   <text class="ax-title" x="703" y="266" text-anchor="middle">MCP Toolbox · :5000</text>
   <g id="t-get-order-status" class="ax-chip"><rect x="593" y="276" width="108" height="22" rx="6"/><text x="647" y="291" text-anchor="middle">get-order-status</text></g>
   <g id="t-find-customer-orders" class="ax-chip"><rect x="705" y="276" width="108" height="22" rx="6"/><text x="759" y="291" text-anchor="middle">find-orders</text></g>
-  <g id="t-update-order-status" class="ax-chip"><rect x="593" y="304" width="108" height="22" rx="6"/><text x="647" y="319" text-anchor="middle">update-status</text></g>
-  <g id="t-action-log" class="ax-chip"><rect x="705" y="304" width="108" height="22" rx="6"/><text x="759" y="319" text-anchor="middle">action-log</text></g>
+  <g id="t-action-log" class="ax-chip"><rect x="593" y="304" width="108" height="22" rx="6"/><text x="647" y="319" text-anchor="middle">action-log</text></g>
 </g>
 
 <g id="n-mem0" class="ax-node svc">

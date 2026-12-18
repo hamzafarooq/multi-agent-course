@@ -138,67 +138,61 @@ sources:
     password: mysecretpassword
 
 tools:
+  # Every tool takes `customer_email`, and the agent never fills it in: cs_agent binds it to
+  # the signed-in customer (toolbox-core `bound_params`), which also hides it from the
+  # model's view of the tool. So a query can only ever touch that customer's rows, whatever
+  # the model is talked into. The prompt is not what keeps customers apart; these WHERE
+  # clauses are.
+
   get-order-status:
     kind: postgres-sql
     source: cs-postgres
     description: >
-      Get the status and details of a single order by its numeric order ID.
-      Use when a customer asks about a specific order.
+      Get the status and details of one of this customer's orders by its numeric order ID.
+      Returns nothing if the order isn't theirs. Use when a customer asks about a specific order.
     parameters:
       - name: order_id
         type: integer
         description: The numeric order ID, e.g. 5.
+      - name: customer_email
+        type: string
+        description: The signed-in customer's email. Bound by the app, never set by the model.
     statement: |
-      SELECT order_id, customer_email, status, delivery_address, items, order_date, total_amount
+      SELECT order_id, status, delivery_address, items, order_date, total_amount
       FROM customer_orders
-      WHERE order_id = $1;
+      WHERE order_id = $1 AND customer_email = $2;
 
   find-customer-orders:
     kind: postgres-sql
     source: cs-postgres
     description: >
-      Find all orders for a customer by email address, most recent first.
+      List this customer's orders, most recent first.
       Use when a customer asks for their full order history.
     parameters:
-      - name: email
+      - name: customer_email
         type: string
-        description: The customer's email address, e.g. alice.jones@example.com.
+        description: The signed-in customer's email. Bound by the app, never set by the model.
     statement: |
       SELECT order_id, status, delivery_address, items, order_date, total_amount
       FROM customer_orders
       WHERE customer_email = $1
       ORDER BY order_date DESC;
 
-  update-order-status:
-    kind: postgres-sql
-    source: cs-postgres
-    description: >
-      Directly update an order's status. RESTRICTED — the support agent must NOT call this
-      directly; it should record intended changes via action-log instead. Present in the
-      toolset to mirror the production system.
-    parameters:
-      - name: order_id
-        type: integer
-        description: The numeric order ID.
-      - name: status
-        type: string
-        description: New status — one of PROCESSING, SHIPPED, DELIVERED, CANCELLED, RETURNED.
-    statement: |
-      UPDATE customer_orders
-      SET status = $2
-      WHERE order_id = $1
-      RETURNING order_id, status;
+  # There is deliberately no tool that changes an order. An earlier version shipped an
+  # `update-order-status` tool in this toolset, "restricted" only by its description and
+  # the prompt; one prompt injection could call it. A tool the agent may not call must not
+  # be in its toolset. Changes go to actions_log for a person to carry out.
 
   action-log:
     kind: postgres-sql
     source: cs-postgres
     description: >
-      Record an intended action (cancel, return, status change, address or profile update)
-      for later processing, instead of mutating core business tables directly.
+      Record an intended action for this customer (cancel, return, status change, address or
+      profile update) for a person to carry out later. Nothing is changed directly.
     parameters:
-      - name: user_email
+      - name: customer_email
         type: string
-        description: The authenticated user's email.
+        description: The signed-in customer's email. Bound by the app, never set by the model.
       - name: action_type
         type: string
         description: The action type, e.g. CANCEL_ORDER, RETURN_ORDER, UPDATE_ADDRESS, UPDATE_PROFILE.
@@ -216,7 +210,6 @@ toolsets:
   cs_agent_tools:
     - get-order-status
     - find-customer-orders
-    - update-order-status
     - action-log
 YAML
 
@@ -295,8 +288,9 @@ SQL
 }
 
 ensure_config_files() {
-  [ -f "$PROJECT_DIR/mcp_toolbox/tools.yaml" ] && [ -f "$PROJECT_DIR/mcp_toolbox/seed.sql" ] \
-    || gen_config_files
+  # Always regenerate: both files are generated (see the header above), and an older
+  # tools.yaml left over from a previous setup would keep tools this version removed.
+  gen_config_files
 }
 
 # ---------------------------------------------------------------------------

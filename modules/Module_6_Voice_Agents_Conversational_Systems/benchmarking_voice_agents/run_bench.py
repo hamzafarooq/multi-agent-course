@@ -44,8 +44,16 @@ import urllib.request
 import wave
 from pathlib import Path
 
+import inspect
+
 import websockets
 import psycopg2
+
+# websockets >= 14 calls the extra-headers argument `additional_headers`; older versions
+# call it `extra_headers`.
+_WS_HEADERS_KW = ("additional_headers"
+                  if "additional_headers" in inspect.signature(websockets.connect).parameters
+                  else "extra_headers")
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -185,7 +193,7 @@ async def _send_silence(ws, seconds: float = 3.0):
 async def run_one(arch: str, q: dict, repeat: int) -> dict:
     tgt = TARGETS[arch]
     email = q["user"]
-    login(tgt["http"], email)                    # builds runner + fresh session
+    session = login(tgt["http"], email)          # builds runner + fresh session
     base_id = actions_max_id()                   # DB snapshot for action queries
     pcm = read_pcm(HERE / q["audio"])
 
@@ -197,8 +205,13 @@ async def run_one(arch: str, q: dict, repeat: int) -> dict:
     t_first = None
     t_done = None
     url = f'{tgt["ws"]}?user_id={email}'
+    # The cascade server takes the customer from the session token that /api/login
+    # returned, never from ?user_id= (the s2s server still reads ?user_id=).
+    token = session.get("token")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
 
-    async with websockets.connect(url, max_size=None, open_timeout=30) as ws:
+    async with websockets.connect(url, max_size=None, open_timeout=30,
+                                  **{_WS_HEADERS_KW: headers}) as ws:
         # Reader runs CONCURRENTLY with sending. For S2S the clip streams over ~3s and
         # the server may push results meanwhile — not draining the socket during the
         # send makes the server close the connection. So we always read in parallel.
