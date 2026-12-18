@@ -326,7 +326,8 @@ function addToolResult(node,r){
   step.dataset.done=1;
   const sp=step.querySelector('.spin'); if(sp) sp.outerHTML='<span class="ic ok">✓</span>';
   step.querySelector('.state').textContent=r.ms!=null?`${(r.ms||0).toLocaleString()} ms`:'done';
-  const n=Array.isArray(r.result)?`returned ${r.result.length} row${r.result.length===1?'':'s'}`:r.result&&typeof r.result==='object'?'returned 1 row':'returned a result';
+  const n=r.hidden?`returned ${r.rows} row${r.rows===1?'':'s'} (hidden: set SHOW_TOOL_RESULTS=true in .env to show them)`
+    :Array.isArray(r.result)?`returned ${r.result.length} row${r.result.length===1?'':'s'}`:r.result&&typeof r.result==='object'?'returned 1 row':'returned a result';
   step.appendChild(el(`<div class="what">${n}</div>`));
   if(r.result!=null) step.appendChild(renderResult(r.result));
   scroll();
@@ -392,7 +393,7 @@ async function fetchChat(text){
   setStatus(node,'Sending');
   try{
     const r=await fetch('/api/chat/stream',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({user_id:USER,message:text})});
+      body:JSON.stringify({message:text})});  // the session cookie says who is asking
     if(!r.ok){const d=await r.json().catch(()=>({}));bubble.textContent=d.error||'Error';}
     else{
       const reader=r.body.getReader(), dec=new TextDecoder(); let buf='';
@@ -423,7 +424,7 @@ async function send(){
 
 async function logout(){
   window.dispatchEvent(new CustomEvent('cs:logout'));
-  try{ if(USER) await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:USER})}); }
+  try{ if(USER) await fetch('/api/logout',{method:'POST'}); }
   catch(e){}
   location.reload();
 }
@@ -431,7 +432,7 @@ document.getElementById('logout').onclick=logout;
 // Closing the tab / navigating away is a session end too — flush memory via a beacon
 // (guaranteed to send during page unload) so voice + typed turns get saved like Sign out.
 window.addEventListener('pagehide',()=>{
-  if(USER){ try{ navigator.sendBeacon('/api/logout', new Blob([JSON.stringify({user_id:USER})],{type:'application/json'})); }catch(e){} }
+  if(USER){ try{ navigator.sendBeacon('/api/logout'); }catch(e){} }
 });
 document.getElementById('loginBtn').onclick=login;
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});

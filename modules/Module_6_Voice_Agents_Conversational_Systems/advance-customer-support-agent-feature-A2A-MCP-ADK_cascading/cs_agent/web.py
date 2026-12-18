@@ -24,6 +24,7 @@ warnings.showwarning = lambda *a, **k: None
 import json
 import logging
 import os
+import secrets
 import sys
 import time
 import urllib.request
@@ -38,7 +39,7 @@ for p in (_this_dir, _project_root):
 
 import yaml
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 from google.genai import types
@@ -48,7 +49,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from toolbox_core import ToolboxSyncClient
 
-from memory import search_memory, save_memory
+from memory import memory_tool_for, save_memory
 from prompts import SQL_PROMPT_INSTRUCTION
 from greet import authenticate_user
 from cs_agent.security.sanitizer import sanitize_input
@@ -72,7 +73,26 @@ PHOENIX_URL = "http://localhost:6006"
 AGENT_MODEL = "gemini-2.5-flash"
 
 toolbox_client = ToolboxSyncClient(url=TOOLBOX_URL)
-database_tools = toolbox_client.load_toolset("cs_agent_tools")
+
+
+def tools_for(customer_email: str) -> list:
+    """The agent's tools for ONE signed-in customer.
+
+    Every database tool takes `customer_email`, and it is bound here, from the session,
+    never left for the model to fill in. toolbox-core also drops a bound parameter from
+    the schema the model sees, so the model cannot pass another customer's email. The
+    memory tool is scoped the same way.
+    """
+    db_tools = toolbox_client.load_toolset(
+        "cs_agent_tools", bound_params={"customer_email": customer_email})
+    return [*db_tools, memory_tool_for(customer_email)]
+
+
+# The "What happened" panel shows each tool's rows. They come straight from the
+# database and the Data Masker never sees them, so they are sent to the browser only when
+# SHOW_TOOL_RESULTS=true (handy in class). The tools only return the signed-in customer's
+# own rows, so this is a choice about what to show, not a leak across customers.
+SHOW_TOOL_RESULTS = os.getenv("SHOW_TOOL_RESULTS", "false").strip().lower() in ("1", "true", "yes", "on")
 
 _STATIC = os.path.join(_this_dir, "static")
 
@@ -139,6 +159,30 @@ _runners: dict[str, Runner] = {}   # user_id -> Runner
 _transcripts: dict[str, list] = {}  # user_id -> running [{role, content}] for this session,
                                     # flushed to Mem0 on logout (mirrors the CLI's save-on-quit)
 
+# Sign-in sessions: a random token per login -> the customer's email. The browser holds
+# the token in an HttpOnly cookie (scripts may send it as `Authorization: Bearer <token>`),
+# and every request finds the customer FROM THE TOKEN. An earlier version trusted a
+# `user_id` sent in the request body, so anyone who knew a signed-in customer's email
+# could chat as them.
+SESSION_COOKIE = "cs_session"
+_sessions: dict[str, str] = {}      # token -> user_id (email)
+
+
+def _token_from(conn) -> str:
+    """The session token from a request or WebSocket: cookie first, then a Bearer header."""
+    token = conn.cookies.get(SESSION_COOKIE, "")
+    if not token:
+        auth = conn.headers.get("authorization", "")
+        if auth.lower().startswith("bearer "):
+            token = auth[7:].strip()
+    return token
+
+
+def session_user(conn) -> str | None:
+    """The signed-in customer's user_id for this request or WebSocket, or None."""
+    uid = _sessions.get(_token_from(conn))
+    return uid if uid in _runners else None
+
 
 def _record(user_id: str, role: str, content: str) -> None:
     """Append one message to this user's session transcript (persisted on logout)."""
@@ -155,12 +199,11 @@ class LoginReq(BaseModel):
 
 
 class ChatReq(BaseModel):
-    user_id: str
     message: str
 
 
-class LogoutReq(BaseModel):
-    user_id: str
+def _not_signed_in() -> JSONResponse:
+    return JSONResponse({"ok": False, "error": "Not logged in."}, status_code=401)
 
 
 def _build_runner(user_id: str) -> Runner:
@@ -169,7 +212,7 @@ def _build_runner(user_id: str) -> Runner:
         name="customer_support_assistant",
         description="Customer support agent for order questions and requests.",
         instruction=SQL_PROMPT_INSTRUCTION.format(USER_ID=user_id),
-        tools=[*database_tools, search_memory],
+        tools=tools_for(user_id),
     )
     return Runner(agent=agent, app_name="agents", session_service=session_service)
 
@@ -211,33 +254,45 @@ async def login(req: LoginReq):
     except Exception:
         pass
     await session_service.create_session(app_name="agents", user_id=uid, session_id=sid)
-    return {
+    token = secrets.token_urlsafe(32)
+    _sessions[token] = uid
+    resp = JSONResponse({
         "ok": True,
-        "user_id": uid,
+        "user_id": uid,               # for display only: the server never trusts it back
+        "token": token,               # for scripts (Authorization: Bearer); the page uses the cookie
         "full_name": ctx.get("full_name"),
         "is_premium": bool(ctx.get("is_premium_customer")),
         "items": ctx.get("total_items_purchased", 0),
-    }
+    })
+    # HttpOnly: page scripts can't read it. SameSite=Strict: other sites can't send it.
+    resp.set_cookie(SESSION_COOKIE, token, httponly=True, samesite="strict", path="/")
+    return resp
 
 
 @app.post("/api/logout")
-async def logout(req: LogoutReq):
-    _runners.pop(req.user_id, None)
+async def logout(request: Request):
+    # Fired by the Sign-out button AND by the browser tab closing (sendBeacon, which
+    # carries the cookie). Popping the token makes it end-once even if both fire.
+    uid = _sessions.pop(_token_from(request), None)
+    resp = JSONResponse({"ok": True})
+    resp.delete_cookie(SESSION_COOKIE, path="/")
+    if uid is None or uid in _sessions.values():
+        return resp                   # unknown token, or the customer is still signed in elsewhere
+    _runners.pop(uid, None)
     # Persist this session's conversation to Mem0 — the web equivalent of the CLI's
-    # save_memory(...) on `quit`. Fired by the Sign-out button AND by the browser tab
-    # closing (sendBeacon -> /api/logout). pop() makes it save-once even if both fire.
-    messages = _transcripts.pop(req.user_id, None)
+    # save_memory(...) on `quit`.
+    messages = _transcripts.pop(uid, None)
     if messages:
         try:
-            save_memory(messages, req.user_id)
+            save_memory(messages, uid)
         except Exception:
             pass
     try:
         await session_service.delete_session(
-            app_name="agents", user_id=req.user_id, session_id=f"session_{req.user_id}")
+            app_name="agents", user_id=uid, session_id=f"session_{uid}")
     except Exception:
         pass
-    return {"ok": True}
+    return resp
 
 
 # --- The pipeline, as a stream of events -------------------------------------------
@@ -378,7 +433,12 @@ async def text_pipeline(runner, user_id: str, text: str, *, stream: bool = False
                 span.set_attribute(ATTR.TOOL_NAME, fr.name)
                 span.set_attribute(ATTR.INPUT_VALUE, json.dumps(args, default=str))
                 span.set_attribute(ATTR.OUTPUT_VALUE, json.dumps(result, default=str)[:2000])
-            yield dict(type="tool_result", id=tid, name=fr.name, ms=_ms(started), result=result)
+            if SHOW_TOOL_RESULTS:
+                yield dict(type="tool_result", id=tid, name=fr.name, ms=_ms(started), result=result)
+            else:
+                rows = len(result) if isinstance(result, list) else (1 if result else 0)
+                yield dict(type="tool_result", id=tid, name=fr.name, ms=_ms(started),
+                           result=None, hidden=True, rows=rows)
             yield dict(type="stage", key="agent", stage="Agent thinking")
             t0 = time.perf_counter()
         txt = event.content.parts[0].text if (event.content and event.content.parts) else None
@@ -424,21 +484,23 @@ def _turn_span(user_id: str, message: str, channel: str):
 
 
 @app.post("/api/chat")
-async def chat(req: ChatReq):
+async def chat(req: ChatReq, request: Request):
     """One JSON reply: {ok, blocked, stage?, response, tool_calls}."""
-    runner = _runners.get(req.user_id)
-    if runner is None:
-        return JSONResponse({"ok": False, "error": "Not logged in."}, status_code=401)
-    turn, span = _turn_span(req.user_id, req.message, "text")
+    uid = session_user(request)
+    if uid is None:
+        return _not_signed_in()
+    runner = _runners[uid]
+    turn, span = _turn_span(uid, req.message, "text")
     tool_calls, out = [], None
     try:
-        async for e in text_pipeline(runner, req.user_id, req.message, turn_span=span):
+        async for e in text_pipeline(runner, uid, req.message, turn_span=span):
             if e["type"] == "tool_call":
                 tool_calls.append({"name": e["name"], "args": e["args"], "result": None})
             elif e["type"] == "tool_result":
                 for tc in reversed(tool_calls):
                     if tc["name"] == e["name"] and tc["result"] is None:
-                        tc["result"] = json.dumps(e["result"], default=str)[:800]
+                        tc["result"] = (f"hidden ({e['rows']} rows; SHOW_TOOL_RESULTS=true shows them)"
+                                        if e.get("hidden") else json.dumps(e["result"], default=str)[:800])
                         break
             elif e["type"] == "error":
                 return JSONResponse({"ok": False, "error": e["error"]}, status_code=502)
@@ -448,34 +510,35 @@ async def chat(req: ChatReq):
         turn.__exit__(None, None, None)
     if out["blocked"]:
         return {"ok": True, "blocked": True, "stage": out["stage"], "response": out["response"], "tool_calls": []}
-    _record(req.user_id, "user", req.message)
-    _record(req.user_id, "assistant", out["response"])
+    _record(uid, "user", req.message)
+    _record(uid, "assistant", out["response"])
     return {"ok": True, "blocked": False, "response": out["response"], "tool_calls": tool_calls}
 
 
 @app.post("/api/chat/stream")
-async def chat_stream(req: ChatReq):
+async def chat_stream(req: ChatReq, request: Request):
     """Same pipeline, as newline-delimited JSON events (see text_pipeline).
 
     The reply streams token by token only when MASK is off — a reply that must be
     masked as a whole can't be shown before the Masker has seen it.
     """
-    runner = _runners.get(req.user_id)
-    if runner is None:
-        return JSONResponse({"ok": False, "error": "Not logged in."}, status_code=401)
+    uid = session_user(request)
+    if uid is None:
+        return _not_signed_in()
+    runner = _runners[uid]
 
     async def gen():
-        turn, span = _turn_span(req.user_id, req.message, "text-stream")
+        turn, span = _turn_span(uid, req.message, "text-stream")
         try:
             t = trace_url(span)
             if t:
                 yield json.dumps(dict(type="trace", span="agent.turn", **t)) + "\n"
-            async for e in text_pipeline(runner, req.user_id, req.message,
+            async for e in text_pipeline(runner, uid, req.message,
                                          stream=not MASK_ENABLED, turn_span=span):
                 yield json.dumps(e, default=str) + "\n"
                 if e["type"] == "final" and not e["blocked"]:
-                    _record(req.user_id, "user", req.message)
-                    _record(req.user_id, "assistant", e["response"])
+                    _record(uid, "user", req.message)
+                    _record(uid, "assistant", e["response"])
         finally:
             turn.__exit__(None, None, None)
 
@@ -487,7 +550,7 @@ async def chat_stream(req: ChatReq):
 from cs_agent.voice.router import make_voice_router
 app.include_router(make_voice_router(
     runners=_runners, pipeline=text_pipeline, record=_record, trace_url=trace_url,
-    mask_enabled=MASK_ENABLED))
+    mask_enabled=MASK_ENABLED, session_user=session_user))
 
 
 @app.get("/")

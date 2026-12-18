@@ -33,7 +33,7 @@ from google.adk.sessions import InMemorySessionService
 from dotenv import load_dotenv
 from tabulate import tabulate
 
-from memory import search_memory, save_memory
+from memory import memory_tool_for, save_memory
 from prompts import SQL_PROMPT_INSTRUCTION, GUARDRAIL_PROMPT_INSTRUCTION
 from greet import authenticate_user, display_users, get_user_actions
 
@@ -69,7 +69,13 @@ def _fmt_tool_args(args) -> str:
 
 toolbox_client = ToolboxSyncClient(url="http://127.0.0.1:5000")
 
-database_tools = toolbox_client.load_toolset("cs_agent_tools")
+
+def tools_for(customer_email: str) -> list:
+    """The agent's tools for the signed-in customer: `customer_email` is bound from the
+    login, never filled in by the model (toolbox-core hides bound parameters from it)."""
+    db_tools = toolbox_client.load_toolset(
+        "cs_agent_tools", bound_params={"customer_email": customer_email})
+    return [*db_tools, memory_tool_for(customer_email)]
 
 
 async def _check_a2a_servers() -> bool:
@@ -302,7 +308,7 @@ async def main():
             "Provides fast, clear, and friendly assistance with memory of past interactions."
         ),
         instruction=IMPROVED_SQL_PROMPT_INSTRUCTION,
-        tools=[*database_tools, search_memory],
+        tools=tools_for(USER_ID),
     )
 
     session_service = InMemorySessionService()

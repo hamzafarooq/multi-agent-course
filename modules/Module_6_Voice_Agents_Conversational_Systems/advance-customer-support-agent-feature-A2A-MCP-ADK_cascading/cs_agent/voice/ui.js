@@ -252,7 +252,7 @@
     if (playCtx.state === 'suspended') await playCtx.resume();
 
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    ws = new WebSocket(`${proto}://${location.host}/voice/ws?user_id=${encodeURIComponent(USER)}`);
+    ws = new WebSocket(`${proto}://${location.host}/voice/ws`);  // the session cookie says who is asking
     ws.binaryType = 'arraybuffer';
     ws.onmessage = onMessage;
     ws.onclose = () => { if (voiceOn) stopVoice(); };

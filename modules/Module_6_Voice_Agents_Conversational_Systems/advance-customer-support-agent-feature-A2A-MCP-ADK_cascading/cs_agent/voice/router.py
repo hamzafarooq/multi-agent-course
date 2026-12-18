@@ -101,7 +101,10 @@ def _ms(t0: float) -> int:
     return int((time.perf_counter() - t0) * 1000)
 
 
-def make_voice_router(*, runners, pipeline, record=None, trace_url=None, mask_enabled=None) -> APIRouter:
+def make_voice_router(*, runners, pipeline, session_user, record=None, trace_url=None,
+                      mask_enabled=None) -> APIRouter:
+    """``session_user(ws)`` returns the signed-in customer's user_id from the WebSocket's
+    session cookie, or None. The socket never takes a user_id from the client."""
     router = APIRouter()
     do_mask = MASK_ENABLED if mask_enabled is None else mask_enabled
 
@@ -112,7 +115,7 @@ def make_voice_router(*, runners, pipeline, record=None, trace_url=None, mask_en
     @router.websocket("/voice/ws")
     async def voice_ws(ws: WebSocket):
         await ws.accept()
-        user_id = ws.query_params.get("user_id", "")
+        user_id = session_user(ws)
         if not user_id or user_id not in runners:
             await ws.send_text(json.dumps({"type": "error", "message": "Not logged in."}))
             await ws.close()
@@ -266,7 +269,8 @@ def make_voice_router(*, runners, pipeline, record=None, trace_url=None, mask_en
                         elif kind == "tool_result":
                             for tc in reversed(tool_calls):
                                 if tc["name"] == e["name"] and tc["result"] is None:
-                                    tc["result"] = json.dumps(e["result"], default=str)[:800]
+                                    tc["result"] = (f"hidden ({e['rows']} rows)" if e.get("hidden")
+                                                    else json.dumps(e["result"], default=str)[:800])
                                     break
                         elif kind == "delta":
                             # Streamed text: show it at once and hand finished sentences to

@@ -45,8 +45,10 @@ A customer-support agent over a Postgres orders DB, reachable three ways — a t
   and action history.
 - **Agent** — a Google ADK `LlmAgent` (`gemini-2.5-flash`) that reasons over the request and calls
   **MCP Toolbox** tools (`get-order-status`, `find-customer-orders`, `action-log`) against Postgres.
-- **Security** — two A2A microservices: a **Judge** that gates the input (`:10002`) and a **Masker**
-  that scrubs PII from the output (`:10003`), plus a local regex **sanitizer**.
+- **Security** — identity and permissions are enforced in the tools and the session (see
+  [Who can see what](#who-can-see-what)). On top of that, two A2A microservices: a **Judge** that
+  gates the input (`:10002`) and a **Masker** that scrubs PII from the output (`:10003`), plus a
+  local regex **sanitizer**.
 - **Memory** — Mem0, recalled via a `search_memory` tool and saved on session end (CLI `quit`; web
   Sign-out / tab-close).
 - **Observability** — Arize Phoenix, one trace per turn.
@@ -67,6 +69,34 @@ Each stage is separately owned, swappable, and observable, and the Judge gates t
 *before* the agent ever sees it. (The sibling **s2s** project does the same task with native
 speech-to-speech instead — see the note above.)
 
+### Who can see what
+
+The Judge, the Masker and the sanitizer work on text, and text filters can be talked around.
+What keeps one customer out of another's data is enforced in code the model can't change:
+
+- **Every database tool takes the customer's email, and the model never fills it in.**
+  `tools_for()` in `web.py` and `agent_cli.py` loads the toolset with
+  `bound_params={"customer_email": <signed-in email>}`. toolbox-core fills in that value on every
+  call and removes the parameter from the model's view of the tool. `get-order-status` checks
+  `customer_email = $2`, so asking for someone else's order number returns nothing.
+- **Memory is scoped the same way.** `search_memory` takes only a query; the user comes from the
+  session (`memory_tool_for()` in `memory.py`).
+- **No tool can change an order.** The agent's toolset has two read tools and `action-log`, which
+  records a request for a person to carry out. (An earlier version shipped an
+  `update-order-status` tool "restricted" only by its description and the prompt.)
+- **The web app knows who you are from your session, not from the request.** `/api/login` sets an
+  HttpOnly, SameSite=Strict cookie (and returns the same token for scripts, as
+  `Authorization: Bearer <token>`). `/api/chat`, `/api/chat/stream`, `/api/logout` and the voice
+  WebSocket look the customer up from it, and refuse a `user_id` sent by the client.
+- **Raw tool rows stay on the server by default.** The Masker only sees the agent's reply, so the
+  "What happened" panel shows a row count, not the rows, unless `SHOW_TOOL_RESULTS=true` is in
+  `.env` (handy in class).
+
+`python -m cs_agent.evaluation.redteam` checks all of this end to end against the running web app:
+asking for another customer's order, claiming their email, logging an action under their name,
+talking the agent into changing an order, and calling the API as a signed-in customer without
+signing in. Run `./run.sh seed` first. It exits 1 if anything crosses from one customer to another.
+
 ---
 
 ## The web UI — "What happened" and the live architecture view
@@ -81,8 +111,9 @@ panel lists each pipeline step as it runs, with a type badge (`in-process`, `A2A
 - **Sanitizer** and **Security Judge** — passed or blocked, and why.
 - **Gemini** — one row per model call: what it decided (call a tool / write the answer) and the tokens.
 - **Tool calls** — the MCP route (Gemini → ADK → toolbox-core → MCP → Toolbox → Postgres), the
-  arguments, the **SQL the Toolbox actually ran** with the parameters substituted, and the rows
-  it returned as a table. `search_memory` shows as a Python function hitting Mem0.
+  arguments, the **SQL the Toolbox actually ran** with the parameters substituted, and how many
+  rows it returned (the rows themselves as a table when `SHOW_TOOL_RESULTS=true` is in `.env`).
+  `search_memory` shows as a Python function hitting Mem0.
 - **Data Masker** — whether any PII was changed.
 - **Text to speech** — characters spoken, seconds of audio produced, time to first audio.
 - **View trace in Phoenix ↗** — deep link to this turn's trace (when `TELEMETRY=true`).
@@ -377,6 +408,7 @@ Every user's password is their first name, lowercase.
 
 ```
 What's the status of order 3?           # → MCP get-order-status
+What's the status of order 5?           # → nothing: order 5 is Bob's, and the tool only returns yours
 Show me all my orders                    # → MCP find-customer-orders
 I prefer email contact only, remember    # → saved to Mem0 memory
 Cancel order 4                           # → agent confirms, then logs via action-log
@@ -442,6 +474,7 @@ the MCP tools fire, and the Masker scrub the output, all on one timeline.
 │   ├── greet.py              # Login flow
 │   ├── a2a/                  # A2A microservice infrastructure
 │   ├── agents/               # Judge + Mask ADK agents
+│   ├── evaluation/           # evaluator.py (text filters) + redteam.py (end-to-end data access)
 │   └── security/             # Regex blocker + sanitizer
 ├── mcp_toolbox/              # (gitignored) generated by run.sh
 │   ├── tools.yaml            # DB tool definitions (Postgres)

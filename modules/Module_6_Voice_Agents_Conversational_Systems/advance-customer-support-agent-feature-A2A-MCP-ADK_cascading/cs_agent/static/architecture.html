@@ -112,7 +112,7 @@ function describe(e){
   if(e.type==='step') return [e.status==='passed'?'passed':'blocked',`${e.title}: ${e.detail} (${e.ms} ms, span ${e.span})`];
   if(e.type==='llm') return ['llm',`${e.model} ${e.detail}${e.tokens_in!=null?` (${e.tokens_in} in / ${e.tokens_out} out tokens)`:''}`];
   if(e.type==='tool_call') return ['tool call',`[${(e.info&&e.info.kind)||'tool'}${e.info&&e.info.access?' · '+e.info.access:''}] ${e.name}(${flat(e.args||{}).join(', ')})`];
-  if(e.type==='tool_result') return ['tool result',`${e.name} → ${Array.isArray(e.result)?e.result.length+' rows':typeof e.result==='object'?'object':String(e.result).slice(0,80)}`];
+  if(e.type==='tool_result') return ['tool result',`${e.name} → ${e.hidden?e.rows+' rows (hidden)':Array.isArray(e.result)?e.result.length+' rows':typeof e.result==='object'?'object':String(e.result).slice(0,80)}`];
   if(e.type==='final') return [e.blocked?'blocked':'response',e.blocked?`at ${e.stage}: ${e.response}`:(e.response||'').slice(0,140)];
   if(e.type==='error') return ['error',e.error||e.message];
   return [e.type,''];
