@@ -32,10 +32,10 @@ instead of `CLAUDE.md` inherit the same behavior.
 
 ## Where things are
 
-- `modules/`: module material. Folder names still carry the 2026-03 titles; the 2026-04 syllabus
-  (six modules + a Voice AI Agents workshop) maps onto them as listed in `CLAUDE.md` § Course
-  modules. `Module_1_…` holds Alex, the Perplexity-style reference app, and the previous cohort's
-  search-engine spec as a worked example.
+- `modules/`: module material. Folder numbers match the 2026-04 syllabus (six modules, with Voice AI
+  as topic 6.1); the titles after the number are older, and some modules use more than one folder, as
+  listed in `CLAUDE.md` § Course modules. `Module_2_…` holds Alex, the Perplexity-style reference app,
+  and the previous cohort's search-engine spec as a worked example.
 - Assignments for 2026-04, by number, never by a project name: 1 (Module 1), 2A or 2B (Modules 1–2),
   3 (Modules 4–5, Part A and Part B) in `FDE-03-assignments/`, then the final project (Module 6), plus a
   voice agent for the voice workshop. The course closes with Demo Day, where the final project is demoed

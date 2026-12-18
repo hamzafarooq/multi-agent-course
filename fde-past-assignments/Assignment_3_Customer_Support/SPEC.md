@@ -21,7 +21,7 @@
 | **Owner** | Hamza Farooq |
 | **Status** | Ready for students |
 | **Stack (taught path)** | Python 3.12 · Google ADK · MCP Toolbox for Databases · A2A · Mem0 · Arize Phoenix + OpenInference · FastAPI · PostgreSQL |
-| **Lives in** | `modules/Module_4_Multi_Agent_Systems_Orchestration/Assignment_3_Customer_Support/` |
+| **Lives in** | `modules/Module_5_Multi_Agent_Systems_Orchestration/Assignment_3_Customer_Support/` |
 | **Reference build** | `../advance-customer-support-agent-feature-A2A-MCP-ADK/` (staff; do not copy, see §15) |
 
 **One line.** One ADK support agent, MCP tools over Postgres, two A2A guard services, one

@@ -27,4 +27,4 @@ and run it. None of them ship secrets.
 [Sprint Zero](../Full_Stack_Projects/Sprint_Zero) (use the course copy; the original at yousuf-labs/sprint-zero is an older version).
 
 For the course's own reference app, **Alex**, the world's simplest agent - a harness you can take apart,
-see [`modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/`](../modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/).
+see [`modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/`](../modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/).

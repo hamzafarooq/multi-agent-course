@@ -5,7 +5,7 @@
 > Agent) is the spec for **VOXA**, Assignment 3 (Moment Search at Scale) for **ARGUS**, and
 > Assignment 4 (EPYHIA) for **Demo Day**. Assignment 1 (Live Translate) is superseded by
 > **LUMINA**, whose PRD lives in
-> [`modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/`](../modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md).
+> [`modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/`](../modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md).
 > **In the 2026-04 course** (projects Ledger, Herald, Chorus and a Capstone), these are reference
 > material: Assignment 2 is still the spec for the **VOXA** voice workshop, and
 > [`Bonus_AI_Infra_K8s/`](Bonus_AI_Infra_K8s/README.md) backs Module 6 (Deployment & Scaling).

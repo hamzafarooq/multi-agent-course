@@ -142,9 +142,9 @@ Concepts are taught in the modules; the assignments are where you ship. Each is 
 ### Start here: understand the course in 15 minutes
 
 1. **Read the outline above**, then the [course at a glance](#quick-links) table: six modules, a voice workshop, three assignments and a final project.
-2. **Open one module folder.** Module material lives at `modules/Module_N_Name/` and follows the same shape: a `README.md` that says what the module covers and what's inside, a `study-material/` folder with `lesson.md`, `key-concepts.md`, `exercises.md`, `quiz.md`, and `recap-and-preview.md`, and the notebooks, apps, and specs next to them. The folder names still carry the previous cohort's titles; the [curriculum](#course-curriculum) below maps each module of this cohort to the folders that hold its material. A good first stop is [Alex](modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md), a finished reference app you can clone and take apart.
+2. **Open one module folder.** Module material lives at `modules/Module_N_Name/` and follows the same shape: a `README.md` that says what the module covers and what's inside, a `study-material/` folder with `lesson.md`, `key-concepts.md`, `exercises.md`, `quiz.md`, and `recap-and-preview.md`, and the notebooks, apps, and specs next to them. `Module_N_…` is Module N; some modules also use material from other folders, and the [curriculum](#course-curriculum) below lists every folder each module uses. A good first stop is [Alex](modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md), a finished reference app you can clone and take apart.
 3. **Let an agent walk you through it.** Open the repo in Claude Code and type `/companion`, or point any other coding agent at [`AGENTS.md`](AGENTS.md). Either way you get a tutor that teaches one concept at a time and tracks you in `progress/learner-progress.md`. See [Learn with Claude](#learn-with-claude-ai-tutor).
-4. **Read one project spec end to end** before touching code. The [previous cohort's search-engine PRD](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md) shows the shape of a full project spec, the one Assignment 2A follows: a fixed API contract, a provided UI that is the acceptance test, an SLA you prove with a benchmark, and a rubric. Assignment 3 is lighter: a README and a starter. This is a *reading* course first.
+4. **Read one project spec end to end** before touching code. The [previous cohort's search-engine PRD](modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/PRD.md) shows the shape of a full project spec, the one Assignment 2A follows: a fixed API contract, a provided UI that is the acceptance test, an SLA you prove with a benchmark, and a rubric. Assignment 3 is lighter: a README and a starter. This is a *reading* course first.
 5. **Know how work gets judged** and how to give feedback that helps: [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback). And how you submit: a video of what works and its eval outcome, never code. See [`SUBMISSION.md`](SUBMISSION.md).
 
 ### Layout
@@ -207,7 +207,7 @@ To go deeper on building LLM applications, see the book
 
 > Six modules across six weeks, plus a dedicated Voice AI Agents workshop: seven live sessions in all, closing with Demo Day. Every module ends with something you built yourself, and telemetry, observability, and evaluations run underneath every project.
 >
-> **Where the material lives.** This cohort's modules reuse material from folders named for the previous cohort. Each module below lists the folders that hold its material.
+> **Where the material lives.** Module folders carry this cohort's numbers: `modules/Module_N_…` is Module N (renumbered on 18 Dec 2026; the words after the number are the previous cohort's titles). Some modules also use material from other folders. Each module below lists the folders that hold its material.
 
 ### Module 1: Welcome to the World of FDEs
 
@@ -217,7 +217,7 @@ What forward deployed engineers do, leading without authority, communication, la
 
 **Material in this repo:**
 - [FDE Companion](https://companion.traversaal.ai): the Foundation (your FDE workbench) and Module 1 (what an FDE does, a first look at system design), with its hands-on steps in [`fde-companion-kit/`](fde-companion-kit/README.md)
-- Optional reading on leading without authority: [Leading AI Systems Across Teams](modules/Module_6_Leading_AI_Systems_Across_Teams/README.md)
+- Optional reading on leading without authority: [Leading AI Systems Across Teams](modules/Module_1_Leading_AI_Systems_Across_Teams/README.md)
 
 **🚀 Assignments:** 1, a short write-up on leading without authority, and 2 starts: 2A, a procurement audit planner built by an agent team, or 2B, an app built by a sub-agent product team. It runs across Modules 1–2. Briefs: [`FDE-03-assignments/`](FDE-03-assignments/README.md).
 
@@ -231,10 +231,10 @@ How agents reason and act, what a harness does, AI system design, and evals and 
 
 📖 **Companion:** [Module 2](https://companion.traversaal.ai/m1/)
 
-**Material in this repo:** [`modules/Module_1_Agent_Foundations_Harness_System_Design/`](modules/Module_1_Agent_Foundations_Harness_System_Design/README.md) · [harness principles](modules/Module_1_Agent_Foundations_Harness_System_Design/reference/harness-principles.md)
+**Material in this repo:** [`modules/Module_2_Agent_Foundations_Harness_System_Design/`](modules/Module_2_Agent_Foundations_Harness_System_Design/README.md) · [harness principles](modules/Module_2_Agent_Foundations_Harness_System_Design/reference/harness-principles.md)
 
 **🔎 Reference app: Alex.** A finished Perplexity-style assistant you can clone and take apart. Four levels (LLM → chatbot → tool-using agent → RAG assistant), a debug panel that shows the exact API request behind every answer, and a keyword-vs-semantic Search Lab. Hosted at https://lumina-perplexity-clone.vercel.app (password shared in class).
-[Open Alex →](modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md)
+[Open Alex →](modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/README.md)
 
 **📒 Assignment 2** (continues). Skills, sub-agents, a human gate, and an agent team.
 
@@ -249,8 +249,8 @@ From Claude Code to your own harness: ReAct agents, skills and sub-agents, MCP a
 📖 **Companion:** [Module 3](https://companion.traversaal.ai/m2/)
 
 **Material in this repo:**
-- [`modules/Module_2_Skills_Subagents_Product_Architecture/`](modules/Module_2_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
-- [ReAct agent + agentic RAG](modules/Module_4_Multi_Agent_Systems_Orchestration/Rag_react/) · [how skills work under the hood](modules/Module_4_Multi_Agent_Systems_Orchestration/how_skills_work_under_the_hood.ipynb) · [agent + subagent orchestrator starter](modules/Module_4_Multi_Agent_Systems_Orchestration/agent_subagent_orchestrator_starter.ipynb)
+- [`modules/Module_3_Skills_Subagents_Product_Architecture/`](modules/Module_3_Skills_Subagents_Product_Architecture/README.md): skills, subagents, and the orchestrator pattern
+- [ReAct agent + agentic RAG](modules/Module_5_Multi_Agent_Systems_Orchestration/Rag_react/) · [how skills work under the hood](modules/Module_5_Multi_Agent_Systems_Orchestration/how_skills_work_under_the_hood.ipynb) · [agent + subagent orchestrator starter](modules/Module_5_Multi_Agent_Systems_Orchestration/agent_subagent_orchestrator_starter.ipynb)
 - [`MCP/`](MCP/): basic and SQLite MCP agent implementations
 - [`FDE-03-labs/Module_3/`](FDE-03-labs/Module_3/): the ReAct vs Router lab, in plain Python and in ADK (Colab notebooks, or `.py` files for VS Code)
 
@@ -268,31 +268,31 @@ First the GPU session: whether a model fits, how fast it answers, how many peopl
 
 📝 **Assignment:** [Assignment 3, Part A](FDE-03-assignments/Assignment_3_Agentic_RAG/): one ADK agent over your documents, your videos and the web.
 
-**Material in this repo:** [`modules/Module_3_Production_Agentic_RAG_AI_Systems/`](modules/Module_3_Production_Agentic_RAG_AI_Systems/README.md). [Module at a glance](modules/Module_3_Production_Agentic_RAG_AI_Systems/README.md#module-3-at-a-glance): a one-screen map of its five folders.
+**Material in this repo:** [`modules/Module_4_Production_Agentic_RAG_AI_Systems/`](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md). [Module at a glance](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md#module-3-at-a-glance): a one-screen map of its five folders.
 
-![Module mind map, Agentic RAG, Semantic Cache, Knowledge Graphs, and Moment RAG](modules/Module_3_Production_Agentic_RAG_AI_Systems/module-3-mindmap.png)
+![Module mind map, Agentic RAG, Semantic Cache, Knowledge Graphs, and Moment RAG](modules/Module_4_Production_Agentic_RAG_AI_Systems/module-4-mindmap.png)
 
 **🎬 Featured project: Moment RAG.** Agentic RAG on *video*. Ask a complex question and get a streamed, **cited** answer where every citation pops up the source YouTube episode at the **exact moment**, with a synced transcript. Pipeline: self-query → decompose → hybrid retrieve (dense + BM25 + HyDE questions, RRF) → cross-encoder re-rank → cited synthesis.
-[View documentation →](modules/Module_3_Production_Agentic_RAG_AI_Systems/Moment_RAG/README.md)
+[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Moment_RAG/README.md)
 
 ```bash
-cd modules/Module_3_Production_Agentic_RAG_AI_Systems/Moment_RAG
+cd modules/Module_4_Production_Agentic_RAG_AI_Systems/Moment_RAG
 pip install -r requirements.txt
 cp .env.example .env      # add OPENAI_API_KEY
 uvicorn app:app --reload  # open http://localhost:8000
 ```
 
 **📊 Featured project: RAG vs. Knowledge Graph comparison framework.** A Streamlit app that objectively compares RAG and KG approaches with LLM-based evaluation and interactive graph visualizations.
-[View documentation →](modules/Module_3_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs/README.md)
+[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs/README.md)
 
 ```bash
-cd modules/Module_3_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs
+cd modules/Module_4_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs
 python setup.py      # one-time setup
 streamlit run app.py
 ```
 
 **📏 Featured notebook: AI Evaluation Metrics.** A plain-English tour of the metrics used across every layer of an AI system: LLM quality & reasoning, RAG retrieval & generation, and full agent/multi-agent evaluation. No API keys, no model downloads, just the standard library doing the arithmetic so you can watch the numbers move.
-[View documentation →](modules/Module_3_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/modules/Module_3_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/AI_Eval_Metrics.ipynb)
+[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/AI_Eval_Metrics.ipynb)
 
 **🔎 Assignment 3, Part A.** One ADK agent over your documents, your videos and the web, measured against your own graded questions.
 
@@ -304,23 +304,23 @@ Coordinate agents, tools, and outside systems so multi-step workflows stay relia
 
 **Key topics:** one agent vs. many · topologies (orchestrator-worker, hierarchical, swarm, handoff) · **MCP** (tools), **A2A** (agent-to-agent), **ADK** (Google's framework) · shared state, memory & message passing · tracing and debugging multi-agent runs
 
-📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/) (coming soon)
+📖 **Companion:** [Module 5](https://companion.traversaal.ai/m4/)
 
 **Material in this repo:**
 - **Start here: [`FDE-03-labs/Module_5/README.md`](FDE-03-labs/Module_5/README.md)**: update your clone, set up once, then the exercise below (the orchestrator is optional).
 - [`FDE-03-labs/Module_5/sql_agent_demo/`](FDE-03-labs/Module_5/sql_agent_demo/): **the in-class build.** Your database behind MCP and two agents, the shape of Assignment 3 Part B; a notebook, then `adk web` in the browser.
 - [`FDE-03-labs/Module_5/customer_support_adk/`](FDE-03-labs/Module_5/customer_support_adk/): **optional, the system from the talk.** A shop's customer support orchestrator on ADK 2.0: an MCP server over the shop's database, two security agents over A2A, the orchestrator as a `Workflow`, memory across conversations, and an eval. OpenAI key only.
-- [`modules/Module_4_Multi_Agent_Systems_Orchestration/`](modules/Module_4_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system (the folder carries an older number; it is taught in Module 5).
+- [`modules/Module_5_Multi_Agent_Systems_Orchestration/`](modules/Module_5_Multi_Agent_Systems_Orchestration/README.md): how MCP, A2A, and ADK compose into one running system.
 
 ```bash
 cd FDE-03-labs/Module_5      # setup and the exercise: see its README
 ```
 
 **🛎️ Reference project: Advanced Customer Support Agent.** The production-shaped version the class lab is rebuilt from. A CLI support agent that ties all three protocols together: **ADK** defines the agents (Gemini 2.5 Flash), **A2A** runs the Security Judge and PII Masker as independent microservices, and **MCP Toolbox** exposes a PostgreSQL backend as tools. Wrapped in a multi-layer security pipeline (input sanitization → A2A security judge → DLP-based PII masking).
-[View documentation →](modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/README.md)
+[View documentation →](modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/README.md)
 
 ```bash
-cd modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK
+cd modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK
 pip install -r requirements.txt
 cp .env.example .env      # add Google Cloud + Mem0 keys
 python -m cs_agent.a2a.run_servers   # start the A2A servers, then run the CLI
@@ -336,11 +336,12 @@ Take agentic systems to production: deploy them, scale them, and keep them obser
 
 **Key topics:** deployment · scaling · production · observability under real traffic
 
-📖 **Companion:** [Module 6](https://companion.traversaal.ai/m5/)
+📖 **Companion:** [Module 6](https://companion.traversaal.ai/m5/): 6.1 [Voice AI](https://companion.traversaal.ai/m5/voice-agents/) (the [voice workshop](#specialization-workshop-voice-ai-agents)), 6.2 [Deployment](https://companion.traversaal.ai/m5/deployment/), 6.3 Why demos break in production
 
 **Material in this repo:**
+- [`modules/Module_6_Voice_Agents_Conversational_Systems/`](modules/Module_6_Voice_Agents_Conversational_Systems/README.md) and the class lab [`FDE-03-labs/Module_6_Voice_AI/`](FDE-03-labs/Module_6_Voice_AI/README.md): topic 6.1, Voice AI
 - [AI Infra on Kubernetes](fde-past-assignments/Bonus_AI_Infra_K8s/README.md): self-hosted model serving (vLLM on GKE) with manifests, a demo, and evals
-- [FDE Companion](https://companion.traversaal.ai), topic 6.1 *Why demos break in production*, with its client brief in [`fde-companion-kit/labs/m5-client-brief/`](fde-companion-kit/labs/m5-client-brief/)
+- [FDE Companion](https://companion.traversaal.ai), topic 6.3 *Why demos break in production*, with its client brief in [`fde-companion-kit/labs/m5-client-brief/`](fde-companion-kit/labs/m5-client-brief/)
 
 **🚀 Final project starts.** A problem of your choosing: your own problem statement, built and deployed, then demoed live on [Demo Day](#demo-day-showcase-your-final-project).
 
@@ -348,13 +349,13 @@ Take agentic systems to production: deploy them, scale them, and keep them obser
 
 ### Specialization workshop: Voice AI Agents
 
-A dedicated 3–4 hour live workshop where you build an open-source voice agent end to end, and survive real conversation.
+A dedicated 3–4 hour live workshop where you build an open-source voice agent end to end, and survive real conversation. It is topic 6.1 of [Module 6](#module-6-deployment--scaling).
 
 **Key topics:** the voice stack (STT → LLM → TTS) · turn-taking & end-of-turn detection · latency budgeting, streaming & barge-in · tool calling inside a voice loop · cascade vs. speech-to-speech architectures · benchmarking voice agents on cost, latency, and capability
 
-📖 **Companion:** Voice AI Agents workshop (coming soon)
+📖 **Companion:** [6.1 Voice AI](https://companion.traversaal.ai/m5/voice-agents/)
 
-**Material in this repo:** [`modules/Module_5_Voice_Agents_Conversational_Systems/`](modules/Module_5_Voice_Agents_Conversational_Systems/README.md)
+**Material in this repo:** [`modules/Module_6_Voice_Agents_Conversational_Systems/`](modules/Module_6_Voice_Agents_Conversational_Systems/README.md) · class lab: [`FDE-03-labs/Module_6_Voice_AI/`](FDE-03-labs/Module_6_Voice_AI/README.md)
 
 **🎙️ Workshop project: a voice agent.** Open-source: streaming STT → LLM → TTS with a knowledge router, evals, and telemetry, holding a real-time conversation.
 [Voice Agent spec →](fde-past-assignments/Assignment_2_voice_agent/)
@@ -448,7 +449,7 @@ Everything in this repo, a module, a project submission, a pull request, is held
 3. **Every rule cites the failure that created it.** A rule with no incident behind it is an opinion. Rules in this course carry IDs (`A1` tool errors surface, `A2` the loop finished rather than hit a cap, `R2` forbidden tools were not called, `E2` declared eval thresholds met, `B1`–`B3` token, latency, and cost budgets, `P1` a human read the trajectory) and each cites the real incident that made it a rule.
 4. **Gates run in order, and each one blocks.** Static checks, then the declared contract, then a smoke run, then the trajectory, then the eval, then a human. Cheap and deterministic first; expensive and human last. Nothing downstream runs on upstream garbage.
 
-The [previous cohort's search-engine spec, section 13](modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) (from the previous cohort) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
+The [previous cohort's search-engine spec, section 13](modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) (from the previous cohort) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
 
 ### How to give feedback that helps
 

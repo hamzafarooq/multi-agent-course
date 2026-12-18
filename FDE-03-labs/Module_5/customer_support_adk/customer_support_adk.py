@@ -27,7 +27,7 @@ Setup: see README.md. Start the two security agents first, in a second terminal:
 # | ADK **`Workflow`** | The fixed wiring: which step runs after which, and where a "no" goes | The order of the checks is code, so no prompt can talk its way past one |
 # | ADK **`Agent`** | The support agent itself: a model, an instruction, tools | The only step that makes open-ended decisions |
 #
-# This rebuilds an older version of this lab (`modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK`)
+# This rebuilds an older version of this lab (`modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK`)
 # on ADK 2.0. About 900 lines of hand-written A2A code became two ADK calls, and Postgres plus a Node server
 # became one small Python MCP server over SQLite.
 #

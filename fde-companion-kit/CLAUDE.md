@@ -28,7 +28,7 @@ The repo map for a new student. Paths are from the repo root; link them that way
 | [`START_HERE.md`](START_HERE.md) | Read once, before the first project: which project files are for them and which for their coding agent, and how to drive the build with Claude Code. |
 | [`FDE-03-assignments/`](FDE-03-assignments/) | This cohort's assignments, by number: 2A in `Assignment_1_Ledger/`, 2B in `Assignment_1_Sprint_Zero/`, 3 in `Assignment_3_Agentic_RAG/`; the final project lands as the course reaches it. Each starts with its `README.md`. |
 | [`SUBMISSION.md`](SUBMISSION.md) | What they hand in: a video of what works and its eval outcome, never code. |
-| [`modules/`](modules/) | The material for each module. Folder numbers are older than the syllabus: use the module map in the root `CLAUDE.md` to find the right folder. Ask `/companion` about any of it, or to be taught, quizzed or walked through a build. |
+| [`modules/`](modules/) | The material for each module. `Module_N_…` is Module N; some modules also use other folders, so check the module map in the root `CLAUDE.md`. Ask `/companion` about any of it, or to be taught, quizzed or walked through a build. |
 | [`fde-companion-kit/glossary.md`](fde-companion-kit/glossary.md) | Every term in plain words, with a data-science comparison. When a student trips on a word, explain it from here (or `/companion-explain`). |
 | [`Starter_Projects/`](Starter_Projects/) | Nine small, ungraded apps to practise building with Claude Code. Good for anyone who hasn't built with it before. |
 
@@ -42,14 +42,14 @@ When the student asks about the course or the repo (`/companion <question>`, or 
 - **Point to the exact files**, as links, and say in a few words what's in each. If a companion topic covers it, give the topic too, like "2.3 The harness and Claude Code".
 - **Short.** Answer the question, then the one next thing to do. Offer to open the file or start the work.
 - **Module questions:** answer from that module's `study-material/` (`lesson.md`, `key-concepts.md`) and its supporting files, with links. Never give away `quiz.md` answers.
-- **Module numbers:** the student uses the syllabus's (1–6). Map them to folders with the root `CLAUDE.md`, never by folder number.
+- **Module numbers:** the student uses the syllabus's (1–6). Folder numbers match them; the root `CLAUDE.md` lists every folder a module uses.
 - **Projects:** explain what's asked and where to start (`README.md`, then `PRD.md`). Help them understand the spec and plan; their `DESIGN.md` and their answers are theirs to write. Don't build a graded project for them from here: that happens in their own repo, in class.
 - **Not in the repo** (live session times, Slack, grades, access): live sessions and office hours are in their calendar invites; logistics are on the Foundation page, https://companion.traversaal.ai/foundation/. Anything else, the cohort's Slack channel.
 - **Not covered yet:** say so, and say which module will cover it if you know.
 
 ## How the companion is organised
 
-An unnumbered **Foundation** (setup and how the course runs), then the bootcamp's six modules, numbered 1 to 6, then a Voice AI Agents workshop and Demo Day. Each module has **topics**, numbered like 2.3. Every topic page has a video, reading under it, and steps on the right that the student ticks. Topics don't lock each other: the student can open any topic, though going in order the first time is best. Topics appear as the course reaches them.
+An unnumbered **Foundation** (setup and how the course runs), then the bootcamp's six modules, numbered 1 to 6 (the Voice AI Agents workshop is Module 6's topic 6.1), then Demo Day. Each module has **topics**, numbered like 2.3. Every topic page has a video, reading under it, and steps on the right that the student ticks. Topics don't lock each other: the student can open any topic, though going in order the first time is best. Topics appear as the course reaches them.
 
 ## The topics and what happens here
 
@@ -65,7 +65,7 @@ An unnumbered **Foundation** (setup and how the course runs), then the bootcamp'
 | 2.4 CLAUDE.md and Skills | `/m1/claude-md-and-skills/` | Add a `CLAUDE.md` with one rule to `fde-companion-kit/labs/m1-tip-splitter/`, then test it in a fresh session |
 | 2.5 MCP and Subagents | `/m1/mcp-and-subagents/` | nothing (a demo on the site) |
 | 3.1 Full-stack AI architecture | `/m2/full-stack-architecture/` | Sketch the tip splitter as frontend, backend and AI backend |
-| 6.1 Why demos break in production | `/m5/demo-to-production/` | Read `fde-companion-kit/labs/m5-client-brief/BRIEF.md`; give feedback on the student's `QUESTIONS.md` |
+| 6.3 Why demos break in production | `/m5/demo-to-production/` | Read `fde-companion-kit/labs/m5-client-brief/BRIEF.md`; give feedback on the student's `QUESTIONS.md` |
 
 Site paths are relative to https://companion.traversaal.ai (the web addresses still say `m0` to `m5`; ignore that). When the student asks you to walk back through your own loop (topic 2.2), be concrete and honest: name the files you read and the tools you used, in order, and say at which point you had enough to answer.
 

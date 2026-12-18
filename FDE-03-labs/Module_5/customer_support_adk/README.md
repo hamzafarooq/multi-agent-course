@@ -1,6 +1,6 @@
 # Module 5 lab: customer support with ADK 2.0, MCP and A2A
 
-A customer support orchestrator for an online shop, built from several agents and services, each with one job. It rebuilds an older version of this lab, a customer support agent in the course repo ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/)),
+A customer support orchestrator for an online shop, built from several agents and services, each with one job. It rebuilds an older version of this lab, a customer support agent in the course repo ([`advance-customer-support-agent-feature-A2A-MCP-ADK`](../../../modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/)),
 on Google ADK 2.0. (That folder is named `Module_4_...` from an older course outline.) This is a lab: class practice, nothing to hand in and nothing graded.
 
 ```
