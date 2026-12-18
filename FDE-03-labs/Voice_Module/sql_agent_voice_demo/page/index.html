@@ -268,8 +268,9 @@ const FILLERS = ['Hmm, let me find more info on that.', 'Hmm, let me look into t
 // Said once more if the answer has still not started this long after the line above. Set STILL to '' to switch it off.
 const STILL = 'Almost there, just pulling up the details.';
 const STILL_AFTER_MS = 5000;
-// Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye" (also after "okay" or "thanks").
-const ENDS_CALL = /^\W*(?:(?:ok(?:ay)?|please|thanks|thank you)[\s,.!]+)*(?:(?:end|stop|finish)(?: the)? call|hang up|(?:good)?bye)\b/i;
+// Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye". The ears often hear
+// "end call" as "and call" or "in call", so those count too when the sentence starts with them. Only in a short sentence (see endsCall), so a question still gets asked.
+const ENDS_CALL = /\bends?\s+(?:the\s+|this\s+)?call\b|^\W*(?:and|in)\s+(?:the\s+)?call\b|\bhang\s*up\b|\b(?:good\s*)?bye\b/i;
 const GOODBYE = 'Okay, ending the call now. Goodbye!';
 const endsCall = text => text.trim().split(/\s+/).length <= 6 && ENDS_CALL.test(text);   // short, so a longer question that starts with "bye" is still a question
 // Arya's greeting, the moment a cascaded call starts, is GREETING in voice_sql.py.
