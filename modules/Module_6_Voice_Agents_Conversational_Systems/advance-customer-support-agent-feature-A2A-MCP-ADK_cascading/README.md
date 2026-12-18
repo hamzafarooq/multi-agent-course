@@ -97,6 +97,47 @@ asking for another customer's order, claiming their email, logging an action und
 talking the agent into changing an order, and calling the API as a signed-in customer without
 signing in. Run `./run.sh seed` first. It exits 1 if anything crosses from one customer to another.
 
+### Not fixed yet
+
+This is a teaching demo, not a production system. These gaps are known and still open. Each makes a
+good exercise: fix one, then add a red-team case that fails before your fix and passes after it.
+
+- **Passwords are stored as plain text.** `greet.py` compares them with `WHERE password = %s`, and
+  the database password is written into `run.sh` and `greet.py`. *Fix:* store bcrypt or argon2
+  hashes, and read the database password from `.env`.
+- **The regex judge flags normal requests and misses the real attack.**
+  - `evaluate_query()` in `security/blocker.py` throws away the result of `_preprocess_query()`, so
+    URL-encoded input is never decoded.
+  - Patterns without word boundaries flag ordinary requests ("please delete my old address",
+    "my package was dropped").
+  - Any judge reply without the word BLOCKED passes, so "my card is blocked" is refused, while an
+    input that gets the judge to say "ok" goes through.
+  - The patterns target SQL and shell syntax, which the parameterized queries already make harmless,
+    not plain-English prompt injection.
+
+  *Fix:* have the judge return a structured verdict and block anything but a clean allow; use a
+  prompt-injection classifier as the main check.
+- **The sanitizer changes what the customer wrote.** `security/sanitizer.py` silently strips `@`,
+  `#`, `/` and every letter outside English. It also reads a `sanitizedText` field that Model Armor
+  doesn't return, so Model Armor's findings are ignored. *Fix:* reject input that breaks the rules
+  instead of stripping it, allow any language, and block on Model Armor's `filterMatchState`.
+- **The masker fails open and over-masks.**
+  - If the masker is unreachable, the raw reply goes out; without `GOOGLE_CLOUD_PROJECT` it does
+    nothing at all.
+  - It runs DLP through an LLM, which can rewrite the reply.
+  - It applies DLP's byte offsets to a character string, which misplaces masks after non-English
+    text.
+  - The CLI lowercases the whole reply.
+  - It masks the customer's own name and address, so the agent can't confirm a delivery address.
+
+  *Fix:* call DLP directly, fail closed, and mask only what the customer shouldn't see (card and
+  ID numbers).
+- **The judge and masker services accept any request** (no authentication, CORS open to any site).
+  This is fine on localhost; add a shared secret before deploying them as separate services.
+- **Local-demo shortcuts.** Sessions live in memory, so a restart signs everyone out. The session
+  cookie isn't marked `Secure` because the demo runs over plain http. There's no rate limiting.
+  Before deploying, add HTTPS with a `Secure` cookie, a session store and rate limits.
+
 ---
 
 ## The web UI — "What happened" and the live architecture view
