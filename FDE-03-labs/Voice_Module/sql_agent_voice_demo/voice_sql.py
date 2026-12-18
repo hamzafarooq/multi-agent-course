@@ -83,7 +83,7 @@ VOICE_CHARACTER = ("The same speaker in every sentence: one warm, relaxed voice,
 PORT = 8766
 
 # Arya greets first, the moment a call starts: the page plays this line (cascaded), the speech model says it (speech to speech).
-GREETING = "Hello, I'm Arya. How can I help you today?"
+GREETING = "Hello... I'm Arya. How can I help you today?"   # the page pauses at the "...": see GREETING_PAUSE_MS there
 PERSONA = f"""
 Your name is Arya. Every call opens with you saying: "{GREETING}" You have already said it, so never say your
 name or "how can I help" again unless they ask who you are. If they greet you, answer briefly and warmly in a few words,

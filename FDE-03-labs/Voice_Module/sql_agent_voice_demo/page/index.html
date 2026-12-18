@@ -273,6 +273,7 @@ const FILLERS = ['Hmm, let me find more info on that.', 'Hmm, let me look into t
 // Said once more if the answer has still not started this long after the line above. Set STILL to '' to switch it off.
 const STILL = 'Almost there, just pulling up the details.';
 const STILL_AFTER_MS = 5000;
+const GREETING_PAUSE_MS = 500;   // the gap at the "..." in Arya's greeting: "Hello... I'm Arya"
 // Saying one of these on a call ends it: "end call", "end the call", "hang up", "bye", "goodbye". The ears often hear
 // "end call" as "and call" or "in call", so those count too when the sentence starts with them. Only in a short sentence (see endsCall), so a question still gets asked.
 const ENDS_CALL = /\bends?\s+(?:the\s+|this\s+)?call\b|^\W*(?:and|in)\s+(?:the\s+)?call\b|\bhang\s*up\b|\b(?:good\s*)?bye\b/i;
@@ -414,8 +415,12 @@ for (const phrase of FILLERS) fillerSound[phrase] = preload(phrase, 'warm and he
 if (STILL) fillerSound[STILL] = preload(STILL, 'warm and reassuring');
 fillerSound[GOODBYE] = preload(GOODBYE, 'warm and friendly');
 // The greeting: its words from the server, its sound made now, so it plays the instant a call starts
+// Said in parts split at "...", with GREETING_PAUSE_MS between them, so the pause is the same every time
 const greeting = fetch('/greeting').then(reply => reply.json())
-  .then(async ({ text }) => ({ text, url: await preload(text, 'warm and welcoming') }))
+  .then(async ({ text }) => ({
+    text,
+    urls: await Promise.all(text.split('...').map(part => part.trim()).filter(Boolean).map(part => preload(part, 'warm and welcoming'))),
+  }))
   .catch(() => null);
 
 // What the call bar says while the agents work, step by step
@@ -743,12 +748,16 @@ async function greet() {   // Arya speaks first. Talk over it and it stops, like
   const hello = await greeting;
   if (turn !== me || !hello) return;
   me.nodes.push(say('agent', hello.text));
-  if (!hello.url) return void (turn = null);   // no sound: the words on screen are enough
-  const audio = new Audio(hello.url);
-  audio.defaultPlaybackRate = audio.playbackRate = SPEED;
-  me.players.push(audio);
-  audio.addEventListener('playing', () => stage('speaking'), { once: true });
-  await playOne(me, audio, true);
+  if (!hello.urls.every(Boolean)) return void (turn = null);   // no sound: the words on screen are enough
+  for (const [i, url] of hello.urls.entries()) {
+    if (i) await new Promise(wait => setTimeout(wait, GREETING_PAUSE_MS));   // the "..."
+    if (turn !== me) return;   // you started talking: the greeting stops
+    const audio = new Audio(url);
+    audio.defaultPlaybackRate = audio.playbackRate = SPEED;
+    me.players.push(audio);
+    audio.addEventListener('playing', () => stage('speaking'), { once: true });
+    await playOne(me, audio, true);
+  }
   if (turn === me) { turn = null; rest(); }
 }
 
