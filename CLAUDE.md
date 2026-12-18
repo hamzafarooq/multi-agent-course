@@ -22,7 +22,7 @@ file fully before responding to anything course-related.
   module and previews this one, for a ~15-min review before a live class (see `warmup` skill).
 - **Definitions:** `reference/glossary.md` is the source of truth for terminology.
 - **Deep dives:** other files in `reference/`.
-- **Reference app:** `modules/Module_1_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
+- **Reference app:** `modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
 - **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is Assignment 2A, the procurement audit planner (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`); `Assignment_1_Sprint_Zero/` is 2B; `Assignment_3_Agentic_RAG/` is Assignment 3.
 - **Cohort 3 labs:** class practice, nothing graded, in `FDE-03-labs/` (the cohort's number, never the module's), one folder per module: `Module_3/` holds the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`; `Module_5/customer_support_adk/` is the customer support orchestrator on ADK 2.0 (MCP, A2A, a `Workflow`, memory). The GPU session notebooks are in `FDE-03-labs/Module_4/`. A new module's lab goes in `FDE-03-labs/Module_N/`.
 - **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the voice agent spec, and the Module 6 infra lab).
@@ -56,33 +56,33 @@ https://companion.traversaal.ai, is used before day one and throughout the cours
 When the learner types `/companion` or `/companion-explain`, or asks about a companion topic
 (numbered like 2.3), follow `fde-companion-kit/CLAUDE.md`.
 
-**Module folders still carry the 2026-03 names.** When the learner names a module by number, use
-this map — not the folder number — to find the material:
+**Module folders carry this cohort's numbers** (renumbered 2026-12-18): `Module_N_…` is Module N.
+The folder names after the number are older titles, and some modules draw on more than one folder,
+so when the learner names a module by number, use this map to find the material. A learner with an
+old path (from before the renumbering) maps it by folder: old 1 → 2, 2 → 3, 3 → 4, 4 → 5, 5 → 6, 6 → 1.
 
 1. **Welcome to the World of FDEs** — the FDE role, leading without authority, communication,
    landing the role. No module folder: teach from the companion's Module 1 and `fde-companion-kit/`;
-   `Module_6_Leading_AI_Systems_Across_Teams` is optional reading on leadership. Assignment 1, and Assignment 2 starts.
+   `Module_1_Leading_AI_Systems_Across_Teams` is optional reading on leadership. Assignment 1, and Assignment 2 starts.
 2. **Agent Loop, Harness & System Design** — the agent loop, the harness, AI system design, evals
-   and observability from day one. Folder: `Module_1_Agent_Foundations_Harness_System_Design`
+   and observability from day one. Folder: `Module_2_Agent_Foundations_Harness_System_Design`
    (Alex reference app; the previous cohort's search-engine spec as a worked example). Assignment 2 (continues).
 3. **Building Your Own Harness, ReAct Agents, MCP & ADK** — from Claude Code to your own harness,
-   design trade-offs, skills and subagents. Folders: `Module_2_Skills_Subagents_Product_Architecture`
-   (incl. Sprint Zero), plus `Module_4_Multi_Agent_Systems_Orchestration/Rag_react/`, its two
+   design trade-offs, skills and subagents. Folders: `Module_3_Skills_Subagents_Product_Architecture`
+   (incl. Sprint Zero), plus `Module_5_Multi_Agent_Systems_Orchestration/Rag_react/`, its two
    notebooks, and the root `MCP/` folder.
 4. **RAG and LLM Deployment Deep Dive** — 4.1 the GPU session, 4.2 multimodal agentic RAG across
    documents and video, golden datasets. Memory is
-   taught in Module 5. Folder: `Module_3_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
+   taught in Module 5. Folder: `Module_4_Production_Agentic_RAG_AI_Systems` (incl. Moment_RAG and
    Evaluation_and_Guardrails). Topic 4.1 is **the GPU session** (fitting, speed, serving and
    quantizing a model), notebooks in `FDE-03-labs/Module_4/`. Assignment 3, Part A.
-
-   > Folder numbers are not module numbers: `Module_3_…` is Module 4 and `Module_4_…` is Module 5.
-   > Always name the module by its syllabus number.
 5. **Multi-agent Systems with MCP, A2A, and Orchestration** — coordination, A2A, shared state,
-   observability. Folder: `Module_4_Multi_Agent_Systems_Orchestration`. Assignment 3, Part B.
-6. **Deployment & Scaling** — deploy, scale, stay observable under real traffic. No module folder:
-   teach from `fde-past-assignments/Bonus_AI_Infra_K8s/` and companion topic 6.1. The final project starts.
-- **Workshop: Voice AI Agents** — STT → LLM → TTS, turn-taking, latency, cascade vs. speech-to-speech.
-  Folder: `Module_5_Voice_Agents_Conversational_Systems`. Project: a voice agent.
+   observability. Folder: `Module_5_Multi_Agent_Systems_Orchestration`. Assignment 3, Part B.
+6. **Deployment & Scaling, with Voice AI** — 6.1 **Voice AI** (the voice workshop): STT → LLM → TTS,
+   turn-taking, latency, cascade vs. speech-to-speech. Folder: `Module_6_Voice_Agents_Conversational_Systems`,
+   class lab in `FDE-03-labs/Module_6_Voice_AI/`. Project: a voice agent. 6.2 **Deployment**: deploy,
+   scale, stay observable under real traffic; no folder, teach from `fde-past-assignments/Bonus_AI_Infra_K8s/`
+   and companion topic 6.2. 6.3 Why demos break in production. The final project starts.
 - **Demo Day** — the closing session: showcase, evaluate, feedback, next steps. The final project is
   demoed live and graded against its rubric. Folder: `Module_7_Demo_Day` (a README brief).
 
@@ -94,11 +94,12 @@ live in that module's `study-material/` subfolder, alongside the module's suppor
 files and pull in the supporting material for hands-on work. Copy `modules/_TEMPLATE/` (whose
 five files become the module's `study-material/`) when adding a new module.
 
-> Note (by folder): `Module_1`, `Module_2`, `Module_4`, and `Module_5` have the full
-> `study-material/` set. `Module_3` has rich supporting material (notebooks, apps, READMEs) but its
-> teaching files are not yet authored — teach from its README and the folder READMEs. `Module_6`'s
-> `study-material/` is a filled-in template awaiting authoring; `Module_7` is a README brief only.
-> Syllabus Modules 1 and 6 have no `study-material/` yet — teach from the sources listed above.
+> Note (by folder): `Module_2`, `Module_3`, `Module_5`, and `Module_6` have the full
+> `study-material/` set (Module 6's covers 6.1 Voice AI only). `Module_4` has rich supporting material
+> (notebooks, apps, READMEs) but its teaching files are not yet authored — teach from its README and
+> the folder READMEs. `Module_1`'s `study-material/` (leadership, optional reading) is a filled-in
+> template awaiting authoring; `Module_7` is a README brief only. Module 1's core and 6.2 Deployment
+> have no `study-material/` yet — teach from the sources listed above.
 
 ## Teaching style
 

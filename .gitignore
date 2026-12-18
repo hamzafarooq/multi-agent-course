@@ -12,7 +12,7 @@ __pycache__/
 .venv/
 venv/
 market-sizing-sdk/
-modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/handoff.md
+modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/handoff.md
 
 # Handoffs (local working notes)
 fde-past-assignments/handoff.md
@@ -44,11 +44,11 @@ modules/2026-03/
 AUTHORING.md
 
 # Module 3 staging copy — promoted into the canonical notebooks, kept locally only
-modules/Module_3_Production_Agentic_RAG_AI_Systems/updated-code/
+modules/Module_4_Production_Agentic_RAG_AI_Systems/updated-code/
 
 # Module 3 notebook run artifacts
-modules/Module_3_Production_Agentic_RAG_AI_Systems/cache.json
-modules/Module_3_Production_Agentic_RAG_AI_Systems/rag_cache.json
-modules/Module_3_Production_Agentic_RAG_AI_Systems/**/qdrant_data/.lock
+modules/Module_4_Production_Agentic_RAG_AI_Systems/cache.json
+modules/Module_4_Production_Agentic_RAG_AI_Systems/rag_cache.json
+modules/Module_4_Production_Agentic_RAG_AI_Systems/**/qdrant_data/.lock
 
 .github/scripts/node_modules/

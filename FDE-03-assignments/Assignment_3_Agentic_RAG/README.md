@@ -16,7 +16,7 @@ It puts together:
 | From | You use it here for |
 |---|---|
 | Module 3: ReAct and ADK 2.0 ([lab](../../FDE-03-labs/Module_3/ReAct_vs_Router_py/)) | The agent and its loop |
-| Module 4: RAG over documents and video (the MomentSearch session; material in [`modules/Module_3_Production_Agentic_RAG_AI_Systems/`](../../modules/Module_3_Production_Agentic_RAG_AI_Systems/), the repo's folder for Module 4) | Two of its search tools |
+| Module 4: RAG over documents and video (the MomentSearch session; material in [`modules/Module_4_Production_Agentic_RAG_AI_Systems/`](../../modules/Module_4_Production_Agentic_RAG_AI_Systems/), the repo's folder for Module 4) | Two of its search tools |
 | Module 3: Phoenix | A trace of every run |
 | Module 5: MCP ([SQLite example](../../MCP/mcp-sqlite-agent-implementation/)) | Your database, in Part B |
 

@@ -12,7 +12,7 @@ question put to the problem before the next is asked. The detail is what falls o
 questions are asked in the right order.
 
 The house pattern was extracted from LUMINA
-(`modules/Module_1_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/`). Use it as the
+(`modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/`). Use it as the
 worked example for voice and file shapes, not as a template to copy: a different problem gives
 different answers to the same questions. `references/00-how-lumina-happened.md` shows each
 move done once, for real.
