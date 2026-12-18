@@ -1,7 +1,7 @@
 <div align="center">
 
-# 🤖 Forward Deployed Engineering Bootcamp
-### Build production AI systems, from first agent to deployed final project
+# Forward Deployed Engineering Bootcamp
+### Build production AI agents, from your first agent loop to a deployed final project
 
 **Six weeks to become a forward deployed engineer: learn how harnesses work, build a search and RAG agent, grow it into a multi-agent system with evals throughout, then ship a final project on a real problem of your choosing.**
 
@@ -15,17 +15,17 @@
 &nbsp;
 [![Built with Claude](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 
-[**FDE Bootcamp on Maven**](https://maven.com/boring-bot/ai-system-design) · [**Companion**](https://companion.traversaal.ai) · [**Curriculum**](#course-curriculum) · [**The assignments**](#the-assignments) · [**What you'll build**](#what-youll-build) · [**Learn with Claude**](#learn-with-claude-ai-tutor)
+[**FDE Bootcamp on Maven**](https://maven.com/boring-bot/ai-system-design) · [**Companion**](https://companion.traversaal.ai) · [**Curriculum**](#course-curriculum) · [**The assignments**](#the-assignments) · [**What you'll build**](#what-youll-build) · [**Learn with Claude**](#learn-with-claude-ai-tutor) · [**FAQ**](#frequently-asked-questions)
 
 <img width="1000" alt="Forward Deployed Engineering Bootcamp, cohort 2026-04 course outline: six modules (Module 6 is Voice AI, then Deployment and Scaling), Demo Day, three assignments, the final project and the voice agent" src="assets/course-outline-2026-04.png" />
 
-**Cohort 2026-04 · starts Nov 14, 2026 · 7 live sessions · 3 assignments + a final project + a voice agent · closing with Demo Day**
+**Cohort 2026-04 · started Nov 14, 2026 · 7 live sessions · 3 assignments + a final project + a voice agent · closing with Demo Day**
 
 </div>
 
 ---
 
-Welcome to the official course repository for the **Forward Deployed Engineering Bootcamp** ([★ 4.9 from 87 ratings on Maven](https://maven.com/boring-bot/ai-system-design)): all the code, notebooks, exercises, and project specs used throughout the course.
+This is the official course repository for the **Forward Deployed Engineering (FDE) Bootcamp**, a six-week live course on [Maven](https://maven.com/boring-bot/ai-system-design) taught by [Hamza Farooq](https://www.linkedin.com/in/hamzafarooq/) of [Traversaal.ai](https://traversaal.ai) ([★ 4.9 from 87 ratings](https://maven.com/boring-bot/ai-system-design)). It holds the code, notebooks, labs and project briefs for building production AI agents: the agent loop and harness (with Claude Code), ReAct agents, MCP, Google ADK and A2A, agentic RAG over documents and video, multi-agent systems, real-time voice agents, and deployment and scaling, with evals and observability in every project. The repo is public, so anyone can clone it and work through the material; enrolled students also get the live sessions, feedback on their projects and the [FDE Companion](https://companion.traversaal.ai).
 
 Six modules teach the concepts; the assignments and a final project make you ship them. **6.1 Voice AI**, a 4-hour live session in Module 6, adds a voice agent, **telemetry, observability, and evaluations** run underneath every assignment from the first one on, and the course closes with **Demo Day**, where you demo your final project live. The **[FDE Companion](https://companion.traversaal.ai)** goes alongside every module.
 
@@ -35,9 +35,25 @@ Six modules teach the concepts; the assignments and a final project make you shi
 > [`2026-02`](https://github.com/hamzafarooq/multi-agent-course/tree/2026-02), and `2026-01` before it.
 > Clone `main` unless you are deliberately looking at history.
 
-## Why Forward Deployed Engineering?
+## Key facts
 
-Modern AI builders need more than model skills.
+| | |
+|---|---|
+| **What it is** | A six-week live bootcamp on building and shipping production AI agents, for engineers who want to work as forward deployed engineers |
+| **Format** | Seven live sessions on Maven: six modules, a 4-hour Voice AI session (topic 6.1), then Demo Day |
+| **Who it's for** | Engineers who already write Python and have called an LLM API |
+| **What you ship** | Three assignments, a voice agent, and a final project on a problem you choose, each graded on a demo video and an eval from a real run |
+| **Main tools** | Claude Code, Google ADK, MCP, A2A, OpenAI and Gemini models, Arize Phoenix, LiveKit, vLLM on Kubernetes |
+| **Instructor** | Hamza Farooq, founder and CEO of Traversaal.ai; formerly at Google and Walmart Labs; adjunct professor at UCLA and UMN |
+| **Rating** | ★ 4.9 from 87 ratings on Maven |
+| **Current cohort** | 2026-04, started Nov 14, 2026 |
+| **This repo** | Public. Clone it and work through it on your own, or with a coding agent as your tutor (`/companion` in Claude Code, [`AGENTS.md`](AGENTS.md) for others) |
+
+## What is a forward deployed engineer?
+
+A **forward deployed engineer (FDE)** is a software engineer who works inside a client's business. They sit with the people who have the problem, find the workflow that costs the most, and build and ship the software that fixes it, usually on the client's own systems. The title comes from Palantir. AI companies, OpenAI and Anthropic among them, now hire FDEs to put models into their customers' production systems, so the job needs agents, retrieval, evals and deployment as much as it needs client skills.
+
+### Why the role needs more than model skills
 
 - **Roles are converging.** AI work now requires system design and production skills, not just prompts.
 - **FDEs need AI depth.** Agents, RAG, voice, and orchestration are becoming the core of the job.
@@ -78,7 +94,7 @@ Modern AI builders need more than model skills.
 6. [Module 6: Deployment & Scaling](#module-6-deployment--scaling), with [6.1 Voice AI](#61-voice-ai)
 7. [Demo Day: showcase your final project](#demo-day-showcase-your-final-project)
 
-**Also on this page:** [The FDE Companion](#the-fde-companion-before-day-one-and-throughout) · [The assignments](#the-assignments) · [How to use this repo](#how-to-use-this-repo) · [What you'll build](#what-youll-build) · [Sprint Zero](#full-stack-projects) · [Starter Projects](#starter-projects) · [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback) · [Start here](START_HERE.md) · [How to submit](SUBMISSION.md)
+**Also on this page:** [The FDE Companion](#the-fde-companion-before-day-one-and-throughout) · [The assignments](#the-assignments) · [How to use this repo](#how-to-use-this-repo) · [What you'll build](#what-youll-build) · [Sprint Zero](#full-stack-projects) · [Starter Projects](#starter-projects) · [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback) · [Topics and tools](#topics-and-tools-covered) · [FAQ](#frequently-asked-questions) · [Start here](START_HERE.md) · [How to submit](SUBMISSION.md)
 
 ### 🗺️ Course at a glance
 
@@ -269,12 +285,12 @@ First the GPU session: whether a model fits, how fast it answers, how many peopl
 
 📝 **Assignment:** [Assignment 3, Part A](FDE-03-assignments/Assignment_3_Agentic_RAG/): one ADK agent over your documents, your videos and the web.
 
-**Material in this repo:** [`modules/Module_4_Production_Agentic_RAG_AI_Systems/`](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md). [Module at a glance](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md#module-3-at-a-glance): a one-screen map of its five folders.
+**Material in this repo:** [`modules/Module_4_Production_Agentic_RAG_AI_Systems/`](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md). [Module at a glance](modules/Module_4_Production_Agentic_RAG_AI_Systems/README.md#module-4-at-a-glance): a one-screen map of its five folders.
 
 ![Module mind map, Agentic RAG, Semantic Cache, Knowledge Graphs, and Moment RAG](modules/Module_4_Production_Agentic_RAG_AI_Systems/module-4-mindmap.png)
 
 **🎬 Featured project: Moment RAG.** Agentic RAG on *video*. Ask a complex question and get a streamed, **cited** answer where every citation pops up the source YouTube episode at the **exact moment**, with a synced transcript. Pipeline: self-query → decompose → hybrid retrieve (dense + BM25 + HyDE questions, RRF) → cross-encoder re-rank → cited synthesis.
-[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Moment_RAG/README.md)
+[Read the Moment RAG docs →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Moment_RAG/README.md)
 
 ```bash
 cd modules/Module_4_Production_Agentic_RAG_AI_Systems/Moment_RAG
@@ -284,7 +300,7 @@ uvicorn app:app --reload  # open http://localhost:8000
 ```
 
 **📊 Featured project: RAG vs. Knowledge Graph comparison framework.** A Streamlit app that objectively compares RAG and KG approaches with LLM-based evaluation and interactive graph visualizations.
-[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs/README.md)
+[Read the RAG vs. Knowledge Graph docs →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs/README.md)
 
 ```bash
 cd modules/Module_4_Production_Agentic_RAG_AI_Systems/Knowledge_Graphs
@@ -293,7 +309,7 @@ streamlit run app.py
 ```
 
 **📏 Featured notebook: AI Evaluation Metrics.** A plain-English tour of the metrics used across every layer of an AI system: LLM quality & reasoning, RAG retrieval & generation, and full agent/multi-agent evaluation. No API keys, no model downloads, just the standard library doing the arithmetic so you can watch the numbers move.
-[View documentation →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/AI_Eval_Metrics.ipynb)
+[Read the AI evaluation metrics docs →](modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/README.md) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hamzafarooq/multi-agent-course/blob/main/modules/Module_4_Production_Agentic_RAG_AI_Systems/Evaluation_and_Guardrails/AI_Eval_Metrics.ipynb)
 
 **🔎 Assignment 3, Part A.** One ADK agent over your documents, your videos and the web, measured against your own graded questions.
 
@@ -318,7 +334,7 @@ cd FDE-03-labs/Module_5      # setup and the exercise: see its README
 ```
 
 **🛎️ Reference project: Advanced Customer Support Agent.** The production-shaped version the class lab is rebuilt from. A CLI support agent that ties all three protocols together: **ADK** defines the agents (Gemini 2.5 Flash), **A2A** runs the Security Judge and PII Masker as independent microservices, and **MCP Toolbox** exposes a PostgreSQL backend as tools. Wrapped in a multi-layer security pipeline (input sanitization → A2A security judge → DLP-based PII masking).
-[View documentation →](modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/README.md)
+[Read the customer support agent docs →](modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/README.md)
 
 ```bash
 cd modules/Module_5_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK
@@ -450,7 +466,7 @@ Everything in this repo, a module, a project submission, a pull request, is held
 3. **Every rule cites the failure that created it.** A rule with no incident behind it is an opinion. Rules in this course carry IDs (`A1` tool errors surface, `A2` the loop finished rather than hit a cap, `R2` forbidden tools were not called, `E2` declared eval thresholds met, `B1`–`B3` token, latency, and cost budgets, `P1` a human read the trajectory) and each cites the real incident that made it a rule.
 4. **Gates run in order, and each one blocks.** Static checks, then the declared contract, then a smoke run, then the trajectory, then the eval, then a human. Cheap and deterministic first; expensive and human last. Nothing downstream runs on upstream garbage.
 
-The [previous cohort's search-engine spec, section 13](modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) (from the previous cohort) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
+The [previous cohort's search-engine spec, section 13](modules/Module_2_Agent_Foundations_Harness_System_Design/Assignment_1_Lumina/SPEC.md#13--quality-bar-how-done-is-proven) is the worked example: the declared `expectations.json`, the run-log shape, the six gates, and the rubric rows mapped to rule IDs.
 
 ### How to give feedback that helps
 
@@ -472,6 +488,58 @@ Whether you are reviewing a classmate's final project or opening an issue on thi
 - [ ] The precedents you wrote are true.
 
 That last box is the whole system.
+
+---
+
+## Topics and tools covered
+
+**Concepts:** forward deployed engineering · leading without authority · the agent loop · harness engineering (tools, context, permissions, memory) · ReAct agents · skills and sub-agents · the orchestrator pattern · AI system design · agentic RAG · hybrid retrieval (BM25 + dense, RRF fusion) · HyDE · cross-encoder re-ranking · semantic caching · knowledge graphs · video RAG · golden datasets and evals · guardrails · multi-agent topologies · agent memory · tracing and observability · GPU sizing and model serving · deployment and scaling · real-time voice agents (STT → LLM → TTS, turn-taking, barge-in)
+
+**Tools and frameworks:** Claude Code · Google Agent Development Kit (ADK) 2.0 · Model Context Protocol (MCP) and MCP Toolbox · Agent2Agent protocol (A2A) · OpenAI and Gemini models · Arize Phoenix and OpenTelemetry · Mem0 · Qdrant, FAISS and Neo4j · Llama Guard · vLLM on Kubernetes (GKE) · LiveKit and Whisper · FastAPI, Streamlit and Next.js · PostgreSQL and SQLite · Google Colab
+
+---
+
+## Frequently asked questions
+
+### What is the Forward Deployed Engineering Bootcamp?
+
+A six-week live course on Maven, taught by Hamza Farooq of Traversaal.ai, that trains engineers to build and ship production AI agents the way forward deployed engineers do: start from a client's problem, build the agent, prove it works with evals, and deploy it. It runs as seven live sessions: six modules, a 4-hour Voice AI session, and Demo Day.
+
+### Can I use this repo without enrolling?
+
+Yes. The repo is public, and every module folder, notebook, lab and project brief is here to clone. Enrolled students also get the live sessions, office hours, feedback and grading on their projects, and the [FDE Companion](https://companion.traversaal.ai) site.
+
+### What do I need to know before starting?
+
+You should already write Python and have called an LLM API. The notebooks run in Google Colab, most apps run on a laptop with an OpenAI key, and a few labs also need a Google key (each lab's README says which).
+
+### What will I build?
+
+Three assignments (a write-up on leading without authority, an agent team built from skills and sub-agents, and a search and RAG agent over documents, video, the web and your own database), a real-time voice agent, and a final project on a problem you choose, deployed and demoed live on Demo Day. See [What you'll build](#what-youll-build).
+
+### What is a harness, and why does the course start with Claude Code?
+
+A harness is everything around the model that turns it into an agent: the loop that calls the model again and again, the tools it can use, the context it sees, its permissions and its memory. Claude Code is a harness. Module 2 takes it apart so you can see each piece, and Module 3 has you build your own.
+
+### What is the difference between MCP, A2A and ADK?
+
+MCP (Model Context Protocol) connects an agent to tools and data, such as a database. A2A (Agent2Agent) lets one agent call another agent that runs as its own service. ADK (Google's Agent Development Kit) is a framework for writing the agents themselves. Module 5 uses all three in one system: ADK agents, an MCP server in front of a database, and security agents reached over A2A.
+
+### What is agentic RAG?
+
+In ordinary RAG, every question triggers a search and the results go to the model. In agentic RAG, retrieval is a tool: the agent decides when to search, what to search for, and whether to search again. Module 4 builds it across documents and video, with hybrid search, re-ranking and a semantic cache, and measures it against a golden dataset.
+
+### Do I need Claude Code?
+
+No. Claude Code is the harness the course studies and the easiest way to use the built-in tutor (`/companion`), but [`AGENTS.md`](AGENTS.md) gives Codex, Cursor or any other coding agent the same tutor instructions, and the notebooks run in Google Colab.
+
+### How is work graded?
+
+On a short video of what works and the eval outcome from a real run, never on the code. Each assignment writes down its thresholds (latency, cost, accuracy) before the build and is checked against them. See [`SUBMISSION.md`](SUBMISSION.md) and [The quality bar](#the-quality-bar-how-work-is-judged-and-how-to-give-feedback).
+
+### Where are earlier cohorts' materials?
+
+Each past cohort is frozen on its own branch ([`2026-03`](https://github.com/hamzafarooq/multi-agent-course/tree/2026-03), [`2026-02`](https://github.com/hamzafarooq/multi-agent-course/tree/2026-02), `2026-01`), and `main` is always the cohort being taught now. Earlier cohorts' graded projects are in [`fde-past-assignments/`](fde-past-assignments/README.md).
 
 ---
 
