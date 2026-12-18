@@ -576,17 +576,37 @@ async def live_route(socket: WebSocket):
 
     async def to_page():
         sounds = 0
+        # A live model speaks over one open connection, so ADK records no step for what it says. We record one
+        # per reply, from its first sound to its end, so the trace fills as you talk and not only at End call.
+        reply, asked, said, part = None, "", "", ""   # the step, your last words, its finished words, the words arriving
         events = live_runner.run_live(user_id=USER, session_id=session.id, live_request_queue=queue, run_config=LIVE)
-        async for event in events:
-            for item in live_items(event):
-                if isinstance(item, bytes):
-                    sounds += 1
-                    await socket.send_bytes(item)
-                    continue
-                if item.get("whole", True):   # the terminal shows the call as it happens, without the word-by-word pieces
-                    print(f"  live {time.monotonic() - began:6.1f} s | {sounds:3} sound pieces | {str(item)[:110]}")
-                    sounds = 0
-                await socket.send_json(item)
+        try:
+            async for event in events:
+                for item in live_items(event):
+                    if isinstance(item, bytes):
+                        if reply is None:
+                            reply, said, part = tracer.start_span("reply"), "", ""   # a step under the call's own
+                        sounds += 1
+                        await socket.send_bytes(item)
+                        continue
+                    if "you" in item and item["whole"]:
+                        asked = item["you"]
+                    elif "assistant" in item and not item["whole"]:
+                        part += item["assistant"]
+                    elif "assistant" in item and (part or not said.rstrip().endswith(item["assistant"].strip())):
+                        said, part = said + item["assistant"].strip() + " ", ""   # ADK can send the whole text twice
+                    if reply and ("done" in item or "interrupted" in item):   # before the page hears of it
+                        words = {"gen_ai.input.messages": asked, "gen_ai.output.messages": (said + part).strip()}
+                        reply.set_attributes({key: text for key, text in words.items() if text})   # the greeting has no question
+                        reply.end()
+                        reply = None
+                    if item.get("whole", True):   # the terminal shows the call as it happens, without the word-by-word pieces
+                        print(f"  live {time.monotonic() - began:6.1f} s | {sounds:3} sound pieces | {str(item)[:110]}")
+                        sounds = 0
+                    await socket.send_json(item)
+        finally:
+            if reply:
+                reply.end()   # the call ended while it was speaking
 
     async def steps_to_page():
         while True:

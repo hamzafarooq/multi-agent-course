@@ -90,6 +90,7 @@ function describe(name) {   // a span's name in plain words, and its kind for th
   let m;
   if (name === 'turn') return ['The whole turn', 'run'];
   if (name === 'call') return ['The whole call', 'run'];   // speech to speech: one trace for the call, and it grows as you talk
+  if (name === 'reply') return ['Spoken reply', 'llm'];    // speech to speech: one per thing it said, as soon as it has said it
   if ((m = name.match(/^invoke_agent (.+)/))) return ['Agent: ' + m[1], 'run'];
   if ((m = name.match(/^generate_content (.+)/))) return ['LLM call: ' + m[1], 'llm'];
   if ((m = name.match(/^execute_tool (.+)/))) return ['Tool: ' + m[1], 'tool'];

@@ -422,6 +422,9 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
         while {"done": True} not in got:
             message = line.receive()
             got.append(message["bytes"] if message.get("bytes") else json.loads(message["text"]))
+        # The call is still open: what it said is in the trace already, so View trace is not empty until End call
+        spoken = [row["details"] for row in web.get("/trace/" + got[0]["trace"]).json()["spans"] if row["name"] == "reply"]
+        assert spoken == [{"gen_ai.input.messages": "Who is my contact?", "gen_ai.output.messages": "Sam Lee."}], spoken
         line.send_text("And how big is that deal?")   # a typed question goes down the same line
     assert set(got[0]) == {"trace"}, got[0]
     assert got[1:] == [
