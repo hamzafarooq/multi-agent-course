@@ -175,9 +175,14 @@
   .v2 input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
   .v2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
   .v2:has(input:disabled) { opacity: 0.45; cursor: default; }
-  .compare { padding: 8px 18px; border-top: 1px solid var(--line); font: 12px/1.5 var(--mono); color: var(--muted); }
+  .compare { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); }
   .compare[hidden] { display: none; }
-  .compare b { color: var(--text); font-weight: 600; }
+  .compare div { display: flex; align-items: baseline; gap: 10px; padding: 7px 18px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); font: 500 15px/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+  .compare div:nth-child(4n+2) { border-left: 0; }
+  .compare .cap { grid-column: 1 / -1; border: 0; font: 400 12px/1.4 var(--sans); color: var(--muted); padding-top: 9px; }
+  .compare b { font: 600 12px/1 var(--sans); color: var(--muted); min-width: 22px; }
+  .compare .none { color: var(--faint); }
+  .compare .on, .compare .on b { color: var(--accent); font-weight: 600; }
   .modebar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .mode { display: inline-flex; gap: 2px; padding: 3px; background: var(--sunk); border-radius: 10px; }
   .mode button { padding: 5px 12px; border: 0; border-radius: 8px; background: none; font-size: 13px; color: var(--muted); }
@@ -309,17 +314,32 @@ const rest = () => stage(onCall ? 'listening' : 'idle');
 
 const seconds = ms => (ms / 1000).toFixed(2) + ' s';
 
-// v1 against v2: the agents' time on the last data question each one answered
-const lastAgents = {};
-function showCompare() {
-  const line = $('compare');
-  line.replaceChildren('Agents, last data question:   ');
+// v1 against v2: every clock of the last data question each one answered. Run v1 first, then tick Run v2
+const lastRuns = {};
+function showCompare() {   // four columns, under the four clocks above, so each number sits under its own step
+  const cells = [];
+  const cell = (text, kind, label) => {
+    const c = document.createElement('div');
+    if (label) { const v = document.createElement('b'); v.textContent = label; c.append(v); }
+    c.append(text);
+    if (kind) c.className = kind;
+    cells.push(c);
+  };
+  const STEPS = ['ears', 'agents', 'voice', 'total'];
+  cell('Last data question, v1 against v2. Run v1 first, then tick Run v2 and ask again', 'cap');
   for (const version of [1, 2]) {
-    const time = document.createElement('b');
-    time.textContent = lastAgents[version] ? (lastAgents[version] / 1000).toFixed(1) + ' s' : 'not yet';
-    line.append(version === 2 ? '   ·   v2 ' : 'v1 ', time);
+    const run = lastRuns[version];
+    STEPS.forEach((step, i) => cell(!run ? 'not yet' : run[step] == null ? 'typed' : seconds(run[step]), run ? '' : 'none', i ? '' : 'v' + version));
   }
-  line.hidden = false;
+  if (lastRuns[1] && lastRuns[2]) {   // what v2 saved. Only the agents changed: the ears and the voice differ by chance
+    STEPS.forEach((step, i) => {
+      const before = lastRuns[1][step], after = lastRuns[2][step];
+      const text = step !== 'agents' && step !== 'total' ? '' : before >= after ? seconds(before - after) : 'slower ' + seconds(after - before);
+      cell(text, 'on', i ? '' : 'v2 saved');
+    });
+  }
+  $('compare').replaceChildren(...cells);
+  $('compare').hidden = false;
 }
 
 function startStep(name, from = performance.now()) {
@@ -553,6 +573,10 @@ async function startTurn({ text, clip, before }) {
     took.voice = performance.now() - me.voiceFrom;
     endStep('voice', seconds(took.voice));
     endStep('first', seconds(performance.now() - began));
+    if (me.usedData) {   // small talk is not a fair race: only data questions go in the v1 against v2 table
+      lastRuns[me.version] = { ears: took.ears ?? null, agents: took.agent, voice: took.voice, total: performance.now() - began };
+      showCompare();
+    }
     showShare(took);
     stage('speaking');
   };
@@ -571,7 +595,7 @@ async function startTurn({ text, clip, before }) {
     startStep('agents');
     const asked = performance.now();
 
-    const version = $('v2').checked ? 2 : 1;   // read once per turn: ticking it mid-answer changes the next one
+    const version = me.version = $('v2').checked ? 2 : 1;   // read once per turn: ticking it mid-answer changes the next one
     me.nodes.push(answer = say('agent', ''));
     if (version === 2) answer.children[0].textContent += ' · v2';
     answer.children[1].dataset.wait = '...';
@@ -623,7 +647,6 @@ async function startTurn({ text, clip, before }) {
       if (event.say) {
         if (!me.sentences++) {   // the first whole sentence: the agents' wait is over, the voice's begins
           took.agent = performance.now() - asked;
-          if (me.usedData) { lastAgents[version] = took.agent; showCompare(); }   // small talk is not a fair race
           endStep('agents', seconds(took.agent));
           stage('voice');
           startStep('voice');

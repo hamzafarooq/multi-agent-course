@@ -187,7 +187,7 @@ Open **View trace** on any data question and you see where the wait goes: about 
 
 Two of those calls are the SQL agent finding its way around the database before every query: which tables are there, and what columns do they have. The tables never change during a call. So **v2** reads them once, when the server starts, and puts that map in the SQL agent's instruction. It goes straight to the query. Nothing else changes: the same agents, tools, data and model.
 
-Tick **Run v2** on the page (Cascaded mode) and ask the same question again. The line under the clocks shows the agents' time on the last data question for v1 and v2, side by side. The code is `table_map()` and `sql_analyst_v2` in `voice_sql.py`.
+Ask a data question with v1 first, then tick **Run v2** on the page (Cascaded mode) and ask again. A table under the clocks shows every clock of the last data question for v1 and v2, row by row, and how much v2 saved. The code is `table_map()` and `sql_analyst_v2` in `voice_sql.py`.
 
 The trade-off: the map has to change when the tables do, and a database with hundreds of tables needs a smaller map with only the tables this agent uses.
 
