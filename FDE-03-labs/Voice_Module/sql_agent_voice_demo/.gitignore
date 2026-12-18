@@ -1,0 +1,5 @@
+.env
+.venv/
+data/app.db
+__pycache__/
+.adk/
