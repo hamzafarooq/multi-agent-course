@@ -60,6 +60,16 @@ above each `# %%` line. If the security agents aren't running, the lab starts th
 
 The MCP server needs no terminal: the agent starts `shop_server.py` itself and talks to it over stdio.
 
+### Or chat with it in ADK web
+
+On Mac or Linux, one command starts the security agents, Phoenix and ADK web, with the orchestrator as two apps: `shop_support` (as taught, with section 6's bug) and `shop_support_fixed` (with section 7's fix):
+
+```bash
+./start_demo.sh     # stop with ./stop_demo.sh
+```
+
+[DEMO.md](DEMO.md) is the run sheet for showing the bug and its fix in class.
+
 Check the security agents are up by opening their agent cards:
 http://localhost:10002/.well-known/agent-card.json and http://localhost:10003/.well-known/agent-card.json
 

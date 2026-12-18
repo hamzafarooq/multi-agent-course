@@ -2,3 +2,7 @@
 .venv/
 data/
 __pycache__/
+logs/
+order5_run.json
+security.log
+adk_web/*/.adk/
