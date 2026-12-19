@@ -115,7 +115,11 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         run: |
           umask 077
-          printf 'OPENAI_API_KEY=%s\nDEMO_PASSWORD=%s\n' "$OPENAI_API_KEY" "$DEMO_PASSWORD" > backend/.env
+          # Test the variant fly.toml will deploy, so switching it to "leaky" there is caught here too.
+          variant=$(sed -n 's/^ *SUPPORT_VARIANT *= *"\(.*\)".*/\1/p' backend/fly.toml)
+          printf 'OPENAI_API_KEY=%s\nDEMO_PASSWORD=%s\nSUPPORT_VARIANT=%s\n' \
+            "$OPENAI_API_KEY" "$DEMO_PASSWORD" "${variant:-fixed}" > backend/.env
+          echo "Testing SUPPORT_VARIANT=${variant:-fixed} (from backend/fly.toml)"
       - name: Build both images, start the backend
         if: steps.secrets.outputs.ok == 'true'
         run: |
@@ -145,7 +149,11 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Install flyctl (Fly's installer, pinned)
+        timeout-minutes: 3
+        run: |
+          curl -fsSL https://fly.io/install.sh | sh -s 0.5.38
+          echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
       - name: Record the images running now (to roll back to)
         id: before
         run: |
