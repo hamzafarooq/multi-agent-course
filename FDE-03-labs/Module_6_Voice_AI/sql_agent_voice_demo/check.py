@@ -255,8 +255,9 @@ class FakeGemini:
 class FakeLine(BaseLlmConnection):
     """Stands in for the open line to a Gemini Live model: it waits for your sound, then answers once."""
 
-    def __init__(self, tool):
+    def __init__(self, tool, cut=False):
         self.tool = tool   # ask this tool once before answering, as on a data question
+        self.cut = cut     # you talk over the answer after its first word
         self.heard, self.typed = [], []
         self.spoke, self.hung_up, self.tool_answered = asyncio.Event(), asyncio.Event(), asyncio.Event()
         self.answered = False
@@ -288,8 +289,11 @@ class FakeLine(BaseLlmConnection):
                 await self.tool_answered.wait()
             yield LlmResponse(content=types.Content(role="model", parts=[types.Part(inline_data=sound)]))
             yield LlmResponse(output_transcription=said("Sam ", False), partial=True)
-            yield LlmResponse(output_transcription=said("Sam Lee.", True), partial=False)
-            yield LlmResponse(turn_complete=True)
+            if self.cut:
+                yield LlmResponse(interrupted=True)
+            else:
+                yield LlmResponse(output_transcription=said("Sam Lee.", True), partial=False)
+                yield LlmResponse(turn_complete=True)
         await self.hung_up.wait()
 
     async def close(self):
@@ -299,6 +303,7 @@ class FakeLine(BaseLlmConnection):
 class FakeLive(BaseLlm):
     model: str = "fake-live"
     tool: str = ""
+    cut: bool = False
 
     async def generate_content_async(self, llm_request, stream=False):
         yield reply("not used on a live call")
@@ -306,7 +311,7 @@ class FakeLive(BaseLlm):
     @asynccontextmanager
     async def connect(self, llm_request):
         seen["live request"] = llm_request
-        seen["line"] = FakeLine(self.tool)
+        seen["line"] = FakeLine(self.tool, self.cut)
         yield seen["line"]
 
 
@@ -373,6 +378,25 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
     assert web.get("/trace/unknown").json() == {"done": False, "spans": []}
     print("ok  GET /trace  serves the trace window and the steps of a turn, each under its parent")
 
+    # You talked over that answer's voice: the page says so, and the trace gets the same row a live call gets
+    assert web.post("/trace/unknown/cut", content="Sam").status_code == 200 and not voice_sql.cut_off
+    assert web.post("/trace/" + lines[0]["trace"] + "/cut", content="Sam Lee. From the").status_code == 200
+    rows = web.get("/trace/" + lines[0]["trace"]).json()["spans"]
+    cut = [row for row in rows if row["name"] == "reply cut off"]
+    assert len(cut) == 1 and cut[0]["details"] == {"gen_ai.output.messages": "Sam Lee. From the"}, cut
+    assert cut[0]["parent"] == next(row["id"] for row in rows if row["name"] == "turn") and cut[0]["start"] > 0, cut
+    print("ok  POST /trace/<id>/cut  adds a cut-off reply, with the words said so far, to a cascaded answer's trace")
+
+    # The trace window's switch, in Cascaded: "Whole conversation" is every answer asked under the same session id
+    assert web.post("/ask", json={"text": "And again", "session": "call-4"}).status_code == 200   # a second answer, same conversation
+    mine = voice_sql.asked_in[voice_sql.asked_by[lines[0]["trace"]]]
+    together = web.get("/trace/" + lines[0]["trace"], params={"whole": 1}).json()
+    turns = [row for row in together["spans"] if row["name"] == "turn"]
+    assert len(mine) > 1 and len(turns) == len(mine) and not together["done"], (mine, turns)
+    assert [row["start"] for row in together["spans"]] == sorted(row["start"] for row in together["spans"])
+    assert len(together["spans"]) > len(rows) and len({row["id"] for row in together["spans"]}) == len(together["spans"])
+    print("ok  GET /trace/<id>?whole=1  puts every answer of one conversation on one timeline")
+
     assert voice_sql.VOICE == "openai"
     spoken = web.get("/speak", params={"text": "Sam Lee.", "tone": "warm and upbeat"})
     assert spoken.content == b"pretend mp3" and spoken.headers["content-type"] == "audio/mpeg"
@@ -422,7 +446,12 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
         while {"done": True} not in got:
             message = line.receive()
             got.append(message["bytes"] if message.get("bytes") else json.loads(message["text"]))
+        # The call is still open: what it said is in the trace already, so View trace is not empty until End call
+        spoken = [row["details"] for row in web.get("/trace/" + got[0]["trace"]).json()["spans"] if row["name"] == "reply"]
+        assert spoken == [{"gen_ai.input.messages": "Who is my contact?", "gen_ai.output.messages": "Sam Lee."}], spoken
         line.send_text("And how big is that deal?")   # a typed question goes down the same line
+    assert [set(i) for i in got if isinstance(i, dict) and "reply" in i] == [{"reply"}], got   # which reply the bubble holds
+    got = [i for i in got if not (isinstance(i, dict) and "reply" in i)]
     assert set(got[0]) == {"trace"}, got[0]
     assert got[1:] == [
         {"you": "Who is my ", "whole": False}, {"you": "Who is my contact?", "whole": True},
@@ -436,6 +465,18 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
     assert asked_for.speech_config.voice_config.prebuilt_voice_config.voice_name == voice_sql.GEMINI_VOICE_NAME
     assert asked_for.input_audio_transcription is not None and asked_for.output_audio_transcription is not None
     print("ok  WS /live    carries your sound to the live model and its sound, words and end-of-turn back")
+
+    # You talk over the answer: the trace marks that reply as cut off and keeps the words said so far
+    voice_sql.live_runner = InMemoryRunner(agent=Agent(name="assistant", model=FakeLive(cut=True)), app_name=voice_sql.APP)
+    with web.websocket_connect("/live") as line:
+        line.send_bytes(b"\x01\x00" * 640)
+        got = []
+        while {"interrupted": True} not in got:
+            message = line.receive()
+            got.append(message["bytes"] if message.get("bytes") else json.loads(message["text"]))
+        cut = [row["details"]["gen_ai.output.messages"] for row in web.get("/trace/" + got[0]["trace"]).json()["spans"] if row["name"] == "reply cut off"]
+        assert cut == ["Sam"], cut
+    print("ok  WS /live    a reply you talk over is marked as cut off in the trace, with the words said so far")
 
     # A data question on a live call: the SQL agent's own steps reach the page, and the whole call is traced
     inner = Agent(name="sql_analyst", description="runs SQL", model=Scripted(sql="SELECT COUNT(*) FROM companies"), tools=[sql_tools])
@@ -453,6 +494,13 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
     traced = web.get("/trace/" + got[0]["trace"]).json()
     names = [row["name"] for row in traced["spans"]]
     assert traced["done"] and "call" in names and "execute_tool run_query" in names, names
+    # The trace window's switch, on a live call: "This reply" leaves out the steps that hold the whole call
+    said = next(i["reply"] for i in got if isinstance(i, dict) and "reply" in i)
+    one = web.get("/trace/" + got[0]["trace"], params={"reply": said}).json()
+    names = [row["name"] for row in one["spans"]]
+    assert one["done"] and "reply" in names and "execute_tool run_query" in names and "call" not in names, names
+    assert "invoke_agent assistant" not in names and "invoke_agent sql_analyst" in names, names
+    assert len(web.get("/trace/" + got[0]["trace"], params={"reply": said, "whole": 1}).json()["spans"]) == len(traced["spans"])
     os.environ.pop("GEMINI_API_KEY")
     use(Agent(name="talker", model=Scripted(pieces=["Sam Lee. ", "From the meetings table."])))
     print("ok  WS /live    a data question shows the SQL agent's steps as they happen, and the call has a trace")
@@ -469,7 +517,7 @@ with TestClient(voice_sql.app, raise_server_exceptions=False) as web:
 
 html = open(os.path.join("page", "index.html"), encoding="utf-8").read()
 assert "innerHTML" not in open(os.path.join("page", "trace.html"), encoding="utf-8").read()
-for address in ("'/hear'", "'/ask'", "'/speak?'", "'/trace?id='"):
+for address in ("'/hear'", "'/ask'", "'/speak?'", "'/trace?id='", "'/cut'"):
     assert address in html, f"the page never calls {address}"
 assert "innerHTML" not in html, "the page must build text with textContent, never innerHTML"
 assert "onSpeechRealStart" in html and "onSpeechEnd" in html, "the page lost the speech detector"

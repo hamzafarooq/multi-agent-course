@@ -194,6 +194,9 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 # ---- Traces: kept in this process's memory, for the last 50 turns. Nothing is sent anywhere. ----
 traces = {}     # trace id of a turn -> the spans of that turn that have finished
 watching = {}   # trace id of a turn in flight -> the queue its page is reading
+# For the trace window's "This reply" / "Whole conversation" switch:
+asked_in, asked_by = {}, {}   # cascaded: conversation -> the traces of its answers, and trace -> its conversation
+replies = {}                  # speech to speech: trace of a call -> [(reply id, its step)], in the order they were said
 
 
 class KeepSpans(SpanProcessor):
@@ -333,6 +336,8 @@ async def ask(text: str, session_id: str, version: int = 1):
             traces[trace_id] = []   # everything ADK does in this turn is collected under this id
             while len(traces) > 50:
                 del traces[next(iter(traces))]
+            asked_in.setdefault(session_id, []).append(trace_id)
+            asked_by[trace_id] = session_id
             watching[trace_id] = queue
             await queue.put({"trace": trace_id})
             try:
@@ -431,12 +436,38 @@ async def trace_page():
     return FileResponse(os.path.join(HERE, "page", "trace.html"), headers={"Cache-Control": "no-store"})
 
 
+cut_off = {}   # the trace of a cascaded answer you talked over -> (when, the words said by then)
+
+
+@app.post("/trace/{trace_id}/cut")
+async def trace_cut(trace_id: str, request: Request):
+    """The page says you talked over this answer. The voice plays in the browser, so only the page knows."""
+    if trace_id in traces:
+        cut_off[trace_id] = (time.time_ns(), (await request.body()).decode("utf-8", "replace")[:2000])
+    return {}
+
+
 @app.get("/trace/{trace_id}")
-async def trace_data(trace_id: str):
-    """The spans of one turn, for the trace window: who ran inside whom, when, for how long, with what."""
-    spans = sorted(traces.get(trace_id, []), key=lambda s: s.start_time)
+async def trace_data(trace_id: str, whole: bool = False, reply: str = ""):
+    """The steps for the trace window: who ran inside whom, when, for how long, with what.
+
+    Cascaded: one answer, or with whole=1 every answer of the same conversation on one timeline.
+    Speech to speech: the whole call, or with reply=<id> only the steps of that reply.
+    """
+    together = [t for t in asked_in.get(asked_by.get(trace_id), []) if t in traces] if whole else []
+    ids = together or [trace_id]
+    spans = sorted((s for t in ids for s in traces.get(t, [])), key=lambda s: s.start_time)
+    done = not together and any(s.name in ("turn", "call") for s in spans)   # its outermost step has ended (a conversation can go on)
+    said = replies.get(trace_id, [])
+    at = next((i for i, (which, _) in enumerate(said) if which == reply), None)
+    if at is not None and not whole:   # one reply of a live call: from the end of the reply before it to its own end
+        own = said[at][1]
+        begin, end = said[at - 1][1].end_time if at else 0, own.end_time or float("inf")
+        # Not the steps that hold the whole call (they began earlier and end later); a lookup made before its first sound counts
+        spans = [s for s in spans if begin <= s.start_time <= end and (s.end_time <= end or s.start_time >= own.start_time)]
+        done = done or own.end_time is not None
     wrappers = {s.context.span_id: s.parent for s in spans if s.name.startswith("invoke_workflow")}   # repeat invoke_agent
-    rows = []
+    rows, turns = [], {}
     for s in spans:
         if s.context.span_id in wrappers:
             continue
@@ -452,7 +483,17 @@ async def trace_data(trace_id: str):
             "failed": not s.status.is_ok,
             "details": {key: str(value) for key, value in s.attributes.items()},
         })
-    return {"done": any(s.name in ("turn", "call") for s in spans), "spans": rows}   # its outermost step has ended
+        if s.name == "turn":
+            turns[format(s.context.trace_id, "032x")] = rows[-1]["id"]
+    for t in ids:
+        if t in cut_off and spans:   # cascaded: the same row a live call gets when you talk over it
+            when, words = cut_off[t]
+            rows.append({
+                "id": "cut-" + t, "parent": turns.get(t), "name": "reply cut off",
+                "start": (when - spans[0].start_time) / 1e6, "ms": 0, "failed": False,
+                "details": {"gen_ai.output.messages": words} if words else {}})
+    rows.sort(key=lambda row: row["start"])   # the cut-off rows go where they happened
+    return {"done": done, "spans": rows}
 
 
 def note(step: str, began: float, what) -> None:
@@ -576,17 +617,42 @@ async def live_route(socket: WebSocket):
 
     async def to_page():
         sounds = 0
+        # A live model speaks over one open connection, so ADK records no step for what it says. We record one
+        # per reply, from its first sound to its end, so the trace fills as you talk and not only at End call.
+        reply, asked, said, part = None, "", "", ""   # the step, your last words, its finished words, the words arriving
         events = live_runner.run_live(user_id=USER, session_id=session.id, live_request_queue=queue, run_config=LIVE)
-        async for event in events:
-            for item in live_items(event):
-                if isinstance(item, bytes):
-                    sounds += 1
-                    await socket.send_bytes(item)
-                    continue
-                if item.get("whole", True):   # the terminal shows the call as it happens, without the word-by-word pieces
-                    print(f"  live {time.monotonic() - began:6.1f} s | {sounds:3} sound pieces | {str(item)[:110]}")
-                    sounds = 0
-                await socket.send_json(item)
+        try:
+            async for event in events:
+                for item in live_items(event):
+                    if isinstance(item, bytes):
+                        if reply is None:
+                            reply, said, part = tracer.start_span("reply"), "", ""   # a step under the call's own
+                            reply_id = format(reply.get_span_context().span_id, "016x")
+                            replies[trace_id].append((reply_id, reply))
+                            await socket.send_json({"reply": reply_id})   # so this answer's View trace can open on it
+                        sounds += 1
+                        await socket.send_bytes(item)
+                        continue
+                    if "you" in item and item["whole"]:
+                        asked = item["you"]
+                    elif "assistant" in item and not item["whole"]:
+                        part += item["assistant"]
+                    elif "assistant" in item and (part or not said.rstrip().endswith(item["assistant"].strip())):
+                        said, part = said + item["assistant"].strip() + " ", ""   # ADK can send the whole text twice
+                    if reply and ("done" in item or "interrupted" in item):   # before the page hears of it
+                        words = {"gen_ai.input.messages": asked, "gen_ai.output.messages": (said + part).strip()}
+                        reply.set_attributes({key: text for key, text in words.items() if text})   # the greeting has no question
+                        if "interrupted" in item:
+                            reply.update_name("reply cut off")   # you talked over it: the trace window says so
+                        reply.end()
+                        reply = None
+                    if item.get("whole", True):   # the terminal shows the call as it happens, without the word-by-word pieces
+                        print(f"  live {time.monotonic() - began:6.1f} s | {sounds:3} sound pieces | {str(item)[:110]}")
+                        sounds = 0
+                    await socket.send_json(item)
+        finally:
+            if reply:
+                reply.end()   # the call ended while it was speaking
 
     async def steps_to_page():
         while True:
@@ -601,6 +667,7 @@ async def live_route(socket: WebSocket):
         traces[trace_id] = []
         while len(traces) > 50:
             del traces[next(iter(traces))]
+        replies[trace_id] = []
         watching[trace_id] = inner_steps
         await socket.send_json({"trace": trace_id})
         # A speech model only speaks when spoken to. This nudge, never shown on the page, makes Arya greet first.

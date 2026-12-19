@@ -479,7 +479,8 @@ function addTraceLink(msg, id) {   // opens the trace of this answer in its own 
   link.type = 'button';
   link.className = 'trace-link';
   link.textContent = 'View trace';
-  link.onclick = () => window.open('/trace?id=' + id, 'trace-' + id, 'width=1180,height=800');
+  // On a live call msg.reply says which of its replies this is, so the window opens on that one
+  link.onclick = () => window.open('/trace?id=' + id + (msg.reply ? '&reply=' + msg.reply : ''), 'trace-' + id, 'width=1180,height=800');
   msg.append(link);
 }
 
@@ -488,6 +489,8 @@ function markCut(old) {   // the answer was stopped before its end
   cut.className = 'cut';
   cut.textContent = 'Interrupted';
   old?.nodes.at(-1)?.append(cut);
+  const heard = old?.nodes.at(-1)?.querySelector('p')?.textContent || '';   // the words on the page when you cut in
+  if (old?.trace) fetch('/trace/' + old.trace + '/cut', { method: 'POST', body: heard }).catch(() => {});   // so its trace says so too
 }
 
 // ---- Talking to the server ----
@@ -665,7 +668,7 @@ async function startTurn({ text, clip, before }) {
     for await (const event of lines(reply)) {
       if (!live()) return;
       if (event.error) throw new Error(event.error);
-      if (event.trace) addTraceLink(answer, event.trace);
+      if (event.trace) addTraceLink(answer, me.trace = event.trace);
       if (event.step) {
         me.usedData = true;
         if (event.step.kind === 'asked' && !answer.querySelector('.step')) fetching();   // its first hand-over this turn
@@ -847,6 +850,7 @@ function liveBubble(me, who) {   // one bubble for your question, one for everyt
     me[who] = say(who, '');
     if (who === 'you' && me.agent) me.agent.before(me.you);   // your words can arrive after its first ones
     if (who === 'agent' && me.trace) addTraceLink(me.agent, me.trace);   // one trace for the whole call
+    if (who === 'agent') me.agent.reply = me.reply;                      // which reply of that call this bubble holds
   }
   return me[who];
 }
@@ -905,6 +909,10 @@ function hushLive(me) {   // drop the sound still waiting to play
 function liveEvent(me, event) {
   if (event.error) { say('error', 'That did not work. ' + event.error); return endLive('The call stopped. The microphone is off.'); }
   if (event.trace) me.trace = event.trace;
+  if (event.reply) {   // its first sound of a reply: the bubble that holds it is this one, or the next one made
+    me.reply = event.reply;
+    if (me.agent && !me.agent.reply && !me.answered) me.agent.reply = event.reply;
+  }
   if (event.you != null) liveWords(me, 'you', event.you, event.whole);
   if (event.assistant != null) liveWords(me, 'agent', event.assistant, event.whole);
   if (event.step) {
@@ -927,6 +935,7 @@ function liveEvent(me, event) {
     hangUp();
   }
   if (event.done || event.interrupted) {
+    me.reply = null;   // the next bubble belongs to the next reply
     me.finished = true;
     if (!me.sounds.size) rest();
   }

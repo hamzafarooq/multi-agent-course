@@ -209,7 +209,7 @@ To use Speech to speech: add your Google key to `.env`, restart, pick **Speech t
 Every answer has two extras, in both modes:
 
 - **What the agent did:** the question handed to the SQL agent, each tool it ran, and the SQL.
-- **View trace:** a window with every step and how long it took, like the Trace tab in `adk web`. Click a step to see what went in and what came out. In Cascaded mode it shows that one answer. In Speech to speech it shows the whole call so far.
+- **View trace:** a window with every step and how long it took, like the Trace tab in `adk web`. Click a step to see what went in and what came out. It opens on the reply you clicked. The switch at the top, **This reply** or **Whole conversation**, shows everything since the page loaded on one timeline (in Speech to speech, the whole call so far). A reply you talked over is listed as "Spoken reply (cut off)".
 
 The terminal also prints one line for each thing that happens, with its time: `ears`, `ask` and `voice` on a cascaded call, `live` on a speech to speech call. If something is slow or odd, those lines show where.
 
