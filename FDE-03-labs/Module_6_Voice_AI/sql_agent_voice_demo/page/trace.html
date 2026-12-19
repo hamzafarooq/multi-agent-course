@@ -23,7 +23,10 @@
   h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
   h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
   h3 { margin: 16px 0 4px; font-size: 13px; font-weight: 600; }
-  .lede { margin: 0 0 20px; max-width: 70ch; color: var(--muted); }
+  .lede { margin: 0 0 14px; max-width: 70ch; color: var(--muted); }
+  .switch { display: inline-flex; gap: 2px; margin: 0 0 16px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .switch button { padding: 6px 12px; font: 500 13px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 7px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
   .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 
@@ -62,6 +65,10 @@
   <header>
     <h1>Trace of one turn</h1>
     <p class="lede" id="lede">Every step the agents took for this answer, top to bottom in the order they began. The bar shows when a step ran and for how long. Click a step to see what went in and what came out.</p>
+    <div class="switch" role="group" aria-label="How much to show">
+      <button type="button" id="one" aria-pressed="true">This reply</button>
+      <button type="button" id="all" aria-pressed="false">Whole conversation</button>
+    </div>
   </header>
   <div class="grid">
     <section class="panel" aria-label="The steps"><ol id="rows"></ol></section>
@@ -91,6 +98,7 @@ function describe(name) {   // a span's name in plain words, and its kind for th
   if (name === 'turn') return ['The whole turn', 'run'];
   if (name === 'call') return ['The whole call', 'run'];   // speech to speech: one trace for the call, and it grows as you talk
   if (name === 'reply') return ['Spoken reply', 'llm'];    // speech to speech: one per thing it said, as soon as it has said it
+  if (name === 'reply cut off') return ['Spoken reply (cut off)', 'llm'];   // you talked over it: the words up to that moment
   if ((m = name.match(/^invoke_agent (.+)/))) return ['Agent: ' + m[1], 'run'];
   if ((m = name.match(/^generate_content (.+)/))) return ['LLM call: ' + m[1], 'llm'];
   if ((m = name.match(/^execute_tool (.+)/))) return ['Tool: ' + m[1], 'tool'];
@@ -151,21 +159,44 @@ function draw(spans) {
   $('rows').replaceChildren(...rows);
 }
 
+// The switch. "This reply" is the answer you clicked: in Cascaded its own trace, on a live call the steps that
+// began during that reply. "Whole conversation" is every answer since the page loaded, or the whole live call.
+const reply = new URLSearchParams(location.search).get('reply');
+let whole = false, asks = 0, timer = null, shown = '';
+
 async function load() {
-  const reply = await fetch('/trace/' + encodeURIComponent(id));
-  const { spans, done } = await reply.json();
-  if (!spans.length) {
-    $('detail').replaceChildren(el('p', 'No steps yet. If the turn has just begun they will appear here. If the server was restarted, this trace is gone: traces are kept in memory only.', 'note'));
-  } else {
-    if (!spans.some(s => s.id === chosen)) {   // first load: open the whole turn, or the first step while it still runs
-      const first = spans.find(s => s.name === 'turn' || s.name === 'call') || spans[0];
-      chosen = first.id;
-      showDetail(first);
+  const mine = ++asks;
+  clearTimeout(timer);
+  const query = whole ? '?whole=1' : reply ? '?reply=' + encodeURIComponent(reply) : '';
+  const got = await fetch('/trace/' + encodeURIComponent(id) + query);
+  const { spans, done } = await got.json();
+  if (mine !== asks) return;   // the switch was flipped while this was on its way
+  const now = JSON.stringify(spans);
+  if (now !== shown) {   // only redraw when something changed
+    shown = now;
+    if (!spans.length) {
+      $('rows').replaceChildren();
+      $('detail').replaceChildren(el('p', 'No steps yet. If the turn has just begun they will appear here. If the server was restarted, this trace is gone: traces are kept in memory only.', 'note'));
+    } else {
+      if (!spans.some(s => s.id === chosen)) {   // first load: open the whole turn, or the first step while it still runs
+        const first = spans.find(s => s.name === 'turn' || s.name === 'call' || s.id === reply) || spans[0];
+        chosen = first.id;
+        showDetail(first);
+      }
+      draw(spans);
     }
-    draw(spans);
   }
-  if (!done) setTimeout(load, 1500);   // the turn is still running: look again
+  if (!done) timer = setTimeout(load, 1500);   // still running, or a conversation that can go on: look again
 }
+
+function show(all) {
+  whole = all;
+  $('one').setAttribute('aria-pressed', !all);
+  $('all').setAttribute('aria-pressed', all);
+  load();
+}
+$('one').onclick = () => show(false);
+$('all').onclick = () => show(true);
 
 if (id) load();
 else $('detail').replaceChildren(el('p', 'Open this window from "View trace" on an answer.', 'note'));
