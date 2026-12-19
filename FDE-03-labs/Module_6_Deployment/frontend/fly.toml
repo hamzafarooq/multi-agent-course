@@ -1,4 +1,4 @@
-# Fly app 3: the page the class opens. Holds no secrets.
+# The page the class opens (Fly app fde-m6-support-web). Holds no secrets.
 # Deploy from this folder:  fly deploy
 app = "fde-m6-support-web"
 primary_region = "iad"
