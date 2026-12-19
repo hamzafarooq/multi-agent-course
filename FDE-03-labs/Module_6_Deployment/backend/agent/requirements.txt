@@ -1,0 +1,10 @@
+# The AI backend's runtime packages. google-adk and litellm match Module 5 (FDE-03-labs/Module_5/requirements.txt).
+google-adk[mcp,a2a]==2.14.0
+litellm==1.106.2
+mcp==2.3.0
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0
+python-dotenv==1.2.4
+arize-phoenix-otel==0.17.4
+openinference-instrumentation-google-adk==1.1.13

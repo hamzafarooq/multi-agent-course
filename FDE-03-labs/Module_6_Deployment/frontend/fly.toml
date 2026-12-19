@@ -1,0 +1,34 @@
+# Fly app 3: the page the class opens. Holds no secrets.
+# Deploy from this folder:  fly deploy
+app = "fde-m6-support-web"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Baked into the page's JavaScript at build time (see the Dockerfile).
+[build.args]
+  NEXT_PUBLIC_API_URL = "https://fde-m6-support-api.fly.dev"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/"
+    grace_period = "10s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

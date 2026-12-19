@@ -1,0 +1,45 @@
+# The backend on Fly: one app, one machine, both programs (see Dockerfile and start.sh).
+# Public at https://fde-m6-support-api.fly.dev; only the gateway listens there. First deploy:
+#   fly launch --no-deploy --copy-config --name fde-m6-support-api --org <org>
+#   fly secrets set OPENAI_API_KEY=... DEMO_PASSWORD=...
+#   fly deploy --ha=false
+app = "fde-m6-support-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  DEMO_USER_EMAIL = "alice.jones@example.com"
+  MODEL = "openai/gpt-5.6-luna"
+  SUPPORT_VARIANT = "fixed"
+  FRONTEND_ORIGINS = "https://fde-m6-support-web.fly.dev"
+  MAX_CONCURRENT_RUNS = "16"
+  MAX_QUEUED_RUNS = "64"
+  PER_USER_LIMIT = "20"
+  PER_IP_LIMIT = "600"
+  DAILY_MESSAGE_CAP = "1500"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1       # keep one warm on class day; set 0 afterwards to stop paying while idle
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 80               # the agent queues work itself (MAX_CONCURRENT_RUNS); let requests reach it
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    grace_period = "60s"           # the agent takes up to ~40 s to start its A2A agents and MCP server
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "2gb"                 # measured after 30 conversations: agent 660 MB + MCP server 75 MB + Node 95 MB

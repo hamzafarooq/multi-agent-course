@@ -1,0 +1,15 @@
+# Never in the image: keys, local environments, tests, the local database, notes
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.ruff_cache
+**/.pytest_cache
+agent/tests
+gateway/test
+agent/app/data
+**/*.md
+fly.toml

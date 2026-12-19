@@ -1,0 +1,5 @@
+line-length = 140  # the Module 5 lab code this copies uses long lines
+
+[lint]
+# Errors, pyflakes, warnings and likely bugs. Pinned so a ruff upgrade does not change what CI checks.
+select = ["E", "F", "W", "B"]

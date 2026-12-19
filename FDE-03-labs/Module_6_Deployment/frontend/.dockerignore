@@ -1,0 +1,16 @@
+# Never send these into the image (spec P1.6)
+.env*
+!.env.example
+.venv
+node_modules
+.next
+__pycache__
+tests
+test
+data/*.db
+logs
+*.md
+# Also left out: the local dev helper and git files
+mock-api.mjs
+.git
+.gitignore

@@ -36,3 +36,11 @@ Class practice for Module 5, Multi-agent Systems with MCP, A2A and Orchestration
 | Lab | What you do |
 |---|---|
 | [Talk to the SQL agent](Module_6_Voice_AI/sql_agent_voice_demo/) | Module 5's SQL agent on a voice call, in a cascaded pipeline or with one live speech model. Talk to it, cut in, watch each step in a trace, and compare v1 with v2, which hands the SQL agent the table map and answers about three seconds sooner. Needs an OpenAI key and a Google key from AI Studio |
+
+## [Module 6](Module_6_Deployment/): Deployment
+
+**Start with the [deployment README](Module_6_Deployment/README.md).** Module 5's customer support orchestrator as a real product: a Next.js page, and a backend that runs a Node gateway and the Python agent in one Docker image, deployed to Fly. Class practice. Nothing to hand in and nothing graded.
+
+| Lab | What you do |
+|---|---|
+| [Deploy the support desk](Module_6_Deployment/) | Wrap the agent in an API, put a gateway in front of it that decides who is asking, run both in one container, add the chat page, run it all with `docker compose`, then ship it to Fly. A smoke test asks the six questions that must pass, including the Module 5 bug, so a bad change can't go live. Needs Docker Desktop and an OpenAI key |

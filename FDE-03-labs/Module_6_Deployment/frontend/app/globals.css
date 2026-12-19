@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* The Module 6 deck's theme (fde-module-6-v2.html): warm off-white, near-black ink, one coral accent,
+   Host Grotesk for text, Instrument Serif for display, Geist Mono for labels. */
+@theme inline {
+  --color-page: #ffffff;
+  --color-wash: #f6f2f1;
+  --color-hair: #ebe5e3;
+  --color-ink: #14100f;
+  --color-ink-2: #423c3a;
+  --color-muted: #948c8a;
+  --color-accent: #ff5757;
+  --color-accent-ink: #c93a3a; /* the accent, dark enough for small text on white */
+  --color-blush: #fbedea;
+  --color-mint: #e9f1ec;
+
+  --font-sans: var(--font-host-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-blush);
+}

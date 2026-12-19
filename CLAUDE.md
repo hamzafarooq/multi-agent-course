@@ -24,7 +24,7 @@ file fully before responding to anything course-related.
 - **Deep dives:** other files in `reference/`.
 - **Reference app:** `modules/Module_2_Agent_Foundations_Harness_System_Design/Alex_Perplexity_Clone/` — a finished Perplexity-style assistant learners clone and take apart (Module 2).
 - **Cohort 3 assignments:** `FDE-03-assignments/` — this cohort's graded projects. `Assignment_1_Ledger/` is Assignment 2A, the procurement audit planner (skills, sub-agents, human gate, agent team; eval skill `/fde-ledger-eval`); `Assignment_1_Sprint_Zero/` is 2B; `Assignment_3_Agentic_RAG/` is Assignment 3.
-- **Cohort 3 labs:** class practice, nothing graded, in `FDE-03-labs/` (the cohort's number, never the module's), one folder per module: `Module_3/` holds the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`; `Module_5/customer_support_adk/` is the customer support orchestrator on ADK 2.0 (MCP, A2A, a `Workflow`, memory). The GPU session notebooks are in `FDE-03-labs/Module_4/`. A new module's lab goes in `FDE-03-labs/Module_N/`.
+- **Cohort 3 labs:** class practice, nothing graded, in `FDE-03-labs/` (the cohort's number, never the module's), one folder per module: `Module_3/` holds the ReAct vs Router notebooks and their `.py` copies in `ReAct_vs_Router_py/`; `Module_5/customer_support_adk/` is the customer support orchestrator on ADK 2.0 (MCP, A2A, a `Workflow`, memory). `Module_6_Deployment/` deploys that orchestrator (Next.js page; one backend image running a Node gateway and the FastAPI agent; Docker, Fly, CI); its plan is `spec.md`. The GPU session notebooks are in `FDE-03-labs/Module_4/`. A new module's lab goes in `FDE-03-labs/Module_N/`.
 - **Starter projects:** `Starter_Projects/` — nine small ungraded apps (imported from claude-code-starter) for hands-on practice; `fde-past-assignments/` holds earlier cohorts' graded projects (still the voice agent spec, and the Module 6 infra lab).
 - **Progress:** `progress/learner-progress.md` — read it at the start of a session, update
   it at the end.
@@ -82,7 +82,7 @@ old path (from before the renumbering) maps it by folder: old 1 → 2, 2 → 3, 
    turn-taking, latency, cascade vs. speech-to-speech. Folder: `Module_6_Voice_Agents_Conversational_Systems`,
    class lab in `FDE-03-labs/Module_6_Voice_AI/`. Project: a voice agent. 6.2 **Deployment**: deploy,
    scale, stay observable under real traffic; no folder, teach from `fde-past-assignments/Bonus_AI_Infra_K8s/`
-   and companion topic 6.2. 6.3 Why demos break in production. The final project starts.
+   and companion topic 6.2; the class lab is `FDE-03-labs/Module_6_Deployment/`. 6.3 Why demos break in production. The final project starts.
 - **Demo Day** — the closing session: showcase, evaluate, feedback, next steps. The final project is
   demoed live and graded against its rubric. Folder: `Module_7_Demo_Day` (a README brief).
 

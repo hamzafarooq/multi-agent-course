@@ -1,0 +1,30 @@
+# The whole support desk on your computer, with the same two images that go to Fly.
+#   docker compose up --build                      then open http://localhost:3000
+#   docker compose --profile tracing up --build    also Phoenix at http://localhost:6006
+# Needs backend/.env (copy backend/.env.example and fill it in).
+services:
+  backend:
+    build: ./backend
+    restart: on-failure          # like Fly: if a program inside dies, start.sh exits and the container restarts
+    env_file: ./backend/.env
+    environment:
+      PORT: "8080"
+      FRONTEND_ORIGINS: http://localhost:3000
+      PHOENIX_COLLECTOR_ENDPOINT: ${PHOENIX_COLLECTOR_ENDPOINT:-}
+    ports: ["4000:8080"]          # only the gateway; the agent service stays inside the container
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000   # the browser runs on your computer, so localhost
+    ports: ["3000:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+
+  phoenix:
+    image: arizephoenix/phoenix:version-23.1.0
+    profiles: ["tracing"]
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"   # a local trace viewer: no sign-in, and only this computer can open it
+    ports: ["127.0.0.1:6006:6006"]
