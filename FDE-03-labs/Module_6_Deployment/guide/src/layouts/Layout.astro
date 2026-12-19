@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar";
+import { navLessons } from "../data/lessons";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  accent?: [string, string];
+}
+const { title, description, current, accent } = Astro.props;
+const [accentColour, accentSoft] = accent ?? ["#1b1a17", "#efece4"];
+const fullTitle = current ? `${title} · Deploy your agent` : title;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+  </head>
+  <body style={`--accent:${accentColour};--accent-soft:${accentSoft}`} class="min-h-screen bg-paper font-sans text-[15.5px] leading-relaxed text-ink antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-30 focus:rounded focus:bg-card focus:px-3 focus:py-1">
+      Skip to content
+    </a>
+    <div class="min-h-screen lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
+      <aside class="border-b border-line bg-white/70 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
+        <Sidebar client:load lessons={navLessons} current={current} />
+      </aside>
+      <div class="min-w-0">
+        <main id="main" class="mx-auto max-w-3xl px-4 pb-24 pt-8 lg:px-8">
+          <slot />
+        </main>
+      </div>
+    </div>
+    <footer class="border-t border-line lg:pl-[264px]">
+      <div class="mx-auto max-w-3xl px-4 py-6 text-xs text-muted lg:px-8">
+        FDE Bootcamp, Module 6: Deployment. Guide framework adapted from Verda Batool's <a class="prose-link" href="https://github.com/verda-batool/procurement-audit-planner">procurement-audit-planner</a>.
+      </div>
+    </footer>
+  </body>
+</html>

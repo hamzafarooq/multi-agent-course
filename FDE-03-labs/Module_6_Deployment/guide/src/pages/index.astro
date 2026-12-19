@@ -1,0 +1,133 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { lessons, totalSteps } from "../data/lessons";
+import { md } from "../lib/md";
+
+const colour = Object.fromEntries(lessons.map((l) => [l.slug, l.accent])) as Record<string, [string, string]>;
+const flow = [
+  { who: "API", lesson: "api", name: "backend/agent", from: "The Module 5 notebook", out: "POST /v1/chat", note: "The same Workflow, security agents and MCP tools, behind FastAPI, listening only on 127.0.0.1." },
+  { who: "Gateway", lesson: "gateway", name: "backend/gateway", from: "The browser", out: "POST /api/chat", note: "Node + Express: sign-in with a signed token, who is asking, rate limits and a daily budget, the answer streamed through." },
+  { who: "Docker", lesson: "docker", name: "backend/Dockerfile", from: "Both programs", out: "one image", note: "Python and Node in one container, supervised by start.sh, with no secret inside." },
+  { who: "Page", lesson: "frontend", name: "frontend + smoke test", from: "The backend's address", out: "localhost:3000", note: "A clean chat page in its own image, and the script that decides whether a change can ship." },
+  { who: "Fly", lesson: "deploy", name: "two Fly apps", from: "Both images and two secrets", out: "*.fly.dev", note: "The backend and the page on the internet, with HTTPS and the agent still private." },
+  { who: "CI/CD", lesson: "cicd", name: ".github/workflows/deploy.yml", from: "Every push", out: "a gated deploy", note: "Tests, the eval gate with the real agent, deploy, live smoke test, rollback." },
+];
+const concepts = [
+  { label: "An API", lesson: "api" },
+  { label: "A gateway", lesson: "gateway" },
+  { label: "Docker", lesson: "docker" },
+  { label: "Fly.io", lesson: "deploy" },
+  { label: "CI/CD", lesson: "cicd" },
+];
+
+const problems = [
+  "**Nobody else can use it.** The agent runs in a notebook cell on your laptop. There is no link to send anyone.",
+  "**It trusts whoever is typing.** The notebook takes the customer's email as a variable. A real app has to know who is asking, and never take their word for it.",
+  "**It can spend without limit.** Every message calls a paid model. One script in a loop, or a whole class at once, runs up the bill.",
+  "**Every change is a risk.** Module 5's order 5 bug came from one missing check. Without a test that asks about order 5, nothing stops it coming back.",
+];
+
+const objectives = [
+  "Wrap the agent in an **API** without changing what it does.",
+  "Put a **gateway** in front that signs people in, decides who is asking and limits spending.",
+  "Package everything in **Docker** images that run the same on your laptop, on GitHub and on Fly.",
+  "**Deploy** to Fly.io with secrets that never touch the code.",
+  "Build a **CI/CD** pipeline that won't deploy a change unless the real agent passes the smoke test.",
+];
+
+const principles = [
+  "**Secrets never enter the repo, an image, a log or a URL.**",
+  "**Who is asking comes from a signed token,** never from what the browser sends.",
+  "**The agent is never public.** The gateway is the only door.",
+  "**Nothing ships unless the smoke test passes,** order 5 included.",
+];
+---
+<Layout
+  title="Deploy your agent"
+  description="A step-by-step guide to deploying the Module 5 support agent: an API, a gateway, Docker, Fly.io and CI/CD, built by prompting Claude Code."
+>
+  <div class="mx-auto max-w-2xl pt-4 text-center">
+    <h1 class="font-serif text-4xl font-bold leading-tight sm:text-5xl">Deploy your agent</h1>
+    <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-accent">FDE Bootcamp · Module 6 · a step-by-step build guide</p>
+    <p class="mt-4 text-lg text-muted">
+      Take the Module 5 customer support agent out of the notebook and onto the internet: an API around it, a gateway that decides who is asking, Docker images, a live deploy on Fly.io and a pipeline that tests every change with the real agent before it ships.
+    </p>
+    <div class="mt-5 flex flex-wrap justify-center gap-2">
+      {concepts.map((c) => (
+        <span class="rounded-full px-3 py-1 text-sm font-medium" style={`background:${colour[c.lesson][1]};color:${colour[c.lesson][0]}`}>{c.label}</span>
+      ))}
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <a href="/lessons/setup" class="rounded-lg bg-ink px-5 py-2.5 font-medium text-paper hover:opacity-90">Start with setup →</a>
+      <span class="text-sm text-muted">{lessons.length} lessons · {totalSteps} steps</span>
+    </div>
+  </div>
+
+  <figure class="mx-auto mt-12 max-w-2xl">
+    <img
+      src="/img/architecture.svg"
+      alt="The finished system. The browser opens the page, a Next.js app on Fly. The page calls the backend, one Fly app running one Docker image with two programs: the gateway (Node and Express, the only public port, 8080) and the agent (Python and FastAPI on 127.0.0.1:8081, never public). Inside the agent, the Module 5 Workflow runs sanitize, the Security Judge, the Guardrail, the support agent with its MCP shop tools, the Data Masker and finish, and calls OpenAI. Below, GitHub Actions tests every change, runs the eval gate and deploys both apps."
+      width="900"
+      height="560"
+      class="w-full rounded-xl border border-line bg-white"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="mt-2 text-center text-xs text-muted">
+      What you will have at the end: two Fly apps, one of them running two programs, and a pipeline that guards both.
+    </figcaption>
+  </figure>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">Problem statement</h2>
+  <p class="mt-3">The Module 5 agent works, and it's safe: it refuses attacks, stays on topic and won't show Alice her brother's order. But it lives in a notebook. Consequences:</p>
+  <ol class="mt-3 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent">
+    {problems.map((p) => <li set:html={md(p)} />)}
+  </ol>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">Objectives</h2>
+  <ol class="mt-4 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent">
+    {objectives.map((o) => <li set:html={md(o)} />)}
+  </ol>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">What you will build</h2>
+  <p class="mt-2 text-muted">Six pieces, each built and tested before the next one goes on top.</p>
+  <ol class="mt-5 space-y-3">
+    {flow.map((f, i) => (
+      <li class="rounded-xl border border-l-4 border-line bg-white p-4" style={`border-left-color:${colour[f.lesson][0]}`}>
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span class="font-mono text-xs text-faint">{i + 1}</span>
+          <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" style={`background:${colour[f.lesson][1]};color:${colour[f.lesson][0]}`}>{f.who}</span>
+          <span class="font-mono text-sm font-medium">{f.name}</span>
+        </div>
+        <p class="mt-2 text-sm">
+          <span class="text-muted">{f.from}</span>
+          <span class="mx-1 text-muted" aria-hidden="true">→</span>
+          <span class="sr-only">produces</span>
+          <code class="code-inline">{f.out}</code>
+        </p>
+        <p class="mt-1 text-sm text-muted">{f.note}</p>
+      </li>
+    ))}
+  </ol>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">The rules it follows</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5">
+    {principles.map((p) => <li set:html={md(p)} />)}
+  </ul>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">How each lesson works</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5">
+    <li>Each step explains why it matters, then gives you a prompt with a copy button. Most build steps offer two options: build it with Claude Code, or copy the finished files from the course repo.</li>
+    <li>Paste each prompt into Claude Code and let it work. Approve its permission requests as they come up.</li>
+    <li>A few steps you do yourself, in your own terminal or browser: anything that touches a key, a password or a token. Never paste those into the chat.</li>
+    <li>Compare what happens with the “What to expect” list. Some steps include a replay from a real run of the lab.</li>
+    <li>Tick each step when it's done. Progress is kept in this browser only.</li>
+  </ul>
+
+  <h2 class="mt-14 font-serif text-2xl font-bold">Before you start</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5">
+    <li>You need VS Code, Claude Code, Docker Desktop, Git, Node 24 and Python 3.12, plus GitHub and Fly.io accounts and an OpenAI key. The setup lesson lists them.</li>
+    <li>Allow about half a day. Image builds and the first deploys take a few minutes each.</li>
+    <li>It costs a little: OpenAI usage for your tests, and Fly usage inside its $5 a month allowance if your machines stop when idle.</li>
+  </ul>
+</Layout>

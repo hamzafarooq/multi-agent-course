@@ -1,0 +1,103 @@
+---
+// A drawn VS Code window showing the project after a step: the folder tree
+// (new files green), the file just opened, and the end
+// of the Claude Code chat in the terminal panel. Static: no client JS.
+import type { Screen, TreeRow } from "../data/screens";
+
+interface Props {
+  label: string;
+  rows: TreeRow[];
+  screen: Screen;
+}
+const { label, rows, screen } = Astro.props;
+
+const lineStyle: Record<string, string> = {
+  you: "text-term-you font-semibold",
+  say: "text-term-ink",
+  tool: "text-term-ink",
+  out: "text-term-dim",
+  ok: "text-term-ok",
+  warn: "text-term-warn",
+};
+const prefix: Record<string, string> = { you: "> ", say: "⏺ ", tool: "⏺ ", out: "  ⎿ ", ok: "  ⎿ ", warn: "  ⎿ " };
+const legend = rows.some((r) => r.state === "added") ? "Green files are new in this step." : "";
+const pre = (t: string, text: string) => (text.startsWith("✻") ? "" : prefix[t]);
+---
+<figure class="my-5">
+  <p class="mb-2 text-sm font-semibold">{label}</p>
+  <div class="overflow-hidden rounded-lg border border-[#cfcabe] bg-white shadow-sm" role="img" aria-label={`Illustration of VS Code: ${label}`}>
+    <!-- title bar -->
+    <div class="relative flex items-center border-b border-[#e4e0d6] bg-[#f6f3ec] px-3 py-1.5">
+      <span class="flex gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
+      </span>
+      <span class="absolute inset-x-16 truncate text-center text-xs text-[#55524a]">support-desk · Visual Studio Code</span>
+    </div>
+
+    <div class="flex flex-col sm:flex-row">
+      <!-- activity bar -->
+      <div class="hidden w-9 shrink-0 flex-col items-center gap-3 border-r border-[#e4e0d6] bg-[#f6f3ec] pt-3 sm:flex" aria-hidden="true">
+        <span class="h-4 w-4 rounded-sm border-2 border-[#0f766e]"></span>
+        <span class="h-4 w-4 rounded-full border-2 border-[#cfcabe]"></span>
+        <span class="h-4 w-4 rounded-sm border-2 border-[#cfcabe]"></span>
+      </div>
+
+      <!-- explorer -->
+      <div class="shrink-0 border-b border-[#e4e0d6] bg-[#faf8f4] py-2 sm:w-56 sm:border-b-0 sm:border-r">
+        <p class="px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8b877d]">Explorer</p>
+        <p class="mt-1 px-3 text-[11px] font-semibold uppercase text-[#1b1a17]">⌄ support-desk</p>
+        <ul class="mt-0.5 font-sans text-[12.5px] leading-[1.65]">
+          {rows.length === 0 && <li class="px-3 text-[#8b877d] italic">empty folder</li>}
+          {rows.map((r) => (
+            <li
+              class={`flex items-center gap-1 truncate pr-3 ${r.state === "added" ? "bg-[#dff3e5] text-[#1f7a3f]" : "text-[#1b1a17]"}`}
+              style={`padding-left:${12 + r.depth * 12}px`}
+            >
+              <span class="w-3 shrink-0 text-center text-[10px] text-[#8b877d]">{r.dir ? (r.open ? "⌄" : "›") : ""}</span>
+              <span class="truncate">{r.name}</span>
+              {r.state && <span class="ml-auto shrink-0 pl-2 text-[10px] font-semibold uppercase">new</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- editor + terminal -->
+      <div class="flex min-w-0 flex-1 flex-col">
+        {screen.open ? (
+          <div class="border-b border-[#e4e0d6]">
+            <div class="flex border-b border-[#e4e0d6] bg-[#f6f3ec]">
+              <span class="border-r border-[#e4e0d6] border-t-2 border-t-[#1b1a17] bg-white px-3 py-1 text-xs text-[#1b1a17]">{screen.open.file}</span>
+            </div>
+            <div class="py-2 font-mono text-[11.5px] leading-[1.6]">
+              {screen.open.lines.map((l, i) => (
+                <div class="flex">
+                  <span class="w-8 shrink-0 select-none pr-2 text-right text-[#8b877d]">{i + 1}</span>
+                  <span class="min-w-0 truncate whitespace-pre text-[#1b1a17]">{l || " "}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="hidden min-h-24 items-center justify-center border-b border-[#e4e0d6] text-xs text-[#8b877d] sm:flex">No file open</div>
+        )}
+
+        <div class="flex-1 bg-term">
+          <div class="flex gap-4 border-b border-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">
+            <span class="text-term-dim">Problems</span>
+            <span class="border-b border-term-ink pb-0.5 text-term-ink">Terminal</span>
+          </div>
+          <div class="p-3 font-mono text-[11.5px] leading-[1.6]">
+            {screen.terminal.map((l) => (
+              <div class={`whitespace-pre-wrap break-words ${lineStyle[l.t]}`}>{pre(l.t, l.text)}{l.text}{l.t === "you" && !l.text ? "▍" : ""}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="mt-1.5 text-xs text-muted">
+    Illustration, not a screenshot. {legend} Your file names and counts may differ.
+  </figcaption>
+</figure>

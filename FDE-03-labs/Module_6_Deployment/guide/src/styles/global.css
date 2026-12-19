@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette matched to building-debrief.vercel.app */
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --ink: #1b1a17;
+  --muted: #55524a;
+  --faint: #8b877d;
+  --line: #e4e0d6;
+  --line-strong: #cfcabe;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9f0ec;
+  --warn: #b7791f;
+  --warn-soft: #fbf1dc;
+  --ok: #1f7a3f;
+  --ok-soft: #dff3e5;
+  --term: #17161a;
+  --term-ink: #e8e6e0;
+  --term-dim: #8f8c86;
+  --term-ok: #8fd6a8;
+  --term-warn: #f5d58a;
+  --term-you: #f5d58a;
+  color-scheme: light;
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-term: var(--term);
+  --color-term-ink: var(--term-ink);
+  --color-term-dim: var(--term-dim);
+  --color-term-ok: var(--term-ok);
+  --color-term-warn: var(--term-warn);
+  --color-term-you: var(--term-you);
+  --color-faint: var(--faint);
+  --color-line-strong: var(--line-strong);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ink-var: var(--ink);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); }
+h1, h2, h3 { letter-spacing: -0.025em; }
+
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: #f0ece3;
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+.prose-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; }
+.prose-link:hover { text-decoration-color: var(--ink); }

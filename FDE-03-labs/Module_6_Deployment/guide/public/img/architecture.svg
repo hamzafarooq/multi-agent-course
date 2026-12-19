@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="DM Sans, system-ui, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#55524a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff"/>
+
+  <!-- browser -->
+  <rect x="30" y="40" width="150" height="70" rx="12" fill="#faf8f4" stroke="#cfcabe"/>
+  <text x="105" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1a17">Browser</text>
+  <text x="105" y="92" text-anchor="middle" font-size="12" fill="#55524a">the class, on any device</text>
+
+  <!-- web app -->
+  <rect x="250" y="30" width="230" height="90" rx="12" fill="#d9f0ec" stroke="#0f766e"/>
+  <text x="365" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e" letter-spacing="1">FLY APP · WEB</text>
+  <text x="365" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1a17">Chat page</text>
+  <text x="365" y="101" text-anchor="middle" font-size="12" fill="#55524a">Next.js · its own image</text>
+  <line x1="180" y1="75" x2="246" y2="75" stroke="#55524a" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- backend app -->
+  <rect x="30" y="170" width="840" height="230" rx="14" fill="#fbefdc" stroke="#b45309"/>
+  <text x="50" y="196" font-size="11" font-weight="600" fill="#b45309" letter-spacing="1">FLY APP · BACKEND · ONE DOCKER IMAGE, TWO PROGRAMS (start.sh)</text>
+
+  <rect x="50" y="215" width="230" height="165" rx="12" fill="#ede5fd" stroke="#7c3aed"/>
+  <text x="165" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1a17">Gateway</text>
+  <text x="165" y="263" text-anchor="middle" font-size="12" fill="#55524a">Node + Express · :8080 public</text>
+  <text x="70" y="295" font-size="12.5" fill="#1b1a17">• sign-in, signed token</text>
+  <text x="70" y="317" font-size="12.5" fill="#1b1a17">• who is asking</text>
+  <text x="70" y="339" font-size="12.5" fill="#1b1a17">• rate limits, daily budget</text>
+  <text x="70" y="361" font-size="12.5" fill="#1b1a17">• streams the answer</text>
+
+  <rect x="330" y="215" width="520" height="165" rx="12" fill="#dfe8fd" stroke="#2563eb"/>
+  <text x="590" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1a17">Agent</text>
+  <text x="590" y="263" text-anchor="middle" font-size="12" fill="#55524a">Python + FastAPI · 127.0.0.1:8081, never public</text>
+  <g font-size="11.5" fill="#1b1a17" text-anchor="middle">
+    <rect x="345" y="285" width="72" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="381" y="306">sanitize</text>
+    <rect x="427" y="285" width="72" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="463" y="300">Security</text><text x="463" y="313">Judge</text>
+    <rect x="509" y="285" width="72" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="545" y="306">Guardrail</text>
+    <rect x="591" y="285" width="78" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="630" y="300">support</text><text x="630" y="313">agent</text>
+    <rect x="679" y="285" width="72" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="715" y="300">Data</text><text x="715" y="313">Masker</text>
+    <rect x="761" y="285" width="72" height="34" rx="7" fill="#fff" stroke="#93a8d8"/><text x="797" y="306">finish</text>
+  </g>
+  <g fill="#55524a" font-size="11" text-anchor="middle">
+    <text x="463" y="340">A2A</text>
+    <text x="630" y="340">MCP · shop.db</text>
+    <text x="715" y="340">A2A</text>
+  </g>
+  <text x="590" y="368" text-anchor="middle" font-size="12" fill="#55524a">the Module 5 Workflow, unchanged</text>
+
+  <line x1="282" y1="300" x2="326" y2="300" stroke="#55524a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="304" y="290" text-anchor="middle" font-size="10" fill="#55524a">key</text>
+
+  <!-- page to gateway -->
+  <path d="M105 110 V 150 H 165 V 211" fill="none" stroke="#55524a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="118" y="143" font-size="11" fill="#55524a">/api/login, /api/chat</text>
+
+  <!-- OpenAI -->
+  <rect x="660" y="40" width="210" height="70" rx="12" fill="#faf8f4" stroke="#cfcabe"/>
+  <text x="765" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1a17">OpenAI</text>
+  <text x="765" y="92" text-anchor="middle" font-size="12" fill="#55524a">through LiteLLM</text>
+  <line x1="765" y1="211" x2="765" y2="114" stroke="#55524a" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- CI/CD -->
+  <rect x="30" y="440" width="840" height="90" rx="14" fill="#fbe4ef" stroke="#be185d"/>
+  <text x="50" y="466" font-size="11" font-weight="600" fill="#be185d" letter-spacing="1">GITHUB ACTIONS · EVERY CHANGE</text>
+  <g font-size="12.5" fill="#1b1a17" text-anchor="middle">
+    <rect x="50" y="478" width="180" height="36" rx="8" fill="#fff" stroke="#e7a3c3"/><text x="140" y="501">unit tests · build</text>
+    <rect x="260" y="478" width="200" height="36" rx="8" fill="#fff" stroke="#e7a3c3"/><text x="360" y="501">eval gate (real agent)</text>
+    <rect x="490" y="478" width="160" height="36" rx="8" fill="#fff" stroke="#e7a3c3"/><text x="570" y="501">deploy to Fly</text>
+    <rect x="680" y="478" width="170" height="36" rx="8" fill="#fff" stroke="#e7a3c3"/><text x="765" y="501">live smoke · rollback</text>
+  </g>
+  <g stroke="#55524a" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="230" y1="496" x2="256" y2="496"/><line x1="460" y1="496" x2="486" y2="496"/><line x1="650" y1="496" x2="676" y2="496"/>
+  </g>
+  <line x1="570" y1="476" x2="570" y2="404" stroke="#be185d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</svg>

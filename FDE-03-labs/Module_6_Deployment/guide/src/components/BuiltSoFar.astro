@@ -1,0 +1,33 @@
+---
+// "What you have built so far": every file the guide produces, with the ones
+// this lesson has reached marked as built.
+import { artifacts, lessons } from "../data/lessons";
+
+interface Props {
+  lessonSlug: string;
+  note: string;
+}
+const { lessonSlug, note } = Astro.props;
+const order = lessons.map((l) => l.slug);
+const upTo = order.indexOf(lessonSlug);
+const items = artifacts.map((a) => ({ ...a, built: order.indexOf(a.lesson) <= upTo }));
+const builtCount = items.filter((i) => i.built).length;
+---
+<section class="mt-12 rounded-xl border border-line bg-white p-5">
+  <div class="mb-1 flex flex-wrap items-baseline gap-x-3">
+    <h2 class="text-base font-semibold">What you have built so far</h2>
+    <span class="font-mono text-xs text-faint">{builtCount} of {items.length} files</span>
+  </div>
+  <p class="mb-4 max-w-2xl text-[15px] text-muted">{note}</p>
+  <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    {items.map((i) => (
+      <li class={`rounded-lg border px-3 py-2.5 ${i.built ? "border-ok bg-ok-soft" : "border-line bg-paper"}`}>
+        <span class={`block font-mono text-[10px] ${i.built ? "text-ok" : "text-faint"}`}>
+          {i.built ? "✓ built" : "not yet"}
+        </span>
+        <span class="block text-sm font-medium leading-snug">{i.name}</span>
+        <span class="mt-0.5 block truncate font-mono text-[10px] text-faint">{i.file}</span>
+      </li>
+    ))}
+  </ul>
+</section>

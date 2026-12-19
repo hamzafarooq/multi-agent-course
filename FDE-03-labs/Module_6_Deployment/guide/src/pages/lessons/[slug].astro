@@ -1,0 +1,251 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import StepCheck from "../../components/StepCheck";
+import PromptBlock from "../../components/PromptBlock";
+import TerminalReplay from "../../components/TerminalReplay";
+import Check from "../../components/Check";
+import Step from "../../components/Step";
+import LessonGate from "../../components/LessonGate";
+import NextLink from "../../components/NextLink";
+import BuiltSoFar from "../../components/BuiltSoFar.astro";
+import ScreenMock from "../../components/ScreenMock.astro";
+import OutputValue from "../../components/OutputValue.astro";
+import { snapshots } from "../../data/screens";
+import { lessons, type Lesson } from "../../data/lessons";
+import { md } from "../../lib/md";
+
+export function getStaticPaths() {
+  return lessons.map((lesson, index) => ({ params: { slug: lesson.slug }, props: { lesson, index } }));
+}
+
+const { lesson, index } = Astro.props as { lesson: Lesson; index: number };
+const kicker = index === 0 ? "Setup" : `Lesson ${index} of ${lessons.length - 1}`;
+const prev = index > 0 ? lessons[index - 1] : null;
+const next = index < lessons.length - 1 ? lessons[index + 1] : null;
+const shots = snapshots(lessons.flatMap((l) => l.steps.map((s) => s.id)));
+/** Sequence within this lesson: prerequisites first, then steps. Each entry unlocks the next. */
+const chain = [
+  ...(lesson.prereqs ?? []).map((p) => ({ id: p.id, label: `“${p.title}”` })),
+  ...lesson.steps.map((st, i) => ({ id: st.id, label: `step ${index}.${i + 1}` })),
+];
+const before = (stepId: string) => {
+  const at = chain.findIndex((c) => c.id === stepId);
+  return { ids: chain.slice(0, at).map((c) => c.id), label: at > 0 ? chain[at - 1].label : undefined };
+};
+/** Every earlier lesson and its ticks. This lesson opens only when all of them are done. */
+const earlier = lessons.slice(0, index).map((l) => ({
+  slug: l.slug,
+  title: l.title,
+  ids: [...(l.prereqs ?? []).map((p) => p.id), ...l.steps.map((s) => s.id)],
+}));
+/** Every tick up to and including this lesson: the next lesson opens when all are done. */
+const throughHere = lessons.slice(0, index + 1).flatMap((l) => [...(l.prereqs ?? []).map((p) => p.id), ...l.steps.map((s) => s.id)]);
+---
+<Layout title={lesson.title} description={lesson.summary} current={lesson.slug} accent={lesson.accent}>
+  <p class="text-sm font-semibold uppercase tracking-wide text-accent">{kicker}</p>
+  <h1 class="mt-2 text-4xl font-bold tracking-tight">{lesson.title}</h1>
+  <p class="mt-3 text-lg text-muted">{lesson.summary}</p>
+
+  <LessonGate client:load earlier={earlier}>
+
+  <div class="mt-6 space-y-3 text-[15px]">
+    {lesson.intro.map((p) => <p set:html={md(p)} />)}
+  </div>
+
+    {lesson.visual && (
+      <figure class="mt-8">
+        <img src={lesson.visual.src} alt={lesson.visual.alt} width="900" height="500" class="w-full rounded-xl border border-line bg-paper" loading="lazy" decoding="async" />
+        <figcaption class="mt-2 text-sm text-faint">{lesson.visual.caption}</figcaption>
+      </figure>
+    )}
+
+    {lesson.catalogue && (
+      <section class="mt-10">
+        <h2 class="text-xl font-semibold">{lesson.catalogue.heading}</h2>
+        <p class="mt-2 max-w-2xl text-[15px] text-muted">{lesson.catalogue.lead}</p>
+        <h3 class="mt-6 text-base font-semibold">What each one is for</h3>
+        <ul class="mt-3 divide-y divide-line rounded-xl border border-line bg-white">
+          {lesson.catalogue.items.map((it) => (
+            <li class="p-5">
+              <p class="flex flex-wrap items-baseline gap-x-3">
+                <span class="font-mono text-sm font-semibold text-ink">{it.name}</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-faint">· {it.lesson}</span>
+              </p>
+              <p class="mt-1.5 text-[15px] text-muted">{it.text}</p>
+              {it.detail && (
+                <div class="mt-3 space-y-2 rounded-lg border border-line bg-paper p-4 text-[15px] text-muted">
+                  {it.detail.map((d) => <p set:html={md(d)} />)}
+                  {it.flow && (
+                    <div class="pt-3">
+                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-faint">How it works, step by step</p>
+                      <ol class="mt-3 space-y-3">
+                        {it.flow.map((f, n) => (
+                          <li class="flex gap-3">
+                            <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink font-mono text-xs text-paper">{n + 1}</span>
+                            <div class="min-w-0 flex-1">
+                              <p class="text-[15px] text-ink">
+                                <span class={`mr-2 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${f.actor === "You" ? "bg-ink text-paper" : f.actor === "Script" ? "bg-line text-ink" : "bg-accent-soft text-accent"}`}>{f.actor}</span>
+                                <span set:html={md(f.text)} />
+                              </p>
+                              {(f.fail || f.pass) && (
+                                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                                  {f.fail && (
+                                    <div class="rounded-lg border border-dashed border-line-strong bg-white p-3 text-sm">
+                                      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-warn">If anything fails ↺</p>
+                                      <p class="mt-1 text-muted" set:html={md(f.fail)} />
+                                    </div>
+                                  )}
+                                  {f.pass && (
+                                    <div class="rounded-lg border border-ok bg-ok-soft p-3 text-sm">
+                                      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ok">If everything passes ✓</p>
+                                      <p class="mt-1 text-ink" set:html={md(f.pass)} />
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="mt-8 rounded-xl border border-line bg-accent-soft p-5">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">By the end of this lesson</p>
+      <p class="mt-1 text-[15px]" set:html={md(lesson.outcome)} />
+    </div>
+
+    {lesson.prereqs && (
+      <section id="before-you-start" class="mt-10 scroll-mt-8">
+        <h2 class="text-xl font-semibold">Before you start</h2>
+        <p class="mt-1 text-[15px] text-muted">Two tools are needed for the whole guide. Install anything missing, then tick it off.</p>
+        <div class="mt-4 space-y-3">
+          {lesson.prereqs.map((pr) => (
+            <div class="rounded-xl border border-line bg-white p-5">
+              <p>
+                <span class="mr-2 rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">Prerequisite</span>
+                <span class="text-lg font-semibold">{pr.title}</span>
+              </p>
+              <div class="mt-2 space-y-1.5 text-[15px]">
+                {pr.text.map((t) => <p set:html={md(t)} />)}
+              </div>
+              <div class="mt-4 flex justify-end border-t border-line pt-3">
+                <StepCheck client:load id={pr.id} label="Mark as installed" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <h2 class="mt-10 text-xl font-semibold">Steps</h2>
+
+    {lesson.steps.map((step, i) => (
+      <Step
+        client:load
+        id={step.id}
+        kicker={`Step ${index}.${i + 1}`}
+        title={step.title}
+        prevIds={before(step.id).ids}
+        prevLabel={before(step.id).label}
+      >
+        {step.build && <h3 class="text-base font-semibold">Why we're building it</h3>}
+        <div class={step.build ? "mt-2 space-y-2 text-[15px]" : "space-y-2 text-[15px]"}>
+          {step.why.map((p) => <p set:html={md(p)} />)}
+        </div>
+
+        {step.diagram && (
+          <figure class="mt-5">
+            <img src={step.diagram.src} alt={step.diagram.alt} width={step.diagram.width} height={step.diagram.height} class="w-full rounded-xl border border-line bg-paper" loading="lazy" decoding="async" />
+            <figcaption class="mt-2 text-sm text-faint">{step.diagram.caption}</figcaption>
+          </figure>
+        )}
+
+        {step.build && <h3 class="mt-6 text-base font-semibold">How to build it</h3>}
+        {step.how && (
+          <div class="mt-2 space-y-2 text-[15px]">
+            {step.how.map((p) => <p set:html={md(p)} />)}
+          </div>
+        )}
+
+        {step.instructions && (
+          <ol class="mt-4 list-decimal space-y-2.5 rounded-xl border border-line bg-paper py-5 pl-9 pr-5 text-[15px] marker:font-semibold marker:text-accent">
+            {step.instructions.map((t) => <li set:html={md(t)} />)}
+          </ol>
+        )}
+
+        {step.prompts.map((p) => <PromptBlock client:load text={p.text} label={p.label} />)}
+
+        {step.options && (
+          <div class={step.build ? "mt-3 space-y-5" : "mt-5 space-y-5"}>
+            <p class="text-[15px]">Choose one of these two options.</p>
+            {step.options.map((o) => (
+              <div class="rounded-xl border border-line bg-paper p-5">
+                <h4 class="text-base font-semibold">{o.title}</h4>
+                {o.intro && <div class="mt-2 space-y-2 text-[15px]">{o.intro.map((t) => <p set:html={md(t)} />)}</div>}
+                {o.instructions && (
+                  <ol class="mt-3 list-decimal space-y-2 pl-6 text-[15px] marker:font-semibold marker:text-accent">
+                    {o.instructions.map((t) => <li set:html={md(t)} />)}
+                  </ol>
+                )}
+                {o.prompts && o.prompts.map((p) => <PromptBlock client:load text={p.text} label={p.label} />)}
+                {o.files && o.files.map((f) => <PromptBlock client:load kind="file" text={f.content} label={f.path} />)}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {step.expect && (
+          <div class="mt-4">
+            <h3 class="text-base font-semibold">What to expect</h3>
+            <ul class="mt-1 list-disc space-y-1 pl-5 text-[15px] text-muted">
+              {step.expect.map((e) => <li set:html={md(e)} />)}
+            </ul>
+          </div>
+        )}
+
+        {step.replay && <TerminalReplay client:load events={step.replay.events} caption={step.replay.caption} />}
+
+        {step.value && <OutputValue {...step.value} />}
+
+        {shots[step.id] && (
+          <ScreenMock label={`What you should see after step ${index}.${i + 1}`} rows={shots[step.id].rows} screen={shots[step.id].screen} />
+        )}
+      </Step>
+    ))}
+
+    {lesson.check.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-xl font-semibold">Check</h2>
+        <p class="mt-1 text-sm text-muted">A few questions on the ideas behind this lesson.</p>
+        <div class="mt-4">
+          <Check client:load questions={lesson.check} lessonSlug={lesson.slug} />
+        </div>
+      </section>
+    )}
+
+    <BuiltSoFar lessonSlug={lesson.slug} note={lesson.builtNote} />
+
+    {lesson.closing && (
+      <section class="mt-10">
+        <h2 class="text-xl font-semibold">{lesson.closing.heading}</h2>
+        <div class="mt-3 space-y-3 text-[15px]">
+          {lesson.closing.paragraphs.map((p) => <p set:html={md(p)} />)}
+        </div>
+      </section>
+    )}
+
+  </LessonGate>
+
+  <nav aria-label="Lesson navigation" class="mt-12 flex flex-wrap justify-between gap-3 border-t border-line pt-6">
+    {prev ? <a href={`/lessons/${prev.slug}`} class="text-muted hover:text-ink">← {prev.title}</a> : <a href="/" class="text-muted hover:text-ink">← Overview</a>}
+    {next ? <NextLink client:load href={`/lessons/${next.slug}`} title={next.title} ids={throughHere} /> : <a href="/" class="text-muted hover:text-ink">Back to overview</a>}
+  </nav>
+</Layout>

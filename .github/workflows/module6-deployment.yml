@@ -5,7 +5,7 @@
 # Push to main (a merge), or "Run workflow" by hand: the same, then deploy the backend and the page to Fly,
 #   smoke-test the live app, and roll both back if the smoke test fails.
 #
-# Runs only when Module 6's folder or this file changes. Secrets (repo Settings > Secrets and variables > Actions):
+# Runs only when Module 6's folder (not its guide/) or this file changes. Secrets (repo Settings > Secrets and variables > Actions):
 #   OPENAI_API_KEY, DEMO_PASSWORD   the eval gate and the live smoke test
 #   FLY_TOKEN_API, FLY_TOKEN_WEB    deploy tokens, one per Fly app (fly tokens create deploy -a <app>)
 name: module 6 deployment
@@ -14,11 +14,13 @@ on:
   pull_request:
     paths:
       - "FDE-03-labs/Module_6_Deployment/**"
+      - "!FDE-03-labs/Module_6_Deployment/guide/**"
       - ".github/workflows/module6-deployment.yml"
   push:
     branches: [main]
     paths:
       - "FDE-03-labs/Module_6_Deployment/**"
+      - "!FDE-03-labs/Module_6_Deployment/guide/**"
       - ".github/workflows/module6-deployment.yml"
   workflow_dispatch:
 
