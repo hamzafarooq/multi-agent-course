@@ -307,7 +307,7 @@ export default function Chat() {
             <h1 className="text-center font-serif text-4xl leading-tight text-ink sm:text-5xl">
               How can I help, {session.customer.name.split(" ")[0]}?
             </h1>
-            <p className="mt-3 text-center text-sm text-muted">Ask about your orders, deliveries, returns or the shop's policies.</p>
+            <p className="mt-3 text-center text-sm text-muted">Ask about your orders, deliveries, returns or the shop&rsquo;s policies.</p>
             <div className="mt-8 space-y-3">
               {composer}
               {errorLine}
